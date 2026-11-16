@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="t d">
+  <title id="t">离线 trace-to-training 契约原型的数据流</title>
+  <desc id="d">16 条公开轨迹先冻结来源，再规范化并选出单决策样本。直接路径把决策渲染、分词、生成标签；投影路径先把同一决策写成 OTel 风格的 events 与附属信息，再重建决策并走相同的消费过程。两条路径的语义、token 和标签逐项比较。准入分两类：轨迹 SFT 准入 16 条接受，实际请求准入因缺少请求快照 16 条全部拒收。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526275"/></marker>
+    <style>
+      text { font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#24364b; }
+      .h { font-size:24px; font-weight:700; }
+      .b { font-size:18px; }
+      .s { font-size:16px; fill:#516075; }
+      .f { fill:none; stroke:#526275; stroke-width:2.2; marker-end:url(#a); }
+      .box { fill:#ffffff; stroke:#b8c4d2; stroke-width:1.6; }
+    </style>
+  </defs>
+  <rect width="1400" height="720" fill="#ffffff"/>
+  <text x="40" y="50" class="h" style="font-size:28px">离线契约原型：同一决策经两条路径，结果必须逐项相同</text>
+
+  <!-- 输入 -->
+  <rect x="40" y="90" width="230" height="150" rx="12" fill="#f3f7fe" stroke="#99b5d6" stroke-width="2"/>
+  <text x="60" y="126" class="h" style="font-size:21px">冻结输入</text>
+  <text x="60" y="160" class="b">SWE-smith 8 条</text>
+  <text x="60" y="188" class="b">SWE-Gym 8 条</text>
+  <text x="60" y="220" class="s">文件与行哈希、revision</text>
+
+  <rect x="310" y="90" width="250" height="150" rx="12" class="box"/>
+  <text x="330" y="126" class="h" style="font-size:21px">单决策 Decision</text>
+  <text x="330" y="160" class="b">当次输入 + 目标输出</text>
+  <text x="330" y="188" class="b">工具接口 + 调用关联</text>
+  <text x="330" y="220" class="s">来源、状态、血缘</text>
+  <path class="f" d="M270 165 H302"/>
+
+  <!-- 直接路径 -->
+  <rect x="620" y="90" width="340" height="70" rx="10" fill="#e5eefb" stroke="#99b5d6"/>
+  <text x="640" y="122" class="b" style="font-weight:700">直接路径</text>
+  <text x="640" y="148" class="s">Decision → 模板 → 分词 → 标签</text>
+  <path class="f" d="M560 140 C590 140 590 125 612 125"/>
+
+  <!-- 投影路径 -->
+  <rect x="620" y="180" width="340" height="100" rx="10" fill="#f6faf8" stroke="#93b5a2"/>
+  <text x="640" y="212" class="b" style="font-weight:700">投影路径</text>
+  <text x="640" y="238" class="s">Decision → OTel 风格 events + 附属信息</text>
+  <text x="640" y="264" class="s">→ 重建 Decision → 同一消费过程</text>
+  <path class="f" d="M560 190 C590 190 590 230 612 230"/>
+
+  <!-- 比较 -->
+  <rect x="1010" y="110" width="350" height="150" rx="12" fill="#e8f2ed" stroke="#93b5a2" stroke-width="2"/>
+  <text x="1030" y="146" class="h" style="font-size:21px">逐项比较</text>
+  <text x="1030" y="180" class="b">语义、IDs、labels：16/16 一致</text>
+  <text x="1030" y="210" class="b">两次物化 7 个文件逐字节相同</text>
+  <text x="1030" y="240" class="s">输入 31,323 token，有效监督 948 token</text>
+  <path class="f" d="M960 125 C985 125 985 160 1002 160"/>
+  <path class="f" d="M960 230 C985 230 985 200 1002 200"/>
+
+  <!-- 准入 -->
+  <text x="40" y="330" class="h">两类准入：回答两个不同的问题</text>
+  <rect x="40" y="350" width="650" height="160" rx="12" fill="#e8f2ed" stroke="#93b5a2" stroke-width="2"/>
+  <text x="60" y="388" class="h" style="font-size:21px">轨迹 SFT 准入：16 接受</text>
+  <text x="60" y="422" class="b">问题：这条公开轨迹能否按指定配方构造监督样本？</text>
+  <text x="60" y="454" class="s">要求来源可追溯、接口与调用兼容、输入与标签能稳定构造</text>
+  <text x="60" y="482" class="s">缺陷：固定样本都是相似的早期编辑调用，覆盖面窄</text>
+
+  <rect x="710" y="350" width="650" height="160" rx="12" fill="#fbf3e4" stroke="#d3b27a" stroke-width="2"/>
+  <text x="730" y="388" class="h" style="font-size:21px">实际请求准入：0 接受、16 拒收</text>
+  <text x="730" y="422" class="b">问题：它能否证明模型当时实际收到了这些内容？</text>
+  <text x="730" y="454" class="s">还要求当次请求快照或精确有序的内容引用</text>
+  <text x="730" y="482" class="s">公开数据没有这类证据；只加来源标签不能通过</text>
+
+  <!-- 评审发现 -->
+  <text x="40" y="560" class="h">独立评审暴露的问题，转为验收规则</text>
+  <rect x="40" y="578" width="430" height="110" rx="10" class="box"/>
+  <text x="60" y="612" class="b">落盘时 JSON 键序被重排</text>
+  <text x="60" y="642" class="s">重新渲染后 token 改变</text>
+  <text x="60" y="668" class="s">→ 验收覆盖“落盘、读回、分词”</text>
+  <rect x="485" y="578" width="430" height="110" rx="10" class="box"/>
+  <text x="505" y="612" class="b">字节预算按正文长度估算</text>
+  <text x="505" y="642" class="s">转义后实际超过 64 KiB 列限制</text>
+  <text x="505" y="668" class="s">→ 按实际序列化字节判断截断</text>
+  <rect x="930" y="578" width="430" height="110" rx="10" class="box"/>
+  <text x="950" y="612" class="b">参数只校验外层类型</text>
+  <text x="950" y="642" class="s">错误调用进入监督目标</text>
+  <text x="950" y="668" class="s">→ 按当前工具接口逐元素校验</text>
+</svg>

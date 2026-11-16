@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="t d">
+  <title id="t">从单轮问答到多轮 agent 轨迹：哪些内容参与学习</title>
+  <desc id="d">单轮问答中，问题是条件，回答全部计算损失。多轮 agent 轨迹中，系统指令、工具定义、用户任务和工具返回都进入上下文但不计算损失；assistant 的分析文本和工具调用计算损失。工具返回不计算损失，但会影响后续 assistant 输出的学习。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526275"/></marker>
+    <style>
+      text { font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#24364b; }
+      .h { font-size:24px; font-weight:700; }
+      .b { font-size:18px; }
+      .s { font-size:16px; fill:#516075; }
+      .code { font-family:'Consolas','DejaVu Sans Mono',monospace; font-size:16px; }
+      .ctx { fill:#eef2f7; stroke:#b8c4d2; stroke-width:1.5; }
+      .tgt { fill:#dfeee6; stroke:#5f9a78; stroke-width:2; }
+      .obs { fill:#fbf3e4; stroke:#d3b27a; stroke-width:1.5; }
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#ffffff"/>
+  <text x="40" y="50" class="h" style="font-size:28px">同一条序列里，哪些内容是条件，哪些内容是学习目标</text>
+
+  <!-- 图例 -->
+  <rect x="40" y="76" width="26" height="20" rx="4" class="ctx"/><text x="76" y="92" class="s">上下文：进入输入，不计损失</text>
+  <rect x="330" y="76" width="26" height="20" rx="4" class="tgt"/><text x="366" y="92" class="s">学习目标：计算损失（loss mask = 1）</text>
+  <rect x="680" y="76" width="26" height="20" rx="4" class="obs"/><text x="716" y="92" class="s">观测：工具或环境返回，不计损失但影响后续</text>
+
+  <!-- 单轮 -->
+  <text x="40" y="146" class="h">① 单轮问答</text>
+  <rect x="40" y="164" width="560" height="54" rx="8" class="ctx"/>
+  <text x="58" y="198" class="b">user：周长 36，长是宽的两倍，面积是多少？</text>
+  <rect x="610" y="164" width="750" height="54" rx="8" class="tgt"/>
+  <text x="628" y="198" class="b">assistant：宽 6、长 12，面积 72。</text>
+  <text x="40" y="250" class="s">Q 就是条件，A 整段计算损失。直观的“QA 对”在这里成立。</text>
+
+  <!-- 多轮 -->
+  <text x="40" y="306" class="h">② 多轮 agent 轨迹（排查一个 500 错误）</text>
+  <rect x="40" y="324" width="1320" height="44" rx="8" class="ctx"/>
+  <text x="58" y="352" class="b">system：你是软件工程助手　｜　tools：bash(command)、edit(path, old, new) 的接口定义</text>
+  <rect x="40" y="376" width="1320" height="44" rx="8" class="ctx"/>
+  <text x="58" y="404" class="b">user：demo 的 /items 接口返回 500，请排查并修复。</text>
+  <rect x="40" y="428" width="1320" height="44" rx="8" class="tgt"/>
+  <text x="58" y="456" class="b">assistant：先跑相关测试定位异常。</text>
+  <text x="440" y="456" class="code">bash("pytest tests/test_items.py -x")</text>
+  <rect x="40" y="480" width="1320" height="44" rx="8" class="obs"/>
+  <text x="58" y="508" class="b">tool：</text>
+  <text x="112" y="508" class="code">FAILED test_list: KeyError: 'price'</text>
+  <rect x="40" y="532" width="1320" height="44" rx="8" class="tgt"/>
+  <text x="58" y="560" class="b">assistant：读取 price 字段时出错，查看字段定义。</text>
+  <text x="560" y="560" class="code">bash("grep -rn price app/ db/schema.sql")</text>
+  <rect x="40" y="584" width="1320" height="44" rx="8" class="obs"/>
+  <text x="58" y="612" class="b">tool：</text>
+  <text x="112" y="612" class="code">app/items.py:12: row["price"]   db/schema.sql:4: unit_price NUMERIC</text>
+  <rect x="40" y="636" width="1320" height="44" rx="8" class="tgt"/>
+  <text x="58" y="664" class="b">assistant：表中列名为 unit_price，修改读取代码。</text>
+  <text x="520" y="664" class="code">edit("app/items.py", old='row["price"]', new='row["unit_price"]')</text>
+
+  <!-- 说明箭头 -->
+  <path d="M1290 500 C1335 512 1335 540 1300 552" fill="none" stroke="#b58a3c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="1160" y="508" class="s" style="fill:#9a7330">作为下一步依据</text>
+  <text x="40" y="716" class="s">工具返回是下一步决策的依据：不直接计损失，但删掉或截断它，后面 assistant 的目标就失去了依据。</text>
+  <text x="40" y="742" class="s">数据层用“消息角色 + loss mask”表达；mask = 0 的位置包含指令、任务和观测，统称为条件。训练代码中对应标签 -100。</text>
+</svg>

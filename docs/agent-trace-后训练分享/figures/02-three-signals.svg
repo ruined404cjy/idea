@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="t d">
+  <title id="t">后训练的三类训练信号</title>
+  <desc id="d">示范信号：给定输入和标准答案，SFT 让模型模仿。偏好信号：同一输入的两个候选及哪个更好，DPO 直接更新模型，或先训练奖励模型。奖励信号：模型自己生成，由测试、规则或奖励模型打分，强化学习按分数调整，PPO 与 GRPO 是两种更新算法。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526275"/></marker>
+    <style>
+      text { font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#24364b; }
+      .h { font-size:24px; font-weight:700; }
+      .b { font-size:18px; }
+      .s { font-size:16px; fill:#516075; }
+      .tag { font-size:15px; font-weight:700; }
+      .f { fill:none; stroke:#526275; stroke-width:2.2; marker-end:url(#a); }
+      .card { fill:#ffffff; stroke:#c7d2de; stroke-width:1.6; }
+    </style>
+  </defs>
+  <rect width="1400" height="900" fill="#ffffff"/>
+  <text x="40" y="50" class="h" style="font-size:28px">三类训练信号：模型从什么中学习</text>
+
+  <!-- 列标题 -->
+  <g>
+    <rect x="40" y="80" width="420" height="56" rx="10" fill="#e5eefb"/>
+    <text x="60" y="116" class="h">示范：照着标准答案学</text>
+    <rect x="490" y="80" width="420" height="56" rx="10" fill="#f1ebf7"/>
+    <text x="510" y="116" class="h">偏好：比较两个候选</text>
+    <rect x="940" y="80" width="420" height="56" rx="10" fill="#e8f2ed"/>
+    <text x="960" y="116" class="h">奖励：自己做、按结果打分</text>
+  </g>
+
+  <!-- 示范流程 -->
+  <rect x="40" y="156" width="420" height="300" rx="12" fill="#f3f7fe"/>
+  <rect x="64" y="176" width="372" height="58" rx="8" class="card"/>
+  <text x="80" y="202" class="b">输入：周长 36，长是宽 2 倍，面积？</text>
+  <text x="80" y="226" class="s">标准答案：宽 6、长 12，面积 72</text>
+  <path class="f" d="M250 236 V270"/>
+  <rect x="64" y="274" width="372" height="50" rx="8" fill="#35629a"/>
+  <text x="96" y="306" class="b" style="fill:#ffffff;font-weight:700">SFT 监督微调：逐 token 模仿答案</text>
+  <path class="f" d="M250 326 V360"/>
+  <rect x="64" y="364" width="372" height="72" rx="8" class="card"/>
+  <text x="80" y="392" class="b">模型更可能生成这个答案</text>
+  <text x="80" y="420" class="s">每个答案 token 都直接给出学习目标</text>
+
+  <!-- 偏好流程 -->
+  <rect x="490" y="156" width="420" height="300" rx="12" fill="#f8f5fb"/>
+  <rect x="514" y="176" width="372" height="58" rx="8" class="card"/>
+  <text x="530" y="202" class="b">同一输入，两个候选回答</text>
+  <text x="530" y="226" class="s">A 更好（chosen），B 较差（rejected）</text>
+  <path class="f" d="M620 236 V270"/>
+  <path class="f" d="M780 236 V270"/>
+  <rect x="514" y="274" width="200" height="50" rx="8" fill="#6b5a8e"/>
+  <text x="532" y="306" class="b" style="fill:#ffffff;font-weight:700">DPO 直接更新</text>
+  <rect x="726" y="274" width="160" height="50" rx="8" fill="#ffffff" stroke="#6b5a8e" stroke-width="2"/>
+  <text x="742" y="306" class="b" style="fill:#6b5a8e;font-weight:700">训练奖励模型</text>
+  <path class="f" d="M614 326 V360"/>
+  <path class="f" d="M806 326 V360"/>
+  <rect x="514" y="364" width="200" height="72" rx="8" class="card"/>
+  <text x="530" y="392" class="b">提高 A 的相对概率</text>
+  <text x="530" y="420" class="s">训练时不在线采样</text>
+  <rect x="726" y="364" width="160" height="72" rx="8" class="card"/>
+  <text x="742" y="392" class="b">得到一个打分器</text>
+  <text x="742" y="420" class="s">供 RL 或选样使用</text>
+
+  <!-- 奖励流程 -->
+  <rect x="940" y="156" width="420" height="300" rx="12" fill="#f6faf8"/>
+  <rect x="964" y="176" width="372" height="58" rx="8" class="card"/>
+  <text x="980" y="202" class="b">模型对同一题生成多个回答</text>
+  <text x="980" y="226" class="s">rollout：采样执行，可含工具调用</text>
+  <path class="f" d="M1150 236 V270"/>
+  <rect x="964" y="274" width="372" height="50" rx="8" fill="#3f7a5c"/>
+  <text x="984" y="306" class="b" style="fill:#ffffff;font-weight:700">打分：测试 / 规则 / 奖励模型 / 人</text>
+  <path class="f" d="M1150 326 V360"/>
+  <rect x="964" y="364" width="372" height="72" rx="8" class="card"/>
+  <text x="980" y="392" class="b">RL 更新：高分做法多学一点</text>
+  <text x="980" y="420" class="s">PPO、GRPO 是两种更新算法</text>
+  <path d="M1336 400 C1380 400 1380 205 1338 205" fill="none" stroke="#3f7a5c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="1300" y="452" class="s" style="fill:#3f7a5c">循环</text>
+
+  <!-- 对比行 -->
+  <g>
+    <text x="40" y="500" class="tag" style="fill:#64748b">数据要求</text>
+    <rect x="40" y="510" width="420" height="96" rx="10" fill="#f8fafc" stroke="#d8e0e8"/>
+    <text x="60" y="542" class="b">输入 + 可靠的目标输出</text>
+    <text x="60" y="572" class="s">人工写、教师模型生成或成功执行筛选</text>
+    <text x="60" y="596" class="s">数据可以离线准备好</text>
+    <rect x="490" y="510" width="420" height="96" rx="10" fill="#f8fafc" stroke="#d8e0e8"/>
+    <text x="510" y="542" class="b">同输入的成对候选 + 偏好方向</text>
+    <text x="510" y="572" class="s">偏好来自人、测试结果或模型裁判</text>
+    <text x="510" y="596" class="s">两个候选条件可比</text>
+    <rect x="940" y="510" width="420" height="96" rx="10" fill="#f8fafc" stroke="#d8e0e8"/>
+    <text x="960" y="542" class="b">可执行任务 + 可靠的打分方法</text>
+    <text x="960" y="572" class="s">环境、沙箱、测试或验证器</text>
+    <text x="960" y="596" class="s">训练中由当前模型持续新采样</text>
+
+    <text x="40" y="640" class="tag" style="fill:#64748b">擅长</text>
+    <rect x="40" y="650" width="420" height="80" rx="10" fill="#f8fafc" stroke="#d8e0e8"/>
+    <text x="60" y="682" class="b">快速建立格式、风格、工具协议</text>
+    <text x="60" y="710" class="s">把教师能力迁移给学生（蒸馏）</text>
+    <rect x="490" y="650" width="420" height="80" rx="10" fill="#f8fafc" stroke="#d8e0e8"/>
+    <text x="510" y="682" class="b">难写标准答案、但容易比较的目标</text>
+    <text x="510" y="710" class="s">语气、有用性、安全性等对齐</text>
+    <rect x="940" y="650" width="420" height="80" rx="10" fill="#f8fafc" stroke="#d8e0e8"/>
+    <text x="960" y="682" class="b">有明确对错的推理、代码、agent 任务</text>
+    <text x="960" y="710" class="s">可探索出示范中没有的解法</text>
+
+    <text x="40" y="764" class="tag" style="fill:#64748b">主要代价与风险</text>
+    <rect x="40" y="774" width="420" height="96" rx="10" fill="#fbf8f2" stroke="#e3d6bd"/>
+    <text x="60" y="806" class="b">效果受示范质量与覆盖面限制</text>
+    <text x="60" y="834" class="s">示范缺少的错误恢复行为缺少监督</text>
+    <text x="60" y="858" class="s">loss 下降不等于任务能力提升</text>
+    <rect x="490" y="774" width="420" height="96" rx="10" fill="#fbf8f2" stroke="#e3d6bd"/>
+    <text x="510" y="806" class="b">偏好对的构造与标注成本</text>
+    <text x="510" y="834" class="s">离线偏好对不覆盖训练中的新行为</text>
+    <text x="510" y="858" class="s">偏好方向依据需要可追溯</text>
+    <rect x="940" y="774" width="420" height="96" rx="10" fill="#fbf8f2" stroke="#e3d6bd"/>
+    <text x="960" y="806" class="b">环境与采样成本最高</text>
+    <text x="960" y="834" class="s">奖励有漏洞时模型学会投机得分（reward hacking）</text>
+    <text x="960" y="858" class="s">训练流程与基础设施最复杂</text>
+  </g>
+</svg>

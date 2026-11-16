@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="t d">
+  <title id="t">同一批执行记录派生不同训练样本</title>
+  <desc id="d">左侧为一次 agent 执行记录包含的内容：任务、当次输入、工具定义、模型输出与调用、工具返回、分支与重试、终态与测试结果、后到的人工反馈。中间是转换处理。右侧是 SFT 示范、DPO 偏好对、奖励模型数据、RL 任务与环境、评测集五种产物，以及各自依赖的 trace 内容。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526275"/></marker>
+    <style>
+      text { font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#24364b; }
+      .h { font-size:24px; font-weight:700; }
+      .b { font-size:18px; }
+      .s { font-size:16px; fill:#516075; }
+      .f { fill:none; stroke:#526275; stroke-width:2; marker-end:url(#a); }
+      .item { fill:#ffffff; stroke:#c7d2de; stroke-width:1.4; }
+      .chip { font-size:14px; font-weight:700; }
+    </style>
+  </defs>
+  <rect width="1400" height="860" fill="#ffffff"/>
+  <text x="40" y="50" class="h" style="font-size:28px">一批执行记录，多种训练样本</text>
+
+  <!-- 左：trace 内容 -->
+  <rect x="40" y="80" width="430" height="750" rx="14" fill="#f3f7fe" stroke="#99b5d6" stroke-width="2"/>
+  <text x="60" y="118" class="h">执行记录中的内容</text>
+  <g>
+    <rect x="60" y="138" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="166" class="b"><tspan style="font-weight:700">①</tspan> 任务与初始状态</text>
+    <text x="76" y="192" class="s">题面、仓库版本、环境镜像</text>
+    <rect x="60" y="218" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="246" class="b"><tspan style="font-weight:700">②</tspan> 每次模型调用的实际输入</text>
+    <text x="76" y="272" class="s">当次 messages，含压缩、截断后的历史</text>
+    <rect x="60" y="298" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="326" class="b"><tspan style="font-weight:700">③</tspan> 当次工具定义</text>
+    <text x="76" y="352" class="s">名称、参数类型、描述的版本</text>
+    <rect x="60" y="378" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="406" class="b"><tspan style="font-weight:700">④</tspan> 模型输出与工具调用</text>
+    <text x="76" y="432" class="s">分析文本、调用 ID、参数原文</text>
+    <rect x="60" y="458" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="486" class="b"><tspan style="font-weight:700">⑤</tspan> 工具返回</text>
+    <text x="76" y="512" class="s">与调用 ID 配对的完整载荷</text>
+    <rect x="60" y="538" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="566" class="b"><tspan style="font-weight:700">⑥</tspan> 分支、重试与顺序</text>
+    <text x="76" y="592" class="s">同一状态下的不同尝试</text>
+    <rect x="60" y="618" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="646" class="b"><tspan style="font-weight:700">⑦</tspan> 终态与评价结果</text>
+    <text x="76" y="672" class="s">patch、逐测试结果、评分版本</text>
+    <rect x="60" y="698" width="390" height="70" rx="8" class="item"/>
+    <text x="76" y="726" class="b"><tspan style="font-weight:700">⑧</tspan> 后到的反馈</text>
+    <text x="76" y="752" class="s">人工评分、纠正、线上结果</text>
+    <text x="60" y="806" class="s">另有：模型版本、生成参数、来源身份</text>
+  </g>
+
+  <!-- 中：转换 -->
+  <rect x="520" y="330" width="230" height="200" rx="14" fill="#eef2f7" stroke="#b8c4d2" stroke-width="2"/>
+  <text x="545" y="370" class="h">转换处理</text>
+  <text x="545" y="406" class="b">筛选与去重</text>
+  <text x="545" y="436" class="b">切分决策、配对</text>
+  <text x="545" y="466" class="b">套模板、分词</text>
+  <text x="545" y="496" class="b">设置 loss mask</text>
+  <path class="f" d="M470 430 H512"/>
+
+  <!-- 右：产物 -->
+  <g>
+    <path class="f" d="M750 380 C790 380 790 145 822 145"/>
+    <path class="f" d="M750 410 C800 410 800 295 822 295"/>
+    <path class="f" d="M750 440 H822"/>
+    <path class="f" d="M750 470 C800 470 800 585 822 585"/>
+    <path class="f" d="M750 500 C790 500 790 735 822 735"/>
+
+    <rect x="830" y="90" width="530" height="120" rx="12" fill="#e5eefb" stroke="#99b5d6" stroke-width="1.6"/>
+    <text x="850" y="124" class="h" style="font-size:21px">SFT 示范</text>
+    <text x="850" y="156" class="b">当次可见输入 → 经验证的下一步输出</text>
+    <text x="850" y="188" class="s">典型来源 ② ③ ④ ⑤ ⑦；缺 ② 只能近似重建输入</text>
+
+    <rect x="830" y="236" width="530" height="120" rx="12" fill="#f1ebf7" stroke="#b9a8d3" stroke-width="1.6"/>
+    <text x="850" y="270" class="h" style="font-size:21px">DPO 偏好对</text>
+    <text x="850" y="302" class="b">同一输入 + 较优 / 较差续接 + 比较依据</text>
+    <text x="850" y="334" class="s">典型来源 ② ③ ④ ⑥，比较依据来自 ⑦ 或 ⑧</text>
+
+    <rect x="830" y="382" width="530" height="120" rx="12" fill="#f5f0fa" stroke="#c9bcdf" stroke-width="1.6"/>
+    <text x="850" y="416" class="h" style="font-size:21px">奖励模型 / 验证器数据</text>
+    <text x="850" y="448" class="b">任务条件 + 候选输出 + 分数或偏好</text>
+    <text x="850" y="480" class="s">典型来源 ① ② ④ ⑦ ⑧；保存评分标准与版本</text>
+
+    <rect x="830" y="528" width="530" height="120" rx="12" fill="#e8f2ed" stroke="#93b5a2" stroke-width="1.6"/>
+    <text x="850" y="562" class="h" style="font-size:21px">RL 任务与环境</text>
+    <text x="850" y="594" class="b">可重置的任务 + 打分方法；训练时现场采样</text>
+    <text x="850" y="626" class="s">典型来源 ① ③ ⑦；历史轨迹用于选题与难度估计</text>
+
+    <rect x="830" y="674" width="530" height="120" rx="12" fill="#fbf8f2" stroke="#d3c3a2" stroke-width="1.6"/>
+    <text x="850" y="708" class="h" style="font-size:21px">评测集</text>
+    <text x="850" y="740" class="b">独立保留的任务、环境与评分协议</text>
+    <text x="850" y="772" class="s">典型来源 ① ⑦；与训练样本按仓库或任务族隔离</text>
+  </g>
+</svg>

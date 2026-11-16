@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660" role="img" aria-labelledby="t d">
+  <title id="t">后训练在模型生命周期中的位置</title>
+  <desc id="d">预训练得到基座模型，可选的中期训练继续用大规模语料增强领域或长上下文能力；后训练用示范、偏好或奖励更新参数，得到指令模型、推理模型或 agent 模型；部署时提示词、检索和记忆改变输入，不改变权重。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526275"/></marker>
+    <style>
+      text { font-family: 'Microsoft YaHei','Noto Sans CJK SC',sans-serif; fill:#24364b; }
+      .h { font-size:24px; font-weight:700; }
+      .b { font-size:19px; }
+      .s { font-size:17px; fill:#516075; }
+      .m { font-size:16px; fill:#64748b; }
+      .f { fill:none; stroke:#526275; stroke-width:2.4; marker-end:url(#a); }
+      .dash { fill:none; stroke:#8a99ab; stroke-width:2; stroke-dasharray:7 6; marker-end:url(#a); }
+    </style>
+  </defs>
+  <rect width="1400" height="660" fill="#ffffff"/>
+  <text x="40" y="50" class="h" style="font-size:28px">后训练在模型生命周期中的位置</text>
+
+  <!-- 阶段带 -->
+  <rect x="40" y="90" width="860" height="44" rx="8" fill="#eef2f7"/>
+  <text x="60" y="119" class="s">改变权重：训练阶段</text>
+  <rect x="940" y="90" width="420" height="44" rx="8" fill="#f6f1e7"/>
+  <text x="960" y="119" class="s">不改变权重：推理与部署阶段</text>
+
+  <!-- 预训练 -->
+  <rect x="40" y="160" width="250" height="200" rx="12" fill="#f3f7fe" stroke="#99b5d6" stroke-width="2"/>
+  <text x="60" y="198" class="h">预训练</text>
+  <text x="60" y="232" class="b">海量网页、书籍、代码</text>
+  <text x="60" y="262" class="b">目标：预测下一个 token</text>
+  <text x="60" y="292" class="s">万亿级 token</text>
+  <text x="60" y="320" class="s">算力占比最大</text>
+  <text x="60" y="346" class="m">产物：基座模型（Base）</text>
+
+  <!-- mid-training -->
+  <rect x="330" y="160" width="250" height="200" rx="12" fill="#f8fafc" stroke="#b8c4d2" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="350" y="198" class="h">中期训练（可选）</text>
+  <text x="350" y="232" class="b">高质量代码、数学、</text>
+  <text x="350" y="262" class="b">长文档、合成推理语料</text>
+  <text x="350" y="292" class="s">目标仍以下一 token 为主</text>
+  <text x="350" y="320" class="s">也称持续预训练 CPT</text>
+  <text x="350" y="346" class="m">产物：增强的基座</text>
+
+  <!-- 后训练 -->
+  <rect x="620" y="160" width="280" height="200" rx="12" fill="#e8f2ed" stroke="#93b5a2" stroke-width="2.4"/>
+  <text x="640" y="198" class="h">后训练</text>
+  <text x="640" y="232" class="b">示范 → SFT</text>
+  <text x="640" y="262" class="b">偏好 → DPO / 奖励模型</text>
+  <text x="640" y="292" class="b">奖励 → 强化学习 RL</text>
+  <text x="640" y="320" class="s">数据量通常远小于预训练</text>
+  <text x="640" y="346" class="m">产物：Instruct / 推理 / agent 模型</text>
+
+  <!-- 部署 -->
+  <rect x="940" y="160" width="420" height="200" rx="12" fill="#fbf8f2" stroke="#d3c3a2" stroke-width="2"/>
+  <text x="960" y="198" class="h">部署与使用</text>
+  <text x="960" y="232" class="b">系统提示词、工具定义</text>
+  <text x="960" y="262" class="b">检索（RAG）、记忆（memory）</text>
+  <text x="960" y="292" class="b">采样、搜索、Best-of-N</text>
+  <text x="960" y="320" class="s">改变模型看到的输入或选择方式</text>
+  <text x="960" y="346" class="m">产生 trace：执行记录</text>
+
+  <path class="f" d="M290 260 H322"/>
+  <path class="f" d="M580 260 H612"/>
+  <path class="f" d="M900 260 H932"/>
+
+  <!-- 反馈回路 -->
+  <path class="dash" d="M1150 362 V430 H760 V368"/>
+  <text x="790" y="458" class="s">执行记录经筛选、标注与转换，成为后训练数据</text>
+
+  <!-- 模型类型说明 -->
+  <rect x="40" y="490" width="1320" height="140" rx="12" fill="#f8fafc" stroke="#d8e0e8"/>
+  <text x="60" y="526" class="h" style="font-size:21px">常见的开源模型版本</text>
+  <text x="60" y="562" class="b">Base：会续写，不一定会回答问题　　Instruct / Chat：经过指令 SFT，通常还有偏好对齐，会按要求回答</text>
+  <text x="60" y="596" class="b">Thinking / Reasoning：常用长思维链 SFT、可验证奖励 RL 或蒸馏，回答前先输出推导过程　　Agent 模型：额外训练工具调用与多步交互</text>
+</svg>
