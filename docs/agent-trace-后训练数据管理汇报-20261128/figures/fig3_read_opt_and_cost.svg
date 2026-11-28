@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="图 3：连接复用与批量分页提速 2.09×，剩余瓶颈在载荷传输与客户端解码">
+  <defs>
+    <style>
+      text { font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 13px; fill: #64748B; }
+      .panel-title { font-size: 16px; font-weight: 700; fill: #1E293B; }
+      .label { font-size: 14px; fill: #334155; }
+      .label-bold { font-size: 14px; font-weight: 700; fill: #1E293B; }
+      .val { font-size: 15px; font-weight: 700; }
+      .val-lg { font-size: 17px; font-weight: 700; }
+      .axis { font-size: 13px; fill: #64748B; }
+      .note { font-size: 12px; fill: #64748B; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="420" fill="#FFFFFF" rx="8"/>
+  <text x="28" y="34" class="title">图 3：连接复用与批量分页提速 2.09×，剩余瓶颈在载荷传输与客户端解码</text>
+  <text x="28" y="56" class="sub">P1 实测（SWE-smith, N=400, C=64 MiB）；R=12 时 1/R 乐观参考可由 7,860 ms 降至 447 ms（17.59×）</text>
+  <rect x="28" y="74" width="904" height="310" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="48" y="104" class="panel-title">单步读取耗时 fetch p50（B=128, ρ=0.50, R=4；每步 256 条 / 100.5 MiB）</text>
+  <line x1="332.0" y1="120" x2="332.0" y2="350" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <text x="332.0" y="370" text-anchor="middle" class="axis">0 ms</text>
+  <line x1="444.5" y1="120" x2="444.5" y2="350" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <text x="444.5" y="370" text-anchor="middle" class="axis">1000 ms</text>
+  <line x1="557.0" y1="120" x2="557.0" y2="350" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <text x="557.0" y="370" text-anchor="middle" class="axis">2000 ms</text>
+  <line x1="669.5" y1="120" x2="669.5" y2="350" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <text x="669.5" y="370" text-anchor="middle" class="axis">3000 ms</text>
+  <line x1="782.0" y1="120" x2="782.0" y2="350" stroke="#E2E8F0" stroke-dasharray="4,4"/>
+  <text x="782.0" y="370" text-anchor="middle" class="axis">4000 ms</text>
+  <text x="320" y="158" text-anchor="end" class="label-bold">PG 基线（193 SQL）</text>
+  <rect x="332.0" y="138" width="190.1" height="30" rx="4" fill="#F97316"/>
+  <rect x="522.1" y="138" width="247.8" height="30" rx="4" fill="#DC2626"/>
+  <text x="427.0" y="158" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#FFFFFF;">建连+元数据 1.69s</text>
+  <text x="645.9" y="158" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#FFFFFF;">取行+解码校验 2.13s</text>
+  <text x="779.8" y="152" class="val" fill="#DC2626">3,892 ms</text>
+  <text x="779.8" y="167" class="note">1.00×（基线）</text>
+  <text x="320" y="204" text-anchor="end" class="label-bold">PG 连接复用（193 SQL）</text>
+  <rect x="332.0" y="184" width="247.7" height="30" rx="5" fill="#EA580C"/>
+  <text x="589.7" y="198" class="val" fill="#EA580C">2,202 ms</text>
+  <text x="589.7" y="213" class="note">1.77×</text>
+  <text x="320" y="250" text-anchor="end" class="label-bold">PG 连接复用 + 批查询（6 SQL）</text>
+  <rect x="332.0" y="230" width="209.4" height="30" rx="5" fill="#0284C7"/>
+  <text x="551.4" y="244" class="val" fill="#0284C7">1,861 ms</text>
+  <text x="551.4" y="259" class="note">2.09×（语义等价）</text>
+  <text x="320" y="296" text-anchor="end" class="label-bold">PG 仅取首条 1/R（3 SQL）</text>
+  <rect x="332.0" y="276" width="49.8" height="30" rx="5" fill="#0F766E"/>
+  <text x="391.8" y="290" class="val" fill="#0F766E">443 ms</text>
+  <text x="391.8" y="305" class="note">8.79×（乐观参考*）</text>
+  <text x="320" y="342" text-anchor="end" class="label-bold">内存参考（memory）</text>
+  <rect x="332.0" y="322" width="5.0" height="30" rx="5" fill="#334155"/>
+  <text x="347.0" y="336" class="val" fill="#334155">25.4 ms</text>
+  <text x="347.0" y="351" class="note">优化后 PG 仍慢 ~73×</text>
+  <text x="28" y="406" class="note">*注：1/R 模式固定取首条、跳过全候选熵重算，仅作削减 R 路读放大的乐观参考；PG 收益在解耦与持久化，代价为持续读取开销。</text>
+</svg>
