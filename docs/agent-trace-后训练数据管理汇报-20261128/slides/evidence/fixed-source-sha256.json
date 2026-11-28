@@ -1,0 +1,27 @@
+[
+  {
+    "file": "run_exgrpo.sh",
+    "url": "https://raw.githubusercontent.com/ElliottYan/LUFFY/01f4ae066249e6965ce0d5512ccdf99a12895c74/ExGRPO/exp_scripts/run_exgrpo.sh",
+    "sha256": "efadcd30ddc2b3e84b550e4d100846ed75c0332b4b8698a092e50e26500978c1"
+  },
+  {
+    "file": "experience_trainer_ops.py",
+    "url": "https://raw.githubusercontent.com/ElliottYan/LUFFY/01f4ae066249e6965ce0d5512ccdf99a12895c74/ExGRPO/exgrpo/verl/verl/mix_src/experience/experience_trainer_ops.py",
+    "sha256": "c80a8a53627ea1a9bce73d6f10b7b5198ff101a2fc097a2e10293f86ce8cbd88"
+  },
+  {
+    "file": "experience_helpers.py",
+    "url": "https://raw.githubusercontent.com/ElliottYan/LUFFY/01f4ae066249e6965ce0d5512ccdf99a12895c74/ExGRPO/exgrpo/verl/verl/mix_src/experience/experience_helpers.py",
+    "sha256": "9ad802cc4819333079c193242956557512cbc1caa6d9ca98e6286fa7ddcb0fc0"
+  },
+  {
+    "file": "experience_collate_fn.py",
+    "url": "https://raw.githubusercontent.com/ElliottYan/LUFFY/01f4ae066249e6965ce0d5512ccdf99a12895c74/ExGRPO/exgrpo/verl/verl/mix_src/experience/experience_collate_fn.py",
+    "sha256": "b3630ce11d9d07db900e910a6a2edf6821d34fe94074c3d827629eb799215a86"
+  },
+  {
+    "file": "mix_trainer_experience.py",
+    "url": "https://raw.githubusercontent.com/ElliottYan/LUFFY/01f4ae066249e6965ce0d5512ccdf99a12895c74/ExGRPO/exgrpo/verl/verl/mix_src/mix_trainer_experience.py",
+    "sha256": "c67bcf66f82e27722af9921718f17bc2c91027701d5f93e07a23829a68fdb8a6"
+  }
+]

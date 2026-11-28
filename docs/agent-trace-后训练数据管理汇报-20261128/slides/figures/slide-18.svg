@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">03 执行与训练  |  版本与职责</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">不同版本选择了不同的运行状态管理方式</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">固定提交对照：v0.3.0（3b5d7338）与 v1.0 系列（2070bad5）。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">18 / 23</text>
+<rect x="48" y="181" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="58" y="202.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">维度</text>
+<text x="218" y="202.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">v0.3.0</text>
+<text x="570" y="202.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">v1.0 系列</text>
+<rect x="48" y="218" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="243.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">核心组织</text>
+<text x="218" y="243.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">LightningStore + Adapter</text>
+<text x="570" y="243.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">Gateway + Controller + Trainer</text>
+<line x1="48" y1="278" x2="912" y2="278" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="278" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="58" y="303.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">运行数据</text>
+<text x="218" y="303.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">Rollout → Attempt → Span</text>
+<text x="570" y="303.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">Rollout → Event → 训练批</text>
+<line x1="48" y1="338" x2="912" y2="338" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="338" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="363.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">所查状态后端</text>
+<text x="218" y="363.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">内存 / MongoDB</text>
+<text x="570" y="363.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">进程内字典</text>
+<line x1="48" y1="398" x2="912" y2="398" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="398" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="58" y="423.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">主要职责</text>
+<text x="218" y="423.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">多范式数据与资源协调</text>
+<text x="570" y="423.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">沿用Agent执行框架</text>
+<text x="570" y="444.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">开展在线强化学习</text>
+<line x1="48" y1="458" x2="912" y2="458" stroke="#D6DEE3" stroke-width="1.2"/>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">v0.3可持久化运行记录；v1.0网关以进程内状态协调当前运行。</text>
+</svg>

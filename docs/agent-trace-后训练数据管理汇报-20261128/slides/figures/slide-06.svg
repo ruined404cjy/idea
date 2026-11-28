@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 轨迹复用  |  论文效果与成本</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">论文报告评测效果改善，平均训练步耗时增加</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">7B参数模型：六项数学评测均值与平均训练步耗时。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">06 / 23</text>
+<text x="48" y="201.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">六项数学基准均值</text>
+<text x="48" y="261.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">On-Policy</text>
+<rect x="178" y="246" width="137.41" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="324.40999999999997" y="262.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">45.3</text>
+<text x="48" y="324.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">ExGRPO</text>
+<rect x="178" y="309" width="146.51000000000002" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="333.51" y="325.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">48.3</text>
+<text x="506" y="201.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">平均训练步耗时 / 秒</text>
+<text x="506" y="261.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">On-Policy</text>
+<rect x="636" y="246" width="121.60173913043478" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="766.6017391304348" y="262.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">155.38</text>
+<text x="506" y="324.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">ExGRPO</text>
+<rect x="636" y="309" width="144.72" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="789.72" y="325.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">184.92</text>
+<rect x="48" y="389" width="864" height="63" rx="5" fill="#EAF0EC" stroke="#EAF0EC" stroke-width=".7"/>
+<text x="68" y="426.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#65877B">作者 8 GPU 配置：202,011 条经验，约 1.77 GB；平均单步开销 +19%。</text>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">作者论文结果；成绩取 Table 1，时间与内存取 v2 附录 E.5。总训练成本另需匹配训练步数。</text>
+</svg>

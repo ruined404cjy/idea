@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  负载与规模</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">长轨迹放大单条体积，也放大每步读取量</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">N活跃：活跃题数；R：每题历史数；B：批题数；ρ：经验题比例。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">09 / 23</text>
+<text x="48" y="199.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">单条核心数据 / KiB</text>
+<text x="48" y="259.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">短数学</text>
+<rect x="205" y="244" width="5.984" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="219.984" y="260.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">16</text>
+<text x="48" y="321.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">长轨迹 16K</text>
+<rect x="205" y="306" width="109.956" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="323.956" y="322.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">约 294</text>
+<text x="48" y="383.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">长轨迹 64K</text>
+<rect x="205" y="368" width="162.316" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="376.31600000000003" y="384.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">约 434</text>
+<rect x="535" y="178" width="377" height="263" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="555" y="217.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#55768A">两个需要分别规划的规模</text>
+<text x="555" y="277.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">经验池核心数据</text>
+<text x="555" y="300.40000000000003" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">≈ N活跃 × R × 单条大小</text>
+<text x="555" y="372.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">每个采集批候选核心数据</text>
+<text x="555" y="395.40000000000003" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">≈ B × ρ × R × 单条大小</text>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">核心数据：文本、token ID、旧 log_probs。16K / 64K 为合成张量预算，保留完整真实文本。</text>
+</svg>

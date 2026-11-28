@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 轨迹复用  |  GRPO</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">GRPO 用同题候选的奖励差异产生学习信号</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">GRPO：组相对策略优化。每个采集批 B 道题，每题 K 条候选；示例 B=128、K=8。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">03 / 23</text>
+<text x="48" y="197.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">同一题 → 生成 8 条候选 → 评分 → 组内比较 → 更新策略</text>
+<text x="48" y="278.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">有对有错</text>
+<rect x="187" y="247" width="42" height="48" rx="6" fill="#EAF0EC" stroke="#EAF0EC" stroke-width=".7"/>
+<text x="201" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#65877B">1</text>
+<rect x="239" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="253" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="291" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="305" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="343" y="247" width="42" height="48" rx="6" fill="#EAF0EC" stroke="#EAF0EC" stroke-width=".7"/>
+<text x="357" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#65877B">1</text>
+<rect x="395" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="409" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="447" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="461" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="499" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="513" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="551" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="565" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<text x="635" y="275.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#65877B">相对优势有正有负</text>
+<text x="48" y="386.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">全部错误</text>
+<rect x="187" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="201" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="239" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="253" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="291" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="305" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="343" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="357" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="395" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="409" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="447" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="461" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="499" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="513" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<rect x="551" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="565" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
+<text x="635" y="383.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#A1835D">奖励相同，相对优势为 0</text>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">二元奖励示例：正确为 1，错误为 0。全对组的相对奖励优势也为 0。</text>
+</svg>

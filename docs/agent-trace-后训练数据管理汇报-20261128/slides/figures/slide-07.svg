@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  设计与比较对象</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">对齐数据结构与读取结果，再比较存储收益与代价</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">固定 512 条真实 SWE-smith 对话文本，扩展经验池规模。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">07 / 23</text>
+<rect x="48" y="180" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="58" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">后端</text>
+<text x="244" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">保存方式</text>
+<text x="581" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">比较用途</text>
+<rect x="48" y="217" width="864" height="66" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">全池 pickle</text>
+<text x="244" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">Python 内存 + 整池文件</text>
+<text x="581" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">容量、保存与恢复对照</text>
+<line x1="48" y1="283" x2="912" y2="283" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="283" width="864" height="66" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="58" y="308.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">memory</text>
+<text x="244" y="308.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">相同字段与读取接口</text>
+<text x="581" y="308.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">读取性能基线</text>
+<line x1="48" y1="349" x2="912" y2="349" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="349" width="864" height="66" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="374.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">PostgreSQL</text>
+<text x="244" y="374.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">事务持续写入 + 状态检查点</text>
+<text x="581" y="374.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">外部存储与共享提交</text>
+<line x1="48" y1="415" x2="912" y2="415" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="426" width="864" height="55" rx="4" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
+<text x="66" y="456.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#A1835D">512条真实文本循环扩展，数组按固定规则合成；测量数据存储。</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="56" y="57.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#55768A">AGENT TRACE  /  后训练数据管理</text>
+<rect x="56" y="136" width="7" height="190" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="87" y="185.2" font-family="Microsoft YaHei" font-size="40" font-weight="700" fill="#263747">轨迹复用与数据管理</text>
+<text x="89" y="292.54" font-family="Microsoft YaHei" font-size="23" font-weight="400" fill="#596B79">从 ExGRPO 的经验池，到 Agent Lightning 的执行与训练接口</text>
+<text x="88" y="412.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#65877B">01</text>
+<text x="88" y="452.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">轨迹复用</text>
+<text x="363" y="412.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#65877B">02</text>
+<text x="363" y="452.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">存储实验</text>
+<text x="638" y="412.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#65877B">03</text>
+<text x="638" y="452.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">执行接口与后续验证</text>
+<text x="88" y="508.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">组内技术汇报  ·  2026 年 11 月 28 日</text>
+</svg>

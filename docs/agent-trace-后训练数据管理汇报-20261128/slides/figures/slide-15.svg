@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  多生产者提交</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">事务后端支持多生产者并发提交</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">单客户端进程，1 / 4 个生产线程；4 核 PG；含重试与冲突注入。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">15 / 23</text>
+<text x="48" y="207.54" font-family="Microsoft YaHei" font-size="23" font-weight="700" fill="#263747">提交阶段有效组 / 秒</text>
+<text x="48" y="282.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">1 个生产线程</text>
+<rect x="213" y="267" width="97.71428571428571" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="319.7142857142857" y="283.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">4.50</text>
+<text x="48" y="367.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">4 个生产线程</text>
+<rect x="213" y="352" width="251.8857142857143" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="473.8857142857143" y="368.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">11.60</text>
+<rect x="659" y="183" width="253" height="248" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="681" y="242.28" font-family="Microsoft YaHei" font-size="36" font-weight="700" fill="#65877B">2.58×</text>
+<text x="681" y="292.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">每轮128组成功</text>
+<text x="681" y="313.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">13次重试获识别</text>
+<text x="681" y="333.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">3次冲突按预期拒绝</text>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">计时至全部组接收完毕；训练步发布及回读另计。每档432次，两档共864次请求。</text>
+</svg>

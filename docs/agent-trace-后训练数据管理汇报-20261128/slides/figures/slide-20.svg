@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">03 执行与训练  |  相关系统分工</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">三类系统分别覆盖复用、执行接口与训练数据流转</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">跨运行的共享消费需要明确生命周期和数据交付条件。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">20 / 23</text>
+<rect x="48" y="184" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="58" y="205.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">系统</text>
+<text x="253" y="205.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">主要管理对象</text>
+<text x="593" y="205.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">对应消费</text>
+<rect x="48" y="221" width="864" height="76" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="247.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">ExGRPO</text>
+<text x="253" y="247.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">按题组织的成功经验</text>
+<text x="593" y="247.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">经验选择与混合组更新</text>
+<line x1="48" y1="297" x2="912" y2="297" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="297" width="864" height="76" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="58" y="323.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">Agent Lightning</text>
+<text x="253" y="323.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">执行状态、模型交互与奖励</text>
+<text x="593" y="323.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">既有 Agent 接入训练</text>
+<line x1="48" y1="373" x2="912" y2="373" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="373" width="864" height="76" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="399.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">TransferQueue</text>
+<text x="253" y="399.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">训练中样本字段与大张量</text>
+<text x="593" y="399.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">训练进程按字段就绪情况读取</text>
+<line x1="48" y1="449" x2="912" y2="449" stroke="#D6DEE3" stroke-width="1.2"/>
+<text x="48" y="479.68" font-family="Microsoft YaHei" font-size="16" font-weight="700" fill="#65877B">进一步验证：一次运行结束后，轨迹如何供其他训练、重评分和分析任务继续使用。</text>
+</svg>

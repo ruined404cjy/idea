@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  候选选择与读放大</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">最终复用一条，选择过程却需要读取 R 条</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">R 同时影响经验池容量和每步消费工作量。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">13 / 23</text>
+<rect x="48" y="185" width="253" height="220" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="66" y="221.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">读取全部 R 条</text>
+<text x="66" y="282.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">64 经验题 × 4 条</text>
+<text x="66" y="303.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
+<text x="66" y="323.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">读取 256 条历史候选</text>
+<rect x="349" y="185" width="243" height="220" rx="8" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="367" y="221.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">当前策略选择</text>
+<text x="367" y="282.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">评估各候选</text>
+<text x="367" y="303.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
+<text x="367" y="323.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">每题选 1 条历史成功轨迹</text>
+<rect x="640" y="185" width="272" height="220" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="658" y="221.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">最终复用 64 条</text>
+<text x="658" y="282.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">256 条读入 → 64 条使用</text>
+<text x="658" y="303.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
+<text x="658" y="323.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">历史数越多，读取越大</text>
+<line x1="306" y1="286" x2="343" y2="286" stroke="#55768A" stroke-width="1.5"/>
+<polygon points="343,286 336.5525730419798,288.72592839616055 336.5525730419798,283.27407160383945" fill="#55768A"/>
+<line x1="597" y1="286" x2="634" y2="286" stroke="#55768A" stroke-width="1.5"/>
+<polygon points="634,286 627.5525730419798,288.72592839616055 627.5525730419798,283.27407160383945" fill="#55768A"/>
+<text x="48" y="449.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#A1835D">批量读取全部候选：1.86秒；固定首条：0.44秒（R=4，选择规则改变）。</text>
+</svg>

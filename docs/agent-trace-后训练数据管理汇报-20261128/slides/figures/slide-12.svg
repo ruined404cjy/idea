@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  读取路径</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">连接复用与批量查询有效，剩余读取成本仍大</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">固定实验条件：B=128、ρ=0.50、R=4；每步读取 256 条历史候选。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">12 / 23</text>
+<text x="48" y="205.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">PG 初始路径</text>
+<rect x="245" y="190" width="360.6494" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="614.6494" y="206.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">3,891.9</text>
+<text x="48" y="270.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">连接复用</text>
+<rect x="245" y="255" width="204.01493333333332" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="458.0149333333333" y="271.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">2,201.6</text>
+<text x="48" y="335.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">批量查询与分页</text>
+<rect x="245" y="320" width="172.46193333333332" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
+<text x="426.4619333333333" y="336.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">1,861.1</text>
+<text x="48" y="400.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">内存参考</text>
+<rect x="245" y="385" width="2.353733333333333" height="27" rx="0" fill="#A1835D" stroke="#A1835D" stroke-width=".7"/>
+<text x="256.35373333333337" y="401.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#A1835D">25.4</text>
+<text x="785" y="212.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#596B79">中位读取</text>
+<text x="785" y="233.16" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#596B79">毫秒</text>
+<text x="785" y="332.58" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">SQL 次数</text>
+<text x="785" y="356.52" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">193 → 6</text>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">相同批配置下的读取时间；批量PG仍为内存约73倍。计时到客户端解码与校验结束。</text>
+</svg>

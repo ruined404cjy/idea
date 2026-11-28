@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  数据库运行条件</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">缓冲区与恢复执行计划影响部署表现</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">容量、读取和恢复需要分别测量。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">14 / 23</text>
+<rect x="48" y="180" width="414" height="274" rx="8" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="66" y="216.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">服务端内存受限</text>
+<text x="66" y="277.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">容器始终限512 MiB</text>
+<text x="66" y="298.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">数据151 MiB → 4.30 GiB</text>
+<text x="66" y="318.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">读取中位数1.81 → 2.11秒</text>
+<text x="66" y="339.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">TOAST命中83.4% → 27.2%</text>
+<rect x="498" y="180" width="414" height="274" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="516" y="216.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">运行状态恢复</text>
+<text x="516" y="277.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">24,000 条恢复：22.74 秒</text>
+<text x="516" y="298.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
+<text x="516" y="318.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">独立诊断：重复聚合6,000次</text>
+<text x="516" y="339.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">UPDATE耗时28.95秒</text>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">左：保留OS缓存、本机NVMe串行读。右：独立回滚诊断，统计信息与物化方案待验证。</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
+<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  对照变量</text>
+<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">四组对照分别测量体积、容量、读取与恢复</text>
+<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">固定其余条件后改变目标变量；补充实验扩大规模并拆分开销。</text>
+<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">08 / 23</text>
+<rect x="48" y="180" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="58" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">基础对照</text>
+<text x="243" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">改变的条件</text>
+<text x="573" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">观察的影响</text>
+<rect x="48" y="217" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E1 · 负载</text>
+<text x="243" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">短数学 / 长编码文本</text>
+<text x="573" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">单条体积与缓存表现</text>
+<line x1="48" y1="277" x2="912" y2="277" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="277" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="58" y="302.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E2 · 池容量</text>
+<text x="243" y="302.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">活跃题数 N_active</text>
+<text x="243" y="323.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">客户端缓存固定64 MiB</text>
+<text x="573" y="302.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">总容量与驱动内存</text>
+<line x1="48" y1="337" x2="912" y2="337" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="337" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="58" y="362.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E3 · 单步读取</text>
+<text x="243" y="362.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">批题数B、经验题比例ρ</text>
+<text x="243" y="383.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">每题历史数R、缓存容量C</text>
+<text x="573" y="362.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">候选读取量与延迟</text>
+<line x1="48" y1="397" x2="912" y2="397" stroke="#D6DEE3" stroke-width="1.2"/>
+<rect x="48" y="397" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="58" y="422.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E4 · 持久化与并发</text>
+<text x="243" y="422.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">恢复方式、生产线程数P</text>
+<text x="573" y="422.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">保存停顿、恢复与提交</text>
+<line x1="48" y1="457" x2="912" y2="457" stroke="#D6DEE3" stroke-width="1.2"/>
+<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">补充对照：P1 连接与查询优化；P2 更大经验池；P3 受限内存；P4 张量预算。</text>
+</svg>

@@ -1,66 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="图 1：短数学基准掩盖了长多轮 Agent Trace 的容量与缓存压力">
-  <defs>
-    <style>
-      text { font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif; }
-      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
-      .sub { font-size: 13px; fill: #64748B; }
-      .panel-title { font-size: 16px; font-weight: 700; fill: #1E293B; }
-      .label { font-size: 14px; fill: #334155; }
-      .label-bold { font-size: 14px; font-weight: 700; fill: #1E293B; }
-      .val { font-size: 15px; font-weight: 700; }
-      .val-lg { font-size: 17px; font-weight: 700; }
-      .axis { font-size: 13px; fill: #64748B; }
-      .note { font-size: 12px; fill: #64748B; }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="960" height="420" fill="#FFFFFF" rx="8"/>
-  <text x="28" y="34" class="title">图 1：短数学基准掩盖了长多轮 Agent Trace 的容量与缓存压力</text>
-  <text x="28" y="56" class="sub">E1 / P4 实测（N=400 题 × 4 条 = 1,600 条；右图为 memory/PG 热缓存态）</text>
-  <rect x="28" y="74" width="472" height="310" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="48" y="104" class="panel-title">同池三段原始载荷（N=400 题 × 4 条）</text>
-  <line x1="68" y1="330" x2="474" y2="330" stroke="#CBD5E1" stroke-width="1.5"/>
-  <line x1="68" y1="277.1" x2="474" y2="277.1" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="62" y="281.1" text-anchor="end" class="axis">200</text>
-  <line x1="68" y1="224.3" x2="474" y2="224.3" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="62" y="228.3" text-anchor="end" class="axis">400</text>
-  <line x1="68" y1="171.4" x2="474" y2="171.4" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="62" y="175.4" text-anchor="end" class="axis">600</text>
-  <rect x="88.0" y="322.0" width="74" height="8.0" rx="6" fill="#94A3B8"/>
-  <text x="125" y="298.0" text-anchor="middle" class="val" fill="#475569">25 MiB</text>
-  <text x="125" y="315.0" text-anchor="middle" class="axis" fill="#475569">(1.0×)</text>
-  <text x="125" y="352" text-anchor="middle" class="label-bold">短数学</text>
-  <text x="125" y="370" text-anchor="middle" class="axis">1K 预算</text>
-  <rect x="218.0" y="208.3" width="74" height="121.7" rx="6" fill="#0284C7"/>
-  <text x="255" y="184.3" text-anchor="middle" class="val" fill="#0369A1">461 MiB</text>
-  <text x="255" y="201.3" text-anchor="middle" class="axis" fill="#0369A1">(18.4×)</text>
-  <text x="255" y="352" text-anchor="middle" class="label-bold">SWE-smith</text>
-  <text x="255" y="370" text-anchor="middle" class="axis">16K 预算</text>
-  <rect x="348.0" y="150.7" width="74" height="179.3" rx="6" fill="#DC2626"/>
-  <text x="385" y="126.7" text-anchor="middle" class="val" fill="#B91C1C">679 MiB</text>
-  <text x="385" y="143.7" text-anchor="middle" class="axis" fill="#B91C1C">(27.1×)</text>
-  <text x="385" y="352" text-anchor="middle" class="label-bold">SWE-smith</text>
-  <text x="385" y="370" text-anchor="middle" class="axis">64K 预算</text>
-  <rect x="524" y="74" width="408" height="310" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="544" y="104" class="panel-title">64 MiB 客户端 LRU 命中率</text>
-  <line x1="564" y1="330" x2="904" y2="330" stroke="#CBD5E1" stroke-width="1.5"/>
-  <line x1="564" y1="283.8" x2="904" y2="283.8" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="558" y="287.8" text-anchor="end" class="axis">25%</text>
-  <line x1="564" y1="237.5" x2="904" y2="237.5" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="558" y="241.5" text-anchor="end" class="axis">50%</text>
-  <line x1="564" y1="191.2" x2="904" y2="191.2" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="558" y="195.2" text-anchor="end" class="axis">75%</text>
-  <line x1="564" y1="145.0" x2="904" y2="145.0" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="558" y="149.0" text-anchor="end" class="axis">100%</text>
-  <rect x="611.0" y="145.0" width="88" height="185.0" rx="6" fill="#0F766E"/>
-  <text x="655" y="135.0" text-anchor="middle" class="val-lg" fill="#0F766E">100.0%</text>
-  <text x="655" y="352" text-anchor="middle" class="label-bold">短数学</text>
-  <text x="655" y="370" text-anchor="middle" class="axis">1K 预算</text>
-  <rect x="771.0" y="317.6" width="88" height="12.4" rx="6" fill="#DC2626"/>
-  <text x="815" y="307.6" text-anchor="middle" class="val-lg" fill="#B91C1C">6.7%</text>
-  <text x="815" y="352" text-anchor="middle" class="label-bold">SWE-smith</text>
-  <text x="815" y="370" text-anchor="middle" class="axis">16K 预算</text>
-  <path d="M 705 162 Q 738 205 762 288" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,4"/>
-  <polygon points="762,294 756,282 768,283" fill="#DC2626"/>
-  <text x="760" y="210" text-anchor="start" class="val" fill="#B91C1C">-93.3 pp</text>
-  <text x="28" y="406" class="note">注：SWE-smith 保留完整真实多轮文本，16K/64K 为合成 token/logprob 张量元素预算；legacy_pickle 不经 LRU。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img">
+<title>图1：固定1,600条的总核心载荷与客户端缓存命中率</title>
+<rect width="960" height="440" fill="white"/>
+<text x="25" y="32" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#263747" font-weight="700">图1：固定1,600条的总核心载荷与客户端缓存命中率</text>
+<text x="25" y="58" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">400道活跃题 × 每题4条；真实SWE-smith文本配合确定性合成数组</text>
+<text x="35" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263747" font-weight="700">总核心载荷 / MiB</text>
+<text x="535" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263747" font-weight="700">64 MiB客户端LRU热缓存命中率</text>
+<text x="35" y="174" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">短数学 1K</text>
+<rect x="160" y="155" width="8.928571428571429" height="26" fill="#55768A"/>
+<text x="178.92857142857142" y="174" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#55768A" font-weight="700">25</text>
+<text x="35" y="250" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">长轨迹 16K</text>
+<rect x="160" y="231" width="164.5" height="26" fill="#65877B"/>
+<text x="334.5" y="250" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#65877B" font-weight="700">460.6</text>
+<text x="35" y="326" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">长轨迹 64K</text>
+<rect x="160" y="307" width="242.32142857142858" height="26" fill="#65877B"/>
+<text x="412.32142857142856" y="326" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#65877B" font-weight="700">678.5</text>
+<text x="535" y="143" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">短数学1K</text>
+<rect x="535" y="155" width="300.0" height="28" fill="#65877B"/>
+<text x="840.0" y="175" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#65877B" font-weight="700">100.0%</text>
+<text x="535" y="258" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">长轨迹16K</text>
+<rect x="535" y="270" width="20.1" height="28" fill="#A36E68"/>
+<text x="560.1" y="290" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#A36E68" font-weight="700">6.7%</text>
+<text x="35" y="387" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#596B79" font-weight="400">核心载荷增加18.4倍（16K）或27.1倍（64K）。缓存结果对应memory/PG后端。</text>
+<text x="35" y="414" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">核心只计文本、token ID与旧对数概率；16K/64K是数组元素预算。</text>
 </svg>

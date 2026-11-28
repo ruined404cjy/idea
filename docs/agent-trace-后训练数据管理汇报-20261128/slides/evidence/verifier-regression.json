@@ -1,0 +1,113 @@
+[
+  {
+    "case": "missing_package_report_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": true,
+    "errors": [
+      "完整交付缺少：report.md",
+      "来源键 R包内链接缺失：../report.md",
+      "来源键 P包内链接缺失：../report.md#storage-results",
+      "来源键 Q包内链接缺失：../report.md#storage-basics",
+      "README.md包内链接缺失：report.md",
+      "slides/evidence/source-conversations.md包内链接缺失：../../report.md",
+      "slides/来源与证据.md包内链接缺失：../report.md",
+      "slides/来源与证据.md包内链接缺失：../report.md#storage-results",
+      "slides/来源与证据.md包内链接缺失：../report.md#storage-basics",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-basics",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-basics",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-basics",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-basics",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-results",
+      "slides/逐页讲稿.md包内链接缺失：../report.md#storage-basics",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "slides/逐页讲稿.md包内链接缺失：../report.md",
+      "speaker-notes.md包内链接缺失：report.md",
+      "speaker-notes.md包内链接缺失：report.md#1-背景原理从-grpo-到-exgrpo-的工作流程"
+    ]
+  },
+  {
+    "case": "missing_external_content_passes",
+    "passed": true,
+    "exit_code": 0,
+    "notes_match": true,
+    "errors": []
+  },
+  {
+    "case": "missing_external_full_sources_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": true,
+    "errors": [
+      "原工作区来源缺失：../../absent-source.md"
+    ]
+  },
+  {
+    "case": "missing_internal_link_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": true,
+    "errors": [
+      "slides/逐页讲稿.md包内链接缺失：figures/absent.svg"
+    ]
+  },
+  {
+    "case": "changed_pptx_notes_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": false,
+    "errors": [
+      "第1页PPTX备注不一致"
+    ]
+  },
+  {
+    "case": "changed_pptx_text_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": true,
+    "errors": [
+      "第1页PPTX正文与布局记录不一致"
+    ]
+  },
+  {
+    "case": "stale_markdown_supplement_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": false,
+    "errors": [
+      "Markdown附录与构建源不一致"
+    ]
+  },
+  {
+    "case": "timing_segment_drift_fails",
+    "passed": true,
+    "exit_code": 1,
+    "notes_match": true,
+    "errors": [
+      "分段时间预算不一致"
+    ]
+  },
+  {
+    "case": "restored_content_passes",
+    "passed": true,
+    "exit_code": 0,
+    "notes_match": true,
+    "errors": []
+  }
+]

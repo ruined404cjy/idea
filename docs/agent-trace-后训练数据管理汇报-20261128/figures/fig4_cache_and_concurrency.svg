@@ -1,65 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="图 4：受限内存下的缓冲压力表现与多生产者事务并发扩展">
-  <defs>
-    <style>
-      text { font-family: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'WenQuanYi Micro Hei', sans-serif; }
-      .title { font-size: 20px; font-weight: 700; fill: #0F172A; }
-      .sub { font-size: 13px; fill: #64748B; }
-      .panel-title { font-size: 16px; font-weight: 700; fill: #1E293B; }
-      .label { font-size: 14px; fill: #334155; }
-      .label-bold { font-size: 14px; font-weight: 700; fill: #1E293B; }
-      .val { font-size: 15px; font-weight: 700; }
-      .val-lg { font-size: 17px; font-weight: 700; }
-      .axis { font-size: 13px; fill: #64748B; }
-      .note { font-size: 12px; fill: #64748B; }
-    </style>
-  </defs>
-  <rect x="0" y="0" width="960" height="420" fill="#FFFFFF" rx="8"/>
-  <text x="28" y="34" class="title">图 4：受限内存下的缓冲压力表现与多生产者事务并发扩展</text>
-  <text x="28" y="56" class="sub">左：P3 512 MiB 容器（shared_buffers=128MB, pg_pooled_batch）；右：E4 含 10% 重试与 2% 冲突注入（432 请求）</text>
-  <rect x="28" y="74" width="492" height="310" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="48" y="104" class="panel-title">512 MiB 受限 PG 容器：命中率与读取耗时</text>
-  <line x1="78" y1="328" x2="494" y2="328" stroke="#CBD5E1" stroke-width="1.5"/>
-  <line x1="78" y1="283.5" x2="494" y2="283.5" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="70" y="287.5" text-anchor="end" class="axis">25%</text>
-  <line x1="78" y1="239.0" x2="494" y2="239.0" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="70" y="243.0" text-anchor="end" class="axis">50%</text>
-  <line x1="78" y1="194.5" x2="494" y2="194.5" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="70" y="198.5" text-anchor="end" class="axis">75%</text>
-  <line x1="78" y1="150.0" x2="494" y2="150.0" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="70" y="154.0" text-anchor="end" class="axis">100%</text>
-  <rect x="111.0" y="179.5" width="78" height="148.5" rx="6" fill="#0284C7"/>
-  <text x="150" y="155.5" text-anchor="middle" class="val" fill="#0369A1">命中 83.4%</text>
-  <text x="150" y="172.5" text-anchor="middle" class="note" fill="#334155">读 1.81 s</text>
-  <text x="150" y="350" text-anchor="middle" class="label-bold">0.29× 限额</text>
-  <text x="150" y="368" text-anchor="middle" class="axis">151 MiB</text>
-  <rect x="246.0" y="277.8" width="78" height="50.2" rx="6" fill="#EA580C"/>
-  <text x="285" y="253.8" text-anchor="middle" class="val" fill="#C2410C">命中 28.2%</text>
-  <text x="285" y="270.8" text-anchor="middle" class="note" fill="#334155">读 2.04 s</text>
-  <text x="285" y="350" text-anchor="middle" class="label-bold">1.44× 限额</text>
-  <text x="285" y="368" text-anchor="middle" class="axis">738 MiB</text>
-  <rect x="381.0" y="279.6" width="78" height="48.4" rx="6" fill="#DC2626"/>
-  <text x="420" y="255.6" text-anchor="middle" class="val" fill="#B91C1C">命中 27.2%</text>
-  <text x="420" y="272.6" text-anchor="middle" class="note" fill="#334155">读 2.11 s (+16.7%)</text>
-  <text x="420" y="350" text-anchor="middle" class="label-bold">8.60× 限额</text>
-  <text x="420" y="368" text-anchor="middle" class="axis">4.30 GiB</text>
-  <rect x="542" y="74" width="390" height="310" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="562" y="104" class="panel-title">4 核 PG 并发幂等摄入吞吐</text>
-  <line x1="590" y1="328" x2="906" y2="328" stroke="#CBD5E1" stroke-width="1.5"/>
-  <line x1="590" y1="280.5" x2="906" y2="280.5" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="582" y="284.5" text-anchor="end" class="axis">4</text>
-  <line x1="590" y1="233.1" x2="906" y2="233.1" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="582" y="237.1" text-anchor="end" class="axis">8</text>
-  <line x1="590" y1="185.6" x2="906" y2="185.6" stroke="#E2E8F0" stroke-dasharray="4,4"/>
-  <text x="582" y="189.6" text-anchor="end" class="axis">12</text>
-  <rect x="631.0" y="274.6" width="88" height="53.4" rx="6" fill="#64748B"/>
-  <text x="675" y="250.6" text-anchor="middle" class="val" fill="#475569">4.50 组/秒</text>
-  <text x="675" y="267.6" text-anchor="middle" class="note" fill="#475569">1.00×</text>
-  <text x="675" y="350" text-anchor="middle" class="label-bold">单生产者</text>
-  <text x="675" y="368" text-anchor="middle" class="axis">P = 1</text>
-  <rect x="781.0" y="190.3" width="88" height="137.7" rx="6" fill="#0F766E"/>
-  <text x="825" y="166.3" text-anchor="middle" class="val" fill="#0F766E">11.60 组/秒</text>
-  <text x="825" y="183.3" text-anchor="middle" class="note" fill="#0F766E">2.58×（0 失败）</text>
-  <text x="825" y="350" text-anchor="middle" class="label-bold">4 生产者并发</text>
-  <text x="825" y="368" text-anchor="middle" class="axis">P = 4</text>
-  <text x="28" y="406" class="note">注：P3 在本机 NVMe 串行负载下未清空 OS 页缓存；慢盘与高并发多读者退化需另行测量。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img">
+<title>图4：固定内存限额下的读取与生产线程并发</title>
+<rect width="960" height="440" fill="white"/>
+<text x="25" y="32" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#263747" font-weight="700">图4：固定内存限额下的读取与生产线程并发</text>
+<text x="25" y="58" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">左：PG容器始终512 MiB；右：4核PG、单客户端进程，1与4个生产线程</text>
+<text x="35" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#263747" font-weight="700">扩大关系数据后的TOAST缓冲命中</text>
+<text x="535" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#263747" font-weight="700">接收轨迹组阶段有效吞吐 / 组每秒</text>
+<text x="35" y="166" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">151 MiB</text>
+<rect x="145" y="148" width="195.99" height="25" fill="#55768A"/>
+<text x="348.99" y="166" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">83.4%</text>
+<text x="145" y="192" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">中位读取 1.81秒</text>
+<text x="35" y="231" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">738 MiB</text>
+<rect x="145" y="213" width="66.27" height="25" fill="#55768A"/>
+<text x="219.26999999999998" y="231" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">28.2%</text>
+<text x="145" y="257" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">中位读取 2.04秒</text>
+<text x="35" y="296" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">4.30 GiB</text>
+<rect x="145" y="278" width="63.92" height="25" fill="#55768A"/>
+<text x="216.92000000000002" y="296" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">27.2%</text>
+<text x="145" y="322" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">中位读取 2.11秒</text>
+<text x="535" y="141" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">1个生产线程</text>
+<rect x="535" y="153" width="95.625" height="27" fill="#65877B"/>
+<text x="640.625" y="173" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#65877B" font-weight="700">4.50</text>
+<text x="535" y="233" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">4个生产线程</text>
+<rect x="535" y="245" width="246.5" height="27" fill="#65877B"/>
+<text x="791.5" y="265" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#65877B" font-weight="700">11.60</text>
+<text x="535" y="326" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">每轮128组成功、13次重复、3次冲突</text>
+<text x="35" y="374" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#596B79" font-weight="400">每个并发度3轮、432次请求；两档合计864次。发布修订号与回读条数均通过检查。</text>
+<text x="35" y="401" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">吞吐计时至全部组接收完毕，训练步发布与回读另计。</text>
+<text x="35" y="424" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">受限内存实验使用本机NVMe、串行读并保留OS缓存。</text>
 </svg>
