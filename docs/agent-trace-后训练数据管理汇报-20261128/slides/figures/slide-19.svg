@@ -1,27 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">03 执行与训练  |  训练数据契约</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">可读的对话文本，还需要补足训练所需信息</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">同样的文字，在不同策略、编码和评分版本下属于不同训练记录。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">19 / 23</text>
-<rect x="48" y="182" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
-<text x="58" y="203.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">需要保留的内容</text>
-<text x="453" y="203.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">复用时的作用</text>
-<rect x="48" y="219" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="245.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">任务/调用/执行尝试标识</text>
-<text x="453" y="245.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">关联任务、调用、工具结果与环境</text>
-<line x1="48" y1="279" x2="912" y2="279" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="279" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="305.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">token、掩码、编码版本</text>
-<text x="453" y="305.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">保持推理与训练的序列对齐</text>
-<line x1="48" y1="339" x2="912" y2="339" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="339" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="365.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">旧 log_probs、策略与采样版本</text>
-<text x="453" y="365.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">用采样策略概率校正旧样本权重</text>
-<line x1="48" y1="399" x2="912" y2="399" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="399" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="425.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#263747">奖励、评分器与数据集快照</text>
-<text x="453" y="425.62" font-family="Microsoft YaHei" font-size="19" font-weight="400" fill="#263747">追加重评分，重建具体训练输入</text>
-<line x1="48" y1="459" x2="912" y2="459" stroke="#D6DEE3" stroke-width="1.2"/>
-<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">共享不可变输入块；概率绑定策略，奖励绑定评分器。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">Agent Trace  |  讨论</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">谢谢 · 欢迎讨论</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">容量与停顿解耦 · 前缀去重与冷热分层 · 原子发布与联合恢复</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">19 / 19</text>
+<rect x="48" y="200" width="6" height="156" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="82" y="227.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">长轨迹后训练存储须同时解耦全池刷盘停顿、R 倍读放大与多轮前缀写放大。</text>
+<text x="82" y="333.52" font-family="Microsoft YaHei" font-size="24" font-weight="700" fill="#397E76">340.8 s / 184.5×</text>
+<text x="430" y="330.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="400" fill="#596B79">ExGRPO 100k@64K 全池 fsync 保存 / PG 检查点提速</text>
+<text x="82" y="395.52" font-family="Microsoft YaHei" font-size="24" font-weight="700" fill="#397E76">20.1× / 230 项</text>
+<text x="430" y="392.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="400" fill="#596B79">主键索引子查询解统计陈旧恢复提速 / 回归测试全通过</text>
+<text x="82" y="457.52" font-family="Microsoft YaHei" font-size="24" font-weight="700" fill="#397E76">50.7× / 25.4× / 0</text>
+<text x="430" y="454.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="400" fill="#596B79">SWE-smith 前缀分块+目录写提速 / 空间缩减 / 强杀污染</text>
 </svg>

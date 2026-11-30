@@ -1,21 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  持续持久化</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">PG 把全池保存分散到日常提交阶段</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">同一 WSL 测试机（Windows 的 Linux 子系统），16,000 条。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">11 / 23</text>
-<text x="48" y="199.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">检查点保存耗时 / 秒</text>
-<text x="48" y="265.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">全池 pickle</text>
-<rect x="203" y="250" width="198.37749999999997" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
-<text x="410.37749999999994" y="266.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">10.87</text>
-<text x="48" y="335.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">PG 状态快照</text>
-<rect x="203" y="320" width="1.0749250000000001" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
-<text x="213.074925" y="336.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">0.0589</text>
-<rect x="568" y="180" width="344" height="242" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="586" y="216.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">写入时机改变</text>
-<text x="586" y="277.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">全池文件：检查点集中写入</text>
-<text x="586" y="298.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="586" y="318.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">PG：日常提交持续写入</text>
-<text x="586" y="339.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">检查点保存状态与引用</text>
-<text x="48" y="450.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">24,000 条规模：PG 驱动内存约 0.24 GiB；服务端与操作系统缓存另计。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 ExGRPO 存储实验  |  持续持久化与检查点转移</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">PostgreSQL 将检查点停顿压低 184.5×，并将内存与写入转移至服务端</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">同一 WSL 主机 16,000 条、R=4、16K 检查点对照；附 ARM 原生 PG 40k 跨架构复现。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">11 / 19</text>
+<rect x="48" y="166" width="460" height="153" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">单次检查点耗时 / 秒 · 16,000 条</text>
+<text x="62" y="217.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">全池 pickle</text>
+<line x1="62" y1="223" x2="62" y2="238" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="225" width="289.8666666666666" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="358.8666666666666" y="233.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">10.87 s</text>
+<text x="62" y="261.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 状态快照</text>
+<line x1="62" y1="267" x2="62" y2="282" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="269" width="2.0" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="71.0" y="277.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">0.0589 s</text>
+<rect x="353" y="174" width="137" height="26" rx="13" fill="#EAF2EE" stroke="#EAF2EE" stroke-width=".7"/>
+<text x="362" y="189.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#397E76">184.5×</text>
+<rect x="48" y="334" width="460" height="164" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="359.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">检查点落盘增量 / MiB</text>
+<text x="62" y="384.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">全池 pickle</text>
+<line x1="62" y1="390" x2="62" y2="405" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="392" width="297.15294117647056" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="366.15294117647056" y="400.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">6,314.5</text>
+<text x="62" y="426.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 状态 + WAL</text>
+<line x1="62" y1="432" x2="62" y2="447" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="434" width="2.0" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="71.0" y="442.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">1.29</text>
+<text x="62" y="475.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">PG 仅计快照与 WAL 位置差；日常事务刷页另计。</text>
+<rect x="353" y="342" width="137" height="26" rx="13" fill="#EAF2EE" stroke="#EAF2EE" stroke-width=".7"/>
+<text x="362" y="357.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#397E76">4,895×</text>
+<rect x="528" y="166" width="384" height="188" rx="6" fill="#EAF2EE" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="542" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">写入时机变化</text>
+<text x="542" y="219.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#263747">全池文件：检查点集中序列化并 fsync 整个池。</text>
+<text x="542" y="255.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#263747">PG：日常提交持续持久化每条轨迹，检查点只保存题目</text>
+<text x="542" y="272.8" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#263747">状态与成员引用。</text>
+<rect x="528" y="369" width="384" height="129" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="542" y="394.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">驱动与服务端解耦 · 跨架构复现</text>
+<text x="542" y="416.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#397E76">WSL 24k：0.24 GiB  ·  ARM 40k：0.21 GiB</text>
+<text x="542" y="445.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">ARM 40k PG 检查点 0.15 s（较全池 115.8 s 提速 783×）。</text>
+<text x="542" y="472.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">服务端缓冲 / TOAST / OS 页缓存独立规划。</text>
 </svg>

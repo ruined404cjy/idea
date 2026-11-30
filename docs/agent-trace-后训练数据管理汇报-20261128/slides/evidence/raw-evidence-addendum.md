@@ -15,7 +15,7 @@
 ## stdout 与脚本绑定
 
 - JSONL L1242（step1245）`edit_file.Replacement` 保存移除numpy依赖后的纯标准库 `_CalRun` / `_save_worker` 修改原文。审计展开副本：`payload-1245-0-Replacement.txt`。
-- JSONL L1245（step1248）`run_command.CommandLine` 将本地 `scratch/arm_cal_runner.py` scp 到 `ARM测量节点:/tmp/exgrpo_arm_cal/arm_cal_runner.py`，并启动 `bench_scale --tiers 4000,10000,25000 --rollouts 4`；语料为 `/tmp/exgrpo_arm_cal/local/exgrpo-pg-bench/swesmith-512.jsonl`。
+- JSONL L1245（step1248）`run_command.CommandLine` 将本地 `scratch/arm_cal_runner.py` scp 到 `鲲鹏 ARM 节点:/tmp/exgrpo_arm_cal/arm_cal_runner.py`，并启动 `bench_scale --tiers 4000,10000,25000 --rollouts 4`；语料为 `/tmp/exgrpo_arm_cal/local/exgrpo-pg-bench/swesmith-512.jsonl`。
 - JSONL L1246（step1249）将同一启动命令绑定至后台 `task-1249` 及上述 stdout 日志。
 - 当前可读脚本：`内部原始记录/arm_cal_runner.py`：L201 `_CalRun`，L221 `_save_worker`，L307 `pickle.dump`，L338 `_load_worker`，L344 `pickle.load`，L357 `run_scale_suite`，L387合并save/load结果，L390打印 `[TIER DONE]`。
 - 当前脚本包含 step1245 Replacement 的完整原文：`true`；当前SHA256：`39fc36bcbe1fb8d5616c1d3859b43a8b4d9961834b7b6fc022c41002347ab4ef`。该SHA用于本次快照，历史执行未记录远端文件SHA；执行绑定依据上述scp及启动日志。

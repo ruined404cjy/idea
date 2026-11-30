@@ -1,6 +1,6 @@
 {
   "source": "LibreOffice 7.3 actual PPTX export",
-  "pages": 23,
+  "pages": 19,
   "checks": [
     {
       "page": 1,
@@ -94,26 +94,6 @@
     },
     {
       "page": 19,
-      "missing_lines": [],
-      "text_outside_page": []
-    },
-    {
-      "page": 20,
-      "missing_lines": [],
-      "text_outside_page": []
-    },
-    {
-      "page": 21,
-      "missing_lines": [],
-      "text_outside_page": []
-    },
-    {
-      "page": 22,
-      "missing_lines": [],
-      "text_outside_page": []
-    },
-    {
-      "page": 23,
       "missing_lines": [],
       "text_outside_page": []
     }

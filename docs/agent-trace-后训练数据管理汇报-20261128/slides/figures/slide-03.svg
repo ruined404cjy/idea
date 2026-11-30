@@ -1,45 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 轨迹复用  |  GRPO</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">GRPO 用同题候选的奖励差异产生学习信号</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">GRPO：组相对策略优化。每个采集批 B 道题，每题 K 条候选；示例 B=128、K=8。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">03 / 23</text>
-<text x="48" y="197.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">同一题 → 生成 8 条候选 → 评分 → 组内比较 → 更新策略</text>
-<text x="48" y="278.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">有对有错</text>
-<rect x="187" y="247" width="42" height="48" rx="6" fill="#EAF0EC" stroke="#EAF0EC" stroke-width=".7"/>
-<text x="201" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#65877B">1</text>
-<rect x="239" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="253" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="291" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="305" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="343" y="247" width="42" height="48" rx="6" fill="#EAF0EC" stroke="#EAF0EC" stroke-width=".7"/>
-<text x="357" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#65877B">1</text>
-<rect x="395" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="409" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="447" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="461" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="499" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="513" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="551" y="247" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="565" y="277.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<text x="635" y="275.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#65877B">相对优势有正有负</text>
-<text x="48" y="386.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">全部错误</text>
-<rect x="187" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="201" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="239" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="253" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="291" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="305" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="343" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="357" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="395" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="409" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="447" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="461" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="499" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="513" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<rect x="551" y="355" width="42" height="48" rx="6" fill="#F2EEE7" stroke="#F2EEE7" stroke-width=".7"/>
-<text x="565" y="385.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#A1835D">0</text>
-<text x="635" y="383.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#A1835D">奖励相同，相对优势为 0</text>
-<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">二元奖励示例：正确为 1，错误为 0。全对组的相对奖励优势也为 0。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 轨迹复用  |  RL 后训练流程与核心对象</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">大模型强化学习通过“多次作答—判分—更新”迭代优化</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">先对齐后训练基本循环与四个核心对象：策略、轨迹（Rollout）、奖励与采集批。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">03 / 19</text>
+<rect x="48.0" y="166" width="154" height="76" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="48.0" y="166" width="154" height="4" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="58.0" y="187.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#55768A">01 抽取题目</text>
+<text x="58.0" y="210.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">从题库取出一批</text>
+<text x="58.0" y="224.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">数学或代码任务</text>
+<line x1="204.0" y1="204" x2="222.0" y2="204" stroke="#55768A" stroke-width="1.2"/>
+<polygon points="222.0,204 215.5525730419798,206.72592839616055 215.5525730419798,201.27407160383945" fill="#55768A"/>
+<rect x="225.5" y="166" width="154" height="76" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="225.5" y="166" width="154" height="4" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="235.5" y="187.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#397E76">02 模型作答</text>
+<text x="235.5" y="210.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">每题独立生成</text>
+<text x="235.5" y="224.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">多条候选过程</text>
+<line x1="381.5" y1="204" x2="399.5" y2="204" stroke="#55768A" stroke-width="1.2"/>
+<polygon points="399.5,204 393.0525730419798,206.72592839616055 393.0525730419798,201.27407160383945" fill="#55768A"/>
+<rect x="403.0" y="166" width="154" height="76" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="403.0" y="166" width="154" height="4" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="413.0" y="187.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#55768A">03 程序判分</text>
+<text x="413.0" y="210.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">核验答案或单测</text>
+<text x="413.0" y="224.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">给出 0 / 1 得分</text>
+<line x1="559.0" y1="204" x2="577.0" y2="204" stroke="#55768A" stroke-width="1.2"/>
+<polygon points="577.0,204 570.5525730419798,206.72592839616055 570.5525730419798,201.27407160383945" fill="#55768A"/>
+<rect x="580.5" y="166" width="154" height="76" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="580.5" y="166" width="154" height="4" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="590.5" y="187.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#397E76">04 计算优势</text>
+<text x="590.5" y="210.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">比较同题多次作答</text>
+<text x="590.5" y="224.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">区分鼓励与抑制</text>
+<line x1="736.5" y1="204" x2="754.5" y2="204" stroke="#55768A" stroke-width="1.2"/>
+<polygon points="754.5,204 748.0525730419798,206.72592839616055 748.0525730419798,201.27407160383945" fill="#55768A"/>
+<rect x="758.0" y="166" width="154" height="76" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="758.0" y="166" width="154" height="4" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="768.0" y="187.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#AB8045">05 更新参数</text>
+<text x="768.0" y="210.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">提高高分轨迹概率</text>
+<text x="768.0" y="224.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">压低低分轨迹概率</text>
+<line x1="835" y1="243" x2="835" y2="260" stroke="#397E76" stroke-width="1.2"/>
+<line x1="835" y1="260" x2="125" y2="260" stroke="#397E76" stroke-width="1.2"/>
+<line x1="125" y1="260" x2="125" y2="245" stroke="#397E76" stroke-width="1.2"/>
+<polygon points="125,245 127.72592839616055,251.4474269580202 122.27407160383945,251.4474269580202" fill="#397E76"/>
+<rect x="366" y="249" width="228" height="21" rx="10" fill="#EAF2EE" stroke="#EAF2EE" stroke-width=".7"/>
+<text x="382" y="261.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#397E76">用更新后的模型进入下一批作答</text>
+<rect x="48" y="282" width="422" height="102" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="48" y="282" width="4" height="102" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="64" y="307.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">策略（Policy）</text>
+<text x="64" y="333.25" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">正在训练的大模型本身。给定题目与已生成内容，模型为下一个词元</text>
+<text x="64" y="348.5" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">（token）分配生成概率。</text>
+<rect x="490" y="282" width="422" height="102" rx="6" fill="#EAF2EE" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="490" y="282" width="4" height="102" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="506" y="307.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#397E76">轨迹（Trajectory / Rollout）</text>
+<text x="506" y="333.25" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">模型完整解答一次任务留下的全过程记录，包含推理过程、多轮工具</text>
+<text x="506" y="348.5" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">调用、环境返回与最终答案。</text>
+<rect x="48" y="396" width="422" height="102" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="48" y="396" width="4" height="102" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="64" y="421.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#AB8045">奖励（Reward）</text>
+<text x="64" y="447.25" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">由答案核验器或单元测试给出的客观得分（答对记 1、答错记 0），</text>
+<text x="64" y="462.5" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">用来区分值得学习的轨迹。</text>
+<rect x="490" y="396" width="422" height="102" rx="6" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="490" y="396" width="4" height="102" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="506" y="421.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">采集批（Batch）</text>
+<text x="506" y="447.25" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">每轮从题库抽取的一组题目（如 128 题）；模型对每题生成多条候选</text>
+<text x="506" y="462.5" font-family="Microsoft YaHei" font-size="12.5" font-weight="400" fill="#263747">（如 8 条），合成该步训练数据。</text>
 </svg>

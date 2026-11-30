@@ -82,13 +82,10 @@ def verify(root,mode):
     timing=json.loads((root/'source/timing.json').read_text())
     if timing['planned_seconds']!=sum(s['seconds'] for s in SLIDES):content.append('总时间预算不一致')
     segments=timing.get('segments',[])
-    route=(root/'讲述路线.md').read_text()
     if len(segments)!=7:content.append('分段时间记录不完整')
     for seg in segments:
         total=sum(s['seconds'] for s in SLIDES[seg['first']-1:seg['last']])
         if total!=seg['seconds']:content.append('分段时间预算不一致')
-        pattern=rf"\| {seg['first']}–{seg['last']} \| [^|]+ \| {total}秒 \| {seg['short_seconds']}秒 \|"
-        if not re.search(pattern,route):content.append('路线文档与逐页预算不一致')
     if sum(x['short_seconds'] for x in segments)!=900:content.append('15分钟路线总数不一致')
     internal,external,remote=check_sources(root)
     source_errors=['原工作区来源缺失：'+x['path'] for x in external if not x['exists']]

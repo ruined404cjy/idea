@@ -11,11 +11,11 @@
 
 ## 验收
 
-- 来源：固定版本论文、代码与本地实验技术证据。
+- 原始会话：Antigravity（AGY）主会话、相关Claude Code（CC）反馈、Lightning子会话、VISTA制稿会话，覆盖及缺口单独记录。
 - 事实：原始JSON与报告核对；文献新增来源明确版本和日期。论文v2新增的训练时间不与本地存储耗时拼接。
 - 交付：可编辑PPTX、PDF、逐页PNG、SVG、讲稿、来源映射与可重复构建脚本。
 - 版面：逐页实际导出检查、文本越界与缺失检查；数值和备注与主稿一致。
 
-- 验收模式：content检查完整交付中的内容与引用；full-sources同时检查本版全部本地引用。notes_match单独反映备注与讲稿内容。
+- 验收模式：独立解包运行content；原工作区运行full-sources检查本地原件。notes_match只由备注与讲稿内容决定。
 - 发布清单为完整交付快照；重建后按README单独刷新清单和ZIP。
 - Astra6.2已完成全量审查；发布验收状态见../evidence/acceptance.md。

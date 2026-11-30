@@ -1,0 +1,694 @@
+{
+  "schema_version": "l2_2_prefix_ledger_v1",
+  "dataset": {
+    "file_name": "tool-00000-of-00008.parquet",
+    "sha256": "ac76e9efe75978f83d4daec98a55604587dd58b0f1509364893b8778cbf5b487",
+    "total_rows": 3013,
+    "processed_rows": 3013,
+    "max_rows": 0,
+    "skipped_no_assistant_rows": 0,
+    "valid_trajectories": 3013,
+    "valid_multi_turn_trajectories": 3013,
+    "total_llm_turns": 89926
+  },
+  "definitions": {
+    "byte_unit": "UTF-8 bytes; no compression, allocator, Arrow or filesystem overhead",
+    "json_encoding": "ensure_ascii=False,separators=(',',':'),allow_nan=False; original key order",
+    "transition": "sum(len(compact(messages[:idx])) + len(compact(messages[idx]))) over assistant turns",
+    "trajectory": "sum(len(compact(m))) through final assistant inclusive; no outer array delimiters",
+    "text_only": "content/thought/action/tool_calls: strings raw UTF-8, non-null non-strings compact JSON, missing/null zero; no separators between fields",
+    "metadata_bytes": "message JSON bytes minus text bytes, plus compact object of traj_id/instance_id/model/resolved; one metadata copy per transition or trajectory",
+    "patch": "excluded: no patch content or patch bytes counted",
+    "population": "all trajectories with >=1 assistant; multi-turn count separately requires >=2",
+    "quantiles": "linear interpolation at (n-1)*q; means unweighted per trajectory",
+    "aggregate_ratios": "ratio of sums, not mean of per-trajectory ratios",
+    "curve_new_observation_bytes": "sum of message-object bytes after prior assistant and before current assistant; first turn includes initial messages; excludes array delimiters",
+    "curve_prompt_bytes": "full accumulated prompt array bytes for this turn, not sum of previous prompts",
+    "tensor_fields": "all token IDs/log-probabilities/routed experts are estimates, not observed tensors",
+    "combined_views": "exact integer sums under estimates; fractions in [0,1]; dense uses response-only log probs, MoE+R3 adds full-sequence routes; alternative full-sequence log probs are NOT also added"
+  },
+  "token_estimation_method": "ceil_utf8_bytes_div_4",
+  "token_estimation": {
+    "formula": "max(1,(utf8_bytes+3)//4)",
+    "transition_unit": "each full prompt array and each response object separately",
+    "trajectory_unit": "each immutable message object separately",
+    "tensor_basis": "compact JSON bytes, not text-only; text-only estimates also reported separately",
+    "response_only": "each assistant object exactly once in both modes",
+    "warning": "not tokenizer measurements; rounding and JSON wrappers prevent assuming exact byte/token ratio equivalence"
+  },
+  "estimated_moe_assumption": {
+    "num_layers": 40,
+    "top_k": 8,
+    "dtype": "uint8",
+    "bytes_per_element": 1,
+    "bytes_per_token": 320,
+    "scope": "illustrative MoE configuration, not a claim about source model"
+  },
+  "validation": {
+    "method": "incremental reconstructed bytes compared exactly with canonical reference prefix via bytes.startswith, boundary and response equality; final full-array equality; no hashes used for equality",
+    "passed_trajectories": 3013,
+    "passed_turns": 89926,
+    "expected_turns": 89926,
+    "pass_rate": 1.0
+  },
+  "totals": {
+    "turns": 89926,
+    "transition_bytes": 7668972879,
+    "trajectory_bytes": 367388665,
+    "write_amplification": 20.874277324260945,
+    "duplicate_prefix_ratio": 0.9520941499211684,
+    "text_only": {
+      "transition_bytes": 7197621142,
+      "trajectory_bytes": 344725190,
+      "write_amplification": 20.87930139947127,
+      "duplicate_prefix_ratio": 0.9521056772509964
+    },
+    "estimated_tokens": {
+      "transition_total": 1917315531,
+      "trajectory_total": 91922911,
+      "response_only": 32369152,
+      "write_amplification": 20.857863509131036,
+      "duplicate_prefix_ratio": 0.9520564510568292
+    },
+    "text_only_estimated_tokens": {
+      "transition_total": 1799467371,
+      "trajectory_total": 86245348,
+      "response_only": 29805683,
+      "write_amplification": 20.86451516202358,
+      "duplicate_prefix_ratio": 0.95207173556469
+    }
+  },
+  "distributions": {
+    "turns": {
+      "min": 4,
+      "mean": 29.846000663790242,
+      "p50": 25.0,
+      "p90": 54.0,
+      "p95": 69.0,
+      "p99": 87.0,
+      "max": 151
+    },
+    "transition_bytes": {
+      "min": 36408,
+      "mean": 2545294.6827082643,
+      "p50": 1317450.0,
+      "p90": 6450184.400000007,
+      "p95": 10610658.4,
+      "p99": 15026877.880000006,
+      "max": 18404825
+    },
+    "trajectory_bytes": {
+      "min": 11376,
+      "mean": 121934.50547626949,
+      "p50": 93052.0,
+      "p90": 241756.2000000001,
+      "p95": 316453.40000000014,
+      "p99": 439018.44000000047,
+      "max": 654050
+    },
+    "write_amplification": {
+      "min": 2.7543448233990557,
+      "mean": 16.50092734387012,
+      "p50": 13.960021340921216,
+      "p90": 28.28684240586126,
+      "p95": 35.734533703424006,
+      "p99": 46.13094733396374,
+      "max": 94.51225807161686
+    },
+    "duplicate_prefix_ratio": {
+      "min": 0.6369372521898222,
+      "mean": 0.9226972906795744,
+      "p50": 0.9283668716845951,
+      "p90": 0.9646478743836631,
+      "p95": 0.9720158581646685,
+      "p99": 0.9783224773976874,
+      "max": 0.9894193618859233
+    }
+  },
+  "turn_buckets": {
+    "1-10": {
+      "trajectories": 115,
+      "total_turns": 988,
+      "mean_write_amplification": 5.599496341535032,
+      "mean_duplicate_prefix_ratio": 0.8156858543570341,
+      "aggregate": {
+        "write_amplification": 5.641058279338422,
+        "duplicate_prefix_ratio": 0.8227282984005477
+      }
+    },
+    "11-20": {
+      "trajectories": 1004,
+      "total_turns": 16233,
+      "mean_write_amplification": 9.768410519513402,
+      "mean_duplicate_prefix_ratio": 0.8936662952590279,
+      "aggregate": {
+        "write_amplification": 9.821327659508738,
+        "duplicate_prefix_ratio": 0.8981807720230343
+      }
+    },
+    "21-30": {
+      "trajectories": 806,
+      "total_turns": 20092,
+      "mean_write_amplification": 14.30724652957492,
+      "mean_duplicate_prefix_ratio": 0.9282071944210436,
+      "aggregate": {
+        "write_amplification": 14.3370024880786,
+        "duplicate_prefix_ratio": 0.9302504131647105
+      }
+    },
+    "31-50": {
+      "trajectories": 731,
+      "total_turns": 28225,
+      "mean_write_amplification": 20.84385815861139,
+      "mean_duplicate_prefix_ratio": 0.9503378359401297,
+      "aggregate": {
+        "write_amplification": 21.031535606251335,
+        "duplicate_prefix_ratio": 0.9524523544679846
+      }
+    },
+    "51+": {
+      "trajectories": 357,
+      "total_turns": 24388,
+      "mean_write_amplification": 35.00662977431479,
+      "mean_duplicate_prefix_ratio": 0.9697763203104734,
+      "aggregate": {
+        "write_amplification": 34.883200042843725,
+        "duplicate_prefix_ratio": 0.9713329052732607
+      }
+    }
+  },
+  "field_capacity_ledger": {
+    "transition": {
+      "message_json_structure_bytes": 471351737,
+      "trajectory_metadata_bytes": 17067733,
+      "metadata_bytes": 488419470,
+      "text_bytes": 7197621142,
+      "est_total_tokens": 1917315531,
+      "est_response_tokens": 32369152,
+      "token_ids_int64_bytes": 15338524248,
+      "log_probs_float32_response_only_bytes": 129476608,
+      "log_probs_float32_full_seq_bytes": 7669262124,
+      "routed_experts_uint8_moe_est_bytes": {
+        "full_seq": 613540969920,
+        "response_only": 10358128640
+      },
+      "combined_views": {
+        "dense": {
+          "total_bytes": 23154041468,
+          "fields": {
+            "metadata_bytes": {
+              "bytes": 488419470,
+              "fraction": 0.021094350663361263
+            },
+            "text_bytes": {
+              "bytes": 7197621142,
+              "fraction": 0.3108580915322044
+            },
+            "token_ids_int64_bytes": {
+              "bytes": 15338524248,
+              "fraction": 0.6624555920053343
+            },
+            "log_probs_float32_response_only_bytes": {
+              "bytes": 129476608,
+              "fraction": 0.005591965799100036
+            }
+          }
+        },
+        "moe_r3": {
+          "total_bytes": 636695011388,
+          "fields": {
+            "metadata_bytes": {
+              "bytes": 488419470,
+              "fraction": 0.000767116847570773
+            },
+            "text_bytes": {
+              "bytes": 7197621142,
+              "fraction": 0.01130466080817742
+            },
+            "token_ids_int64_bytes": {
+              "bytes": 15338524248,
+              "fraction": 0.024090850365800574
+            },
+            "log_probs_float32_response_only_bytes": {
+              "bytes": 129476608,
+              "fraction": 0.00020335734642830012
+            },
+            "routed_experts_uint8_full_seq_bytes": {
+              "bytes": 613540969920,
+              "fraction": 0.9636340146320229
+            }
+          }
+        }
+      }
+    },
+    "trajectory": {
+      "message_json_structure_bytes": 22663475,
+      "trajectory_metadata_bytes": 572622,
+      "metadata_bytes": 23236097,
+      "text_bytes": 344725190,
+      "est_total_tokens": 91922911,
+      "est_response_tokens": 32369152,
+      "token_ids_int64_bytes": 735383288,
+      "log_probs_float32_response_only_bytes": 129476608,
+      "log_probs_float32_full_seq_bytes": 367691644,
+      "routed_experts_uint8_moe_est_bytes": {
+        "full_seq": 29415331520,
+        "response_only": 10358128640
+      },
+      "combined_views": {
+        "dense": {
+          "total_bytes": 1232821183,
+          "fields": {
+            "metadata_bytes": {
+              "bytes": 23236097,
+              "fraction": 0.01884790537379986
+            },
+            "text_bytes": {
+              "bytes": 344725190,
+              "fraction": 0.27962302623737445
+            },
+            "token_ids_int64_bytes": {
+              "bytes": 735383288,
+              "fraction": 0.5965044226531594
+            },
+            "log_probs_float32_response_only_bytes": {
+              "bytes": 129476608,
+              "fraction": 0.10502464573566628
+            }
+          }
+        },
+        "moe_r3": {
+          "total_bytes": 30648152703,
+          "fields": {
+            "metadata_bytes": {
+              "bytes": 23236097,
+              "fraction": 0.0007581565265995797
+            },
+            "text_bytes": {
+              "bytes": 344725190,
+              "fraction": 0.011247829301185142
+            },
+            "token_ids_int64_bytes": {
+              "bytes": 735383288,
+              "fraction": 0.023994375619513827
+            },
+            "log_probs_float32_response_only_bytes": {
+              "bytes": 129476608,
+              "fraction": 0.004224613772148367
+            },
+            "routed_experts_uint8_full_seq_bytes": {
+              "bytes": 29415331520,
+              "fraction": 0.9597750247805531
+            }
+          }
+        }
+      }
+    }
+  },
+  "resolved_median_example": {
+    "row_index": 30,
+    "resolved": true,
+    "turns": 25,
+    "population_median_turns": 25,
+    "selection": "nearest population median among resolved=true; tie by row_index",
+    "curve": [
+      {
+        "turn": 1,
+        "prompt_bytes": 2784,
+        "new_observation_bytes": 2781,
+        "response_bytes": 1071,
+        "prompt_text_bytes": 2635,
+        "new_observation_text_bytes": 2635,
+        "response_text_bytes": 948,
+        "cumulative_transition_bytes": 3855,
+        "cumulative_trajectory_bytes": 3852,
+        "cumulative_write_amplification": 1.000778816199377,
+        "cumulative_text_transition_bytes": 3583,
+        "cumulative_text_trajectory_bytes": 3583,
+        "cumulative_text_write_amplification": 1.0
+      },
+      {
+        "turn": 2,
+        "prompt_bytes": 6626,
+        "new_observation_bytes": 2769,
+        "response_bytes": 761,
+        "prompt_text_bytes": 6231,
+        "new_observation_text_bytes": 2648,
+        "response_text_bytes": 650,
+        "cumulative_transition_bytes": 11242,
+        "cumulative_trajectory_bytes": 7382,
+        "cumulative_write_amplification": 1.5228935247900297,
+        "cumulative_text_transition_bytes": 10464,
+        "cumulative_text_trajectory_bytes": 6881,
+        "cumulative_text_write_amplification": 1.5207091992442958
+      },
+      {
+        "turn": 3,
+        "prompt_bytes": 22747,
+        "new_observation_bytes": 15358,
+        "response_bytes": 735,
+        "prompt_text_bytes": 22118,
+        "new_observation_text_bytes": 15237,
+        "response_text_bytes": 624,
+        "cumulative_transition_bytes": 34724,
+        "cumulative_trajectory_bytes": 23475,
+        "cumulative_write_amplification": 1.4791906283280085,
+        "cumulative_text_transition_bytes": 33206,
+        "cumulative_text_trajectory_bytes": 22742,
+        "cumulative_text_write_amplification": 1.460117843637323
+      },
+      {
+        "turn": 4,
+        "prompt_bytes": 24223,
+        "new_observation_bytes": 739,
+        "response_bytes": 407,
+        "prompt_text_bytes": 23360,
+        "new_observation_text_bytes": 618,
+        "response_text_bytes": 296,
+        "cumulative_transition_bytes": 59354,
+        "cumulative_trajectory_bytes": 24621,
+        "cumulative_write_amplification": 2.4107063076235735,
+        "cumulative_text_transition_bytes": 56862,
+        "cumulative_text_trajectory_bytes": 23656,
+        "cumulative_text_write_amplification": 2.4037030774433545
+      },
+      {
+        "turn": 5,
+        "prompt_bytes": 25930,
+        "new_observation_bytes": 1298,
+        "response_bytes": 407,
+        "prompt_text_bytes": 24833,
+        "new_observation_text_bytes": 1177,
+        "response_text_bytes": 296,
+        "cumulative_transition_bytes": 85691,
+        "cumulative_trajectory_bytes": 26326,
+        "cumulative_write_amplification": 3.2549950619159764,
+        "cumulative_text_transition_bytes": 81991,
+        "cumulative_text_trajectory_bytes": 25129,
+        "cumulative_text_write_amplification": 3.262803931712364
+      },
+      {
+        "turn": 6,
+        "prompt_bytes": 27296,
+        "new_observation_bytes": 957,
+        "response_bytes": 407,
+        "prompt_text_bytes": 25965,
+        "new_observation_text_bytes": 836,
+        "response_text_bytes": 296,
+        "cumulative_transition_bytes": 113394,
+        "cumulative_trajectory_bytes": 27690,
+        "cumulative_write_amplification": 4.095124593716143,
+        "cumulative_text_transition_bytes": 108252,
+        "cumulative_text_trajectory_bytes": 26261,
+        "cumulative_text_write_amplification": 4.122158333650661
+      },
+      {
+        "turn": 7,
+        "prompt_bytes": 28762,
+        "new_observation_bytes": 1057,
+        "response_bytes": 407,
+        "prompt_text_bytes": 27197,
+        "new_observation_text_bytes": 936,
+        "response_text_bytes": 296,
+        "cumulative_transition_bytes": 142563,
+        "cumulative_trajectory_bytes": 29154,
+        "cumulative_write_amplification": 4.889997941963367,
+        "cumulative_text_transition_bytes": 135745,
+        "cumulative_text_trajectory_bytes": 27493,
+        "cumulative_text_write_amplification": 4.937438620739825
+      },
+      {
+        "turn": 8,
+        "prompt_bytes": 31433,
+        "new_observation_bytes": 2262,
+        "response_bytes": 1001,
+        "prompt_text_bytes": 29634,
+        "new_observation_text_bytes": 2141,
+        "response_text_bytes": 886,
+        "cumulative_transition_bytes": 174997,
+        "cumulative_trajectory_bytes": 32417,
+        "cumulative_write_amplification": 5.398309528950859,
+        "cumulative_text_transition_bytes": 166265,
+        "cumulative_text_trajectory_bytes": 30520,
+        "cumulative_text_write_amplification": 5.447739187418087
+      },
+      {
+        "turn": 9,
+        "prompt_bytes": 33474,
+        "new_observation_bytes": 1038,
+        "response_bytes": 649,
+        "prompt_text_bytes": 31437,
+        "new_observation_text_bytes": 917,
+        "response_text_bytes": 538,
+        "cumulative_transition_bytes": 209120,
+        "cumulative_trajectory_bytes": 34104,
+        "cumulative_write_amplification": 6.131832043162093,
+        "cumulative_text_transition_bytes": 198240,
+        "cumulative_text_trajectory_bytes": 31975,
+        "cumulative_text_write_amplification": 6.1998436278342455
+      },
+      {
+        "turn": 10,
+        "prompt_bytes": 34749,
+        "new_observation_bytes": 624,
+        "response_bytes": 1750,
+        "prompt_text_bytes": 32478,
+        "new_observation_text_bytes": 503,
+        "response_text_bytes": 1612,
+        "cumulative_transition_bytes": 245619,
+        "cumulative_trajectory_bytes": 36478,
+        "cumulative_write_amplification": 6.73334612643237,
+        "cumulative_text_transition_bytes": 232330,
+        "cumulative_text_trajectory_bytes": 34090,
+        "cumulative_text_write_amplification": 6.815195071868583
+      },
+      {
+        "turn": 11,
+        "prompt_bytes": 36720,
+        "new_observation_bytes": 219,
+        "response_bytes": 397,
+        "prompt_text_bytes": 34188,
+        "new_observation_text_bytes": 98,
+        "response_text_bytes": 286,
+        "cumulative_transition_bytes": 282736,
+        "cumulative_trajectory_bytes": 37094,
+        "cumulative_write_amplification": 7.622149134630938,
+        "cumulative_text_transition_bytes": 266804,
+        "cumulative_text_trajectory_bytes": 34474,
+        "cumulative_text_write_amplification": 7.739281777571503
+      },
+      {
+        "turn": 12,
+        "prompt_bytes": 37412,
+        "new_observation_bytes": 293,
+        "response_bytes": 5100,
+        "prompt_text_bytes": 34646,
+        "new_observation_text_bytes": 172,
+        "response_text_bytes": 4884,
+        "cumulative_transition_bytes": 325248,
+        "cumulative_trajectory_bytes": 42487,
+        "cumulative_write_amplification": 7.655235719161155,
+        "cumulative_text_transition_bytes": 306334,
+        "cumulative_text_trajectory_bytes": 39530,
+        "cumulative_text_write_amplification": 7.7494055147988865
+      },
+      {
+        "turn": 13,
+        "prompt_bytes": 44892,
+        "new_observation_bytes": 2378,
+        "response_bytes": 379,
+        "prompt_text_bytes": 41787,
+        "new_observation_text_bytes": 2257,
+        "response_text_bytes": 268,
+        "cumulative_transition_bytes": 370519,
+        "cumulative_trajectory_bytes": 45244,
+        "cumulative_write_amplification": 8.189351074175582,
+        "cumulative_text_transition_bytes": 348389,
+        "cumulative_text_trajectory_bytes": 42055,
+        "cumulative_text_write_amplification": 8.284127927713708
+      },
+      {
+        "turn": 14,
+        "prompt_bytes": 45746,
+        "new_observation_bytes": 473,
+        "response_bytes": 4060,
+        "prompt_text_bytes": 42407,
+        "new_observation_text_bytes": 352,
+        "response_text_bytes": 3868,
+        "cumulative_transition_bytes": 420325,
+        "cumulative_trajectory_bytes": 49777,
+        "cumulative_write_amplification": 8.444160957872109,
+        "cumulative_text_transition_bytes": 394664,
+        "cumulative_text_trajectory_bytes": 46275,
+        "cumulative_text_write_amplification": 8.528665586169637
+      },
+      {
+        "turn": 15,
+        "prompt_bytes": 50036,
+        "new_observation_bytes": 228,
+        "response_bytes": 407,
+        "prompt_text_bytes": 46382,
+        "new_observation_text_bytes": 107,
+        "response_text_bytes": 296,
+        "cumulative_transition_bytes": 470768,
+        "cumulative_trajectory_bytes": 50412,
+        "cumulative_write_amplification": 9.338411489327937,
+        "cumulative_text_transition_bytes": 441342,
+        "cumulative_text_trajectory_bytes": 46678,
+        "cumulative_text_write_amplification": 9.455032349286602
+      },
+      {
+        "turn": 16,
+        "prompt_bytes": 50705,
+        "new_observation_bytes": 260,
+        "response_bytes": 2225,
+        "prompt_text_bytes": 46817,
+        "new_observation_text_bytes": 139,
+        "response_text_bytes": 2090,
+        "cumulative_transition_bytes": 523698,
+        "cumulative_trajectory_bytes": 52897,
+        "cumulative_write_amplification": 9.900334612548916,
+        "cumulative_text_transition_bytes": 490249,
+        "cumulative_text_trajectory_bytes": 48907,
+        "cumulative_text_write_amplification": 10.024106978551128
+      },
+      {
+        "turn": 17,
+        "prompt_bytes": 54078,
+        "new_observation_bytes": 1146,
+        "response_bytes": 601,
+        "prompt_text_bytes": 49932,
+        "new_observation_text_bytes": 1025,
+        "response_text_bytes": 486,
+        "cumulative_transition_bytes": 578377,
+        "cumulative_trajectory_bytes": 54644,
+        "cumulative_write_amplification": 10.5844557499451,
+        "cumulative_text_transition_bytes": 540667,
+        "cumulative_text_trajectory_bytes": 50418,
+        "cumulative_text_write_amplification": 10.72368995200127
+      },
+      {
+        "turn": 18,
+        "prompt_bytes": 55101,
+        "new_observation_bytes": 420,
+        "response_bytes": 619,
+        "prompt_text_bytes": 50717,
+        "new_observation_text_bytes": 299,
+        "response_text_bytes": 508,
+        "cumulative_transition_bytes": 634097,
+        "cumulative_trajectory_bytes": 55683,
+        "cumulative_write_amplification": 11.387622793312142,
+        "cumulative_text_transition_bytes": 591892,
+        "cumulative_text_trajectory_bytes": 51225,
+        "cumulative_text_write_amplification": 11.554748657881893
+      },
+      {
+        "turn": 19,
+        "prompt_bytes": 56186,
+        "new_observation_bytes": 464,
+        "response_bytes": 1807,
+        "prompt_text_bytes": 51568,
+        "new_observation_text_bytes": 343,
+        "response_text_bytes": 1676,
+        "cumulative_transition_bytes": 692090,
+        "cumulative_trajectory_bytes": 57954,
+        "cumulative_write_amplification": 11.942057493874453,
+        "cumulative_text_transition_bytes": 645136,
+        "cumulative_text_trajectory_bytes": 53244,
+        "cumulative_text_write_amplification": 12.11659529712268
+      },
+      {
+        "turn": 20,
+        "prompt_bytes": 58734,
+        "new_observation_bytes": 739,
+        "response_bytes": 407,
+        "prompt_text_bytes": 53862,
+        "new_observation_text_bytes": 618,
+        "response_text_bytes": 296,
+        "cumulative_transition_bytes": 751231,
+        "cumulative_trajectory_bytes": 59100,
+        "cumulative_write_amplification": 12.711184433164128,
+        "cumulative_text_transition_bytes": 699294,
+        "cumulative_text_trajectory_bytes": 54158,
+        "cumulative_text_write_amplification": 12.912109014365376
+      },
+      {
+        "turn": 21,
+        "prompt_bytes": 61058,
+        "new_observation_bytes": 1915,
+        "response_bytes": 2988,
+        "prompt_text_bytes": 55952,
+        "new_observation_text_bytes": 1794,
+        "response_text_bytes": 2826,
+        "cumulative_transition_bytes": 815277,
+        "cumulative_trajectory_bytes": 64003,
+        "cumulative_write_amplification": 12.738106026280018,
+        "cumulative_text_transition_bytes": 758072,
+        "cumulative_text_trajectory_bytes": 58778,
+        "cumulative_text_write_amplification": 12.897206437782843
+      },
+      {
+        "turn": 22,
+        "prompt_bytes": 64268,
+        "new_observation_bytes": 220,
+        "response_bytes": 323,
+        "prompt_text_bytes": 58877,
+        "new_observation_text_bytes": 99,
+        "response_text_bytes": 212,
+        "cumulative_transition_bytes": 879868,
+        "cumulative_trajectory_bytes": 64546,
+        "cumulative_write_amplification": 13.631642549499581,
+        "cumulative_text_transition_bytes": 817161,
+        "cumulative_text_trajectory_bytes": 59089,
+        "cumulative_text_write_amplification": 13.829325255123628
+      },
+      {
+        "turn": 23,
+        "prompt_bytes": 64815,
+        "new_observation_bytes": 222,
+        "response_bytes": 1958,
+        "prompt_text_bytes": 59190,
+        "new_observation_text_bytes": 101,
+        "response_text_bytes": 1827,
+        "cumulative_transition_bytes": 946641,
+        "cumulative_trajectory_bytes": 66726,
+        "cumulative_write_amplification": 14.186988580163653,
+        "cumulative_text_transition_bytes": 878178,
+        "cumulative_text_trajectory_bytes": 61017,
+        "cumulative_text_write_amplification": 14.39234967304194
+      },
+      {
+        "turn": 24,
+        "prompt_bytes": 72828,
+        "new_observation_bytes": 6053,
+        "response_bytes": 515,
+        "prompt_text_bytes": 66949,
+        "new_observation_text_bytes": 5932,
+        "response_text_bytes": 404,
+        "cumulative_transition_bytes": 1019984,
+        "cumulative_trajectory_bytes": 73294,
+        "cumulative_write_amplification": 13.916336944361067,
+        "cumulative_text_transition_bytes": 945531,
+        "cumulative_text_trajectory_bytes": 67353,
+        "cumulative_text_write_amplification": 14.038439267738632
+      },
+      {
+        "turn": 25,
+        "prompt_bytes": 73591,
+        "new_observation_bytes": 246,
+        "response_bytes": 232,
+        "prompt_text_bytes": 67441,
+        "new_observation_text_bytes": 88,
+        "response_text_bytes": 121,
+        "cumulative_transition_bytes": 1093807,
+        "cumulative_trajectory_bytes": 73772,
+        "cumulative_write_amplification": 14.826858428672125,
+        "cumulative_text_transition_bytes": 1013093,
+        "cumulative_text_trajectory_bytes": 67562,
+        "cumulative_text_write_amplification": 14.995011988987892
+      }
+    ]
+  },
+  "example_unavailable_reason": null,
+  "runtime_seconds_before_json_write": 12.119614
+}

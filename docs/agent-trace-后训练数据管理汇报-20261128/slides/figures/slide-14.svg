@@ -1,20 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  数据库运行条件</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">缓冲区与恢复执行计划影响部署表现</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">容量、读取和恢复需要分别测量。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">14 / 23</text>
-<rect x="48" y="180" width="414" height="274" rx="8" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="66" y="216.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">服务端内存受限</text>
-<text x="66" y="277.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">容器始终限512 MiB</text>
-<text x="66" y="298.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">数据151 MiB → 4.30 GiB</text>
-<text x="66" y="318.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">读取中位数1.81 → 2.11秒</text>
-<text x="66" y="339.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">TOAST命中83.4% → 27.2%</text>
-<rect x="498" y="180" width="414" height="274" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="516" y="216.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">运行状态恢复</text>
-<text x="516" y="277.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">24,000 条恢复：22.74 秒</text>
-<text x="516" y="298.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="516" y="318.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">独立诊断：重复聚合6,000次</text>
-<text x="516" y="339.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">UPDATE耗时28.95秒</text>
-<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">左：保留OS缓存、本机NVMe串行读。右：独立回滚诊断，统计信息与物化方案待验证。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 ExGRPO 存储实验  |  多生产者并发与阶段结论</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">事务后端支持多生产者并发提交（2.58×），形成四项存储设计认识</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">4 核 PG，单客户端进程 1 / 4 生产线程；864 次请求含幂等重试与冲突注入。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">14 / 19</text>
+<rect x="48" y="166" width="395" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">提交有效吞吐 / 组每秒</text>
+<text x="62" y="224.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">1 生产线程</text>
+<line x1="62" y1="230" x2="62" y2="245" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="232" width="88.26923076923077" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="157.26923076923077" y="240.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">4.50</text>
+<text x="62" y="285.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">4 生产线程</text>
+<line x1="62" y1="291" x2="62" y2="306" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="293" width="227.53846153846155" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="296.53846153846155" y="301.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">11.60</text>
+<rect x="287" y="174" width="138" height="26" rx="13" fill="#EAF2EE" stroke="#EAF2EE" stroke-width=".7"/>
+<text x="296" y="189.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#397E76">2.58×</text>
+<text x="62" y="366.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">6 轮 / 864 次请求；每轮 128 唯一组成功。</text>
+<text x="62" y="397.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">13 次重试幂等识别，3 次冲突按预期拒绝，修订号与回读一致。</text>
+<text x="62" y="428.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">计时至组接收完毕，发布与回读另计。</text>
+<rect x="463" y="166" width="449" height="30" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="471" y="182.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">实测现象</text>
+<text x="661" y="182.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">存储设计含义与机制</text>
+<rect x="463" y="196" width="449" height="73" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="471" y="213.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">100k@64K 保存 340.8 s</text>
+<text x="471" y="227.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">同进程重载 104.3 GiB</text>
+<text x="661" y="213.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">全池 pickle 的 fsync 占 74–78%，</text>
+<text x="661" y="227.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">同进程重载双份驻留，须分开规划</text>
+<line x1="463" y1="269" x2="912" y2="269" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="463" y="269" width="449" height="73" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="471" y="286.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 检查点 184.5×</text>
+<text x="471" y="300.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">单步读取 1.86 s</text>
+<text x="661" y="286.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">PG 将全池写入转日常提交，每步读取与客户</text>
+<text x="661" y="300.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">端解码（ARM 占 69.9%）成主预算</text>
+<line x1="463" y1="342" x2="912" y2="342" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="463" y="342" width="449" height="73" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="471" y="359.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">每题读 R 条选 1 条</text>
+<text x="471" y="373.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">R=4 读 256 复用 64</text>
+<text x="661" y="359.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">ExGRPO 候选规则产生 R 倍读放大，削减读取</text>
+<text x="661" y="373.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">条数比纯 SQL 批优化更有效</text>
+<line x1="463" y1="415" x2="912" y2="415" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="463" y="415" width="449" height="73" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="471" y="432.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">恢复 23.48→1.17 s</text>
+<text x="471" y="446.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">4 线程并发 2.58×</text>
+<text x="661" y="432.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">主键倒序索引子查询免疫统计陈旧且免表锁；</text>
+<text x="661" y="446.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">唯一键事务保障多生产者幂等</text>
+<line x1="463" y1="488" x2="912" y2="488" stroke="#D6DEE3" stroke-width="1.0"/>
 </svg>

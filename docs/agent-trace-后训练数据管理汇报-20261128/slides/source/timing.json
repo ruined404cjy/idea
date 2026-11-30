@@ -1,51 +1,51 @@
 {
-  "planned_seconds": 1200,
+  "planned_seconds": 1080,
   "short_seconds": 900,
   "segments": [
     {
       "first": 1,
       "last": 2,
-      "seconds": 65,
-      "short_seconds": 40
+      "seconds": 75,
+      "short_seconds": 60
     },
     {
       "first": 3,
-      "last": 6,
-      "seconds": 295,
-      "short_seconds": 225
+      "last": 7,
+      "seconds": 275,
+      "short_seconds": 230
     },
     {
-      "first": 7,
-      "last": 9,
-      "seconds": 155,
-      "short_seconds": 115
+      "first": 8,
+      "last": 8,
+      "seconds": 65,
+      "short_seconds": 55
     },
     {
-      "first": 10,
-      "last": 13,
-      "seconds": 210,
-      "short_seconds": 155
+      "first": 9,
+      "last": 11,
+      "seconds": 185,
+      "short_seconds": 150
     },
     {
-      "first": 14,
-      "last": 16,
-      "seconds": 145,
-      "short_seconds": 100
+      "first": 12,
+      "last": 14,
+      "seconds": 195,
+      "short_seconds": 160
     },
     {
-      "first": 17,
-      "last": 20,
-      "seconds": 215,
-      "short_seconds": 170
+      "first": 15,
+      "last": 17,
+      "seconds": 205,
+      "short_seconds": 175
     },
     {
-      "first": 21,
-      "last": 23,
-      "seconds": 115,
-      "short_seconds": 95
+      "first": 18,
+      "last": 19,
+      "seconds": 80,
+      "short_seconds": 70
     }
   ],
-  "note_characters": 6597,
-  "pages": 23,
+  "note_characters": 7804,
+  "pages": 19,
   "scope": "编排预算，待主讲人排练"
 }

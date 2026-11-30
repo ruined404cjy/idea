@@ -20,7 +20,7 @@
 <text x="35" y="316" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#263747" font-weight="400">内存参考</text>
 <rect x="275" y="298" width="2.8257499999999998" height="23" fill="#55768A"/>
 <text x="286.82575" y="316" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#55768A" font-weight="700">25.4</text>
-<text x="35" y="361" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#596B79" font-weight="400">初始路径分项：建连＋元数据约1.69秒；取行＋解码校验约2.13秒。</text>
-<text x="35" y="384" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">分项分别汇总，合计不作为3.892秒总耗时的完整分解；横条只画实测总耗时。</text>
-<text x="35" y="413" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#596B79" font-weight="400">批量PG仍为内存约73倍；固定首条改变选择规则与查询路径。</text>
+<text x="35" y="361" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#596B79" font-weight="400">WSL初始分项：建连1.31 s + 元数据0.38 s + 取行0.75 s + 解码校验1.37 s。</text>
+<text x="35" y="387" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">鲲鹏ARM原生PG 16.14：批量2,903.2 ms中解码2.03 s占69.9%；R=12固定首条由9.03 s降至0.70 s（12.9×）。</text>
+<text x="35" y="413" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#596B79" font-weight="400">批量PG仍为内存约73倍；削减R倍读放大比纯SQL批优化更具决定性。</text>
 </svg>

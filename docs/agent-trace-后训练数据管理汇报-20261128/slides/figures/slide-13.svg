@@ -1,27 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  候选选择与读放大</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">最终复用一条，选择过程却需要读取 R 条</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">R 同时影响经验池容量和每步消费工作量。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">13 / 23</text>
-<rect x="48" y="185" width="253" height="220" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="66" y="221.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">读取全部 R 条</text>
-<text x="66" y="282.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">64 经验题 × 4 条</text>
-<text x="66" y="303.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="66" y="323.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">读取 256 条历史候选</text>
-<rect x="349" y="185" width="243" height="220" rx="8" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="367" y="221.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">当前策略选择</text>
-<text x="367" y="282.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">评估各候选</text>
-<text x="367" y="303.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="367" y="323.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">每题选 1 条历史成功轨迹</text>
-<rect x="640" y="185" width="272" height="220" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="658" y="221.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">最终复用 64 条</text>
-<text x="658" y="282.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">256 条读入 → 64 条使用</text>
-<text x="658" y="303.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="658" y="323.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">历史数越多，读取越大</text>
-<line x1="306" y1="286" x2="343" y2="286" stroke="#55768A" stroke-width="1.5"/>
-<polygon points="343,286 336.5525730419798,288.72592839616055 336.5525730419798,283.27407160383945" fill="#55768A"/>
-<line x1="597" y1="286" x2="634" y2="286" stroke="#55768A" stroke-width="1.5"/>
-<polygon points="634,286 627.5525730419798,288.72592839616055 627.5525730419798,283.27407160383945" fill="#55768A"/>
-<text x="48" y="449.62" font-family="Microsoft YaHei" font-size="19" font-weight="700" fill="#A1835D">批量读取全部候选：1.86秒；固定首条：0.44秒（R=4，选择规则改变）。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 ExGRPO 存储实验  |  受限内存与慢恢复根因修复</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">TOAST 占 97.8% 空间；索引关联子查询将恢复提速 20.1×</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">左：PG 容器 512 MiB、shared_buffers=128 MB；右：6,000 题 / 24,000 条、PG 17.6 及 ARM 40k 复测。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">13 / 19</text>
+<rect x="48" y="166" width="385" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">受限内存 · TOAST 缓冲衰减</text>
+<text x="62" y="219.68" font-family="Microsoft YaHei" font-size="16" font-weight="700" fill="#397E76">大字段表外存占总关系空间 97.8%</text>
+<text x="62" y="258.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">151 MiB · 读取 1.81 s</text>
+<line x1="62" y1="264" x2="62" y2="279" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="266" width="222.67800000000003" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="291.678" y="274.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">83.4%</text>
+<text x="62" y="309.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">738 MiB · 读取 2.04 s</text>
+<line x1="62" y1="315" x2="62" y2="330" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="317" width="75.294" height="11" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="144.29399999999998" y="325.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#AB8045">28.2%</text>
+<text x="62" y="360.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">4.30 GiB · 读取 2.11 s（+16.7%）</text>
+<line x1="62" y1="366" x2="62" y2="381" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="368" width="72.624" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="141.624" y="376.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#B3665E">27.2%</text>
+<text x="62" y="424.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">ARM 40k（7.05 GiB / 99.0% TOAST）受限 128 MB 命中 26.9%，首</text>
+<text x="62" y="438.2" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">条降未命中读块 74.6%；保留 OS 缓存，冷盘与并发另测。</text>
+<rect x="453" y="166" width="459" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="467" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">恢复计划四方案 / 秒 · N=6,000</text>
+<text x="467" y="216.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">原 SQL · Nested Loop / loops=6000</text>
+<line x1="467" y1="222" x2="467" y2="237" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="467" y="224" width="299.44056484375" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="773.44056484375" y="232.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#B3665E">30.04 s</text>
+<text x="467" y="264.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">CTE MATERIALIZED · 仍扫描 6000 次</text>
+<line x1="467" y1="270" x2="467" y2="285" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="467" y="272" width="71.3940940625" height="11" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="545.3940940625" y="280.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#AB8045">7.16 s</text>
+<text x="467" y="312.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">ANALYZE + 原 SQL · Hash Join / 含表锁</text>
+<line x1="467" y1="318" x2="467" y2="333" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="467" y="320" width="3.934665625" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="477.934665625" y="328.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">0.39 s</text>
+<text x="467" y="360.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">索引关联子查询 · pkey 倒序 Limit 1</text>
+<line x1="467" y1="366" x2="467" y2="381" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="467" y="368" width="2.0" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="476.0" y="376.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">0.12 s</text>
+<text x="467" y="413.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#596B79">UPDATE 255.7×；Heap Fetches 73.04M → 6,000。关联索引免疫统计陈旧，免</text>
+<text x="467" y="427.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#596B79">去 ANALYZE 表锁。</text>
+<rect x="467" y="454" width="431" height="32" rx="4" fill="#EAF2EE" stroke="#EAF2EE" stroke-width=".7"/>
+<text x="474" y="471.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#397E76">WSL 24k 23.48→1.17 s（20.1×）；ARM 40k 2.14 s · 230 测全通</text>
 </svg>

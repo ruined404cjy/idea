@@ -33,21 +33,21 @@ def main():
     f.text(35,414,'核心只计文本、token ID与旧对数概率；16K/64K是数组元素预算。',13,SUB)
     f.save('fig1_workload_gap.svg')
 
-    f=Figure('图2：WSL检查点停顿缩短，ARM全池保存达115.8秒','左侧分开标记平台和测量阶段；右侧全池保存包括序列化、写入与同步')
-    f.text(35,101,'驱动内存观测 / GiB',18,bold=True)
+    f=Figure('图2：十万条全池保存达340.8秒，PG将检查点停顿缩短两个量级','左侧分开标记稳态内存、双份重载峰值与驱动常驻；右侧对比全池保存与PG检查点')
+    f.text(35,101,'内存观测 / GiB',18,bold=True)
     f.text(535,101,'同步检查点耗时 / 秒',18,bold=True)
-    # 内存观测逐项列示，不将跨平台稳态、加载峰值和停止阈值连接。
-    observations=[('ARM 16k 稳态',6.51,TEAL),('ARM 40k 稳态',15.93,TEAL),('WSL 16k 含加载峰值',11.38,BLUE),('WSL PG至24k 客户端',.24,BLUE)]
+    # 内存观测逐项列示，不将跨平台稳态、双份重载峰值和停止阈值连接。
+    observations=[('ARM 100k@64K 稳态',52.58,BLUE),('ARM 100k@64K 双份峰值',104.28,RED),('ARM 100k@16K 双份峰值',78.90,RED),('WSL/ARM PG 驱动常驻',.24,TEAL)]
     for i,(label,v,col) in enumerate(observations):
-        y=143+i*47;f.text(35,y,label,14);f.circle(238+v/16*172,y-5,4,col);f.text(246+v/16*172,y,f'{v:g}',14,col,True)
-    f.parts.append('<path d="M 324 336 L 330 342 L 324 348 L 318 342 Z" fill="#A1835D"/>')
-    f.text(35,346,'WSL 20,032条停止阈值',14);f.text(337,346,'8 GiB（主动停止）',14,'#A1835D')
-    for i,(label,v,col) in enumerate([('WSL PG 16k',.0589,TEAL),('WSL pickle 16k',10.87,BLUE),('ARM pickle 16k',40.48,RED),('ARM pickle 40k',115.8,RED)]):
-        y=142+i*53;f.text(535,y-6,label,13);width=v/120*300;f.rect(535,y,width,19,col)
-        f.text(543+width,y+16,f'{v:g}',14,col,True)
-        if i==0:f.line(535+width,y+19,570,y+26,TEAL)
-    f.text(35,389,'ARM仅比较全池对象；WSL同机16k保存：10.87秒 / 0.0589秒 ≈ 184.5倍。',14,SUB)
-    f.text(35,414,'PG 0.24 GiB只计客户端；日常事务写入、服务端内存与OS缓存另计。',13,SUB)
+        y=143+i*47;f.text(35,y,label,14);f.circle(238+v/110*172,y-5,4,col);f.text(246+v/110*172,y,f'{v:g}',14,col,True)
+    f.parts.append('<path d="M 251 336 L 257 342 L 251 348 L 245 342 Z" fill="#A1835D"/>')
+    f.text(35,346,'WSL 20,032条停止阈值',14);f.text(264,346,'8 GiB（主动停止）',14,'#A1835D')
+    for i,(label,v,col) in enumerate([('WSL/ARM PG 16k/40k',.148,TEAL),('WSL pickle 16k',10.87,BLUE),('ARM pickle 100k@16K',266.88,RED),('ARM pickle 100k@64K',340.77,RED)]):
+        y=142+i*53;f.text(535,y-6,label,13);width=v/360*300;f.rect(535,y,max(2.0,width),19,col)
+        f.text(543+max(2.0,width),y+16,f'{v:g}',14,col,True)
+        if i==0:f.line(535+max(2.0,width),y+19,570,y+26,TEAL)
+    f.text(35,389,'WSL 16k检查点184.5×（10.87→0.059 s）；ARM 40k PG 0.15 s（较40k全池115.8 s提速783×）。',13.5,SUB)
+    f.text(35,414,'PG驱动0.21–0.24 GiB只计客户端；全池保存中fsync占74%–78%。',13,SUB)
     f.save('fig2_scale_and_checkpoint.svg')
 
     f=Figure('图3：连接复用与批量查询降低读取耗时，剩余访问仍有成本','B=128、ρ=0.50、R=4；全候选路径读256条、解码对象100.5 MiB/步')
@@ -55,9 +55,9 @@ def main():
     for i,(label,v,col) in enumerate([('PG初始（193 SQL）',3891.9,RED),('PG连接复用（193 SQL）',2201.6,BLUE),('PG批量查询（6 SQL）',1861.1,TEAL),('PG固定首条（3 SQL）',442.6,TEAL),('内存参考',25.4,BLUE)]):
         y=126+i*43;f.text(35,y+18,label,15);f.rect(275,y,v/4000*445,23,col);f.text(284+v/4000*445,y+18,f'{v:,.1f}',15,col,True)
         if i==3:f.text(455,y+18,'64条，解码对象25.4 MiB',14,SUB)
-    f.text(35,361,'初始路径分项：建连＋元数据约1.69秒；取行＋解码校验约2.13秒。',14,SUB)
-    f.text(35,384,'分项分别汇总，合计不作为3.892秒总耗时的完整分解；横条只画实测总耗时。',13,SUB)
-    f.text(35,413,'批量PG仍为内存约73倍；固定首条改变选择规则与查询路径。',14,SUB)
+    f.text(35,361,'WSL初始分项：建连1.31 s + 元数据0.38 s + 取行0.75 s + 解码校验1.37 s。',13.5,SUB)
+    f.text(35,387,'鲲鹏ARM原生PG 16.14：批量2,903.2 ms中解码2.03 s占69.9%；R=12固定首条由9.03 s降至0.70 s（12.9×）。',13,SUB)
+    f.text(35,413,'批量PG仍为内存约73倍；削减R倍读放大比纯SQL批优化更具决定性。',13.5,SUB)
     f.save('fig3_read_opt_and_cost.svg')
 
     f=Figure('图4：固定内存限额下的读取与生产线程并发','左：PG容器始终512 MiB；右：4核PG、单客户端进程，1与4个生产线程')
@@ -67,9 +67,9 @@ def main():
     for i,(label,v) in enumerate([('1个生产线程',4.50),('4个生产线程',11.60)]):
         y=153+i*92;f.text(535,y-12,label);f.rect(535,y,v/12*255,27,TEAL);f.text(545+v/12*255,y+20,f'{v:.2f}',16,TEAL,True)
     f.text(535,326,'每轮128组成功、13次重复、3次冲突',14)
-    f.text(35,374,'每个并发度3轮、432次请求；两档合计864次。发布修订号与回读条数均通过检查。',14,SUB)
-    f.text(35,401,'吞吐计时至全部组接收完毕，训练步发布与回读另计。',13,SUB)
-    f.text(35,424,'受限内存实验使用本机NVMe、串行读并保留OS缓存。',13,SUB)
+    f.text(35,374,'两档并发共864次请求，修订号与回读条数全通；恢复索引修复后WSL 24k由23.48→1.17 s（20.1×）。',13.5,SUB)
+    f.text(35,401,'ARM 40k（7.05 GiB / 99.0% TOAST）受限128 MB命中26.9%，1/R降未命中读块74.6%。',13,SUB)
+    f.text(35,424,'受限内存实验使用本机盘、串行读并保留OS页缓存；冷盘与高并发需另测。',13,SUB)
     f.save('fig4_cache_and_concurrency.svg')
 
 if __name__=='__main__':main()

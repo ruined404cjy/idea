@@ -1,14 +1,15 @@
 {
   "status": "PASS",
   "mode": "content",
-  "pages": 23,
-  "native_shapes": 488,
+  "pages": 19,
+  "native_shapes": 852,
   "notes_match": true,
   "content_status": "PASS",
   "source_status": "NOT_REQUIRED",
   "external_missing_count": 0,
   "external_dependencies": [],
   "https_references": [
+    "https://arxiv.org/abs/2608.17528v1",
     "https://arxiv.org/html/2503.14476v2",
     "https://arxiv.org/html/2508.03680v1",
     "https://arxiv.org/html/2510.02245v2",
@@ -31,14 +32,14 @@
   "https_scope": "固定出处定位；本命令不验证网站在线可用性",
   "pdf_missing_lines": 0,
   "pdf_text_outside_page": 0,
-  "planned_speaking_seconds": 1200,
+  "planned_speaking_seconds": 1080,
   "timing_scope": "编排预算，尚待主讲人排练",
   "export": "LibreOffice 7.3.7.2；实际PPTX转PDF",
   "powerpoint_live_playback_tested": false,
   "sha256": {
-    "Agent-Trace-轨迹复用与数据管理-20261128.pptx": "3714dde241af70da2fdda312eaf3109ac5fc9f243e1af8b0af77c962f6729fd8",
-    "Agent-Trace-轨迹复用与数据管理-20261128.pdf": "b85e61d19b9e81c87c293c04294cc97e4b1b95980185a70e2cf3ecfa1a041e9d",
-    "逐页讲稿.md": "7523fbadc6d8d92bf994032ad371ce647c63f86069a751f95c5eafa3b4e9a956"
+    "Agent-Trace-轨迹复用与数据管理-20261128.pptx": "b57b173e01ceca92abeedb17223f60c007895f6c0a15852218e99a3abb927ca7",
+    "Agent-Trace-轨迹复用与数据管理-20261128.pdf": "5152bfa80389a81a3978d6771872bfd5a7618b46777f97ab078b8cd8e50a519c",
+    "逐页讲稿.md": "90d69de8b41ff67eb48cce5f3acdc0e5832bb4456364d0a3ee0a15b955f6caed"
   },
   "content_errors": [],
   "note_errors": [],

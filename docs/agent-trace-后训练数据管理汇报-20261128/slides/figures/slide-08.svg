@@ -1,34 +1,93 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  对照变量</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">四组对照分别测量体积、容量、读取与恢复</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">固定其余条件后改变目标变量；补充实验扩大规模并拆分开销。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">08 / 23</text>
-<rect x="48" y="180" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
-<text x="58" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">基础对照</text>
-<text x="243" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">改变的条件</text>
-<text x="573" y="201.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">观察的影响</text>
-<rect x="48" y="217" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E1 · 负载</text>
-<text x="243" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">短数学 / 长编码文本</text>
-<text x="573" y="242.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">单条体积与缓存表现</text>
-<line x1="48" y1="277" x2="912" y2="277" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="277" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="302.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E2 · 池容量</text>
-<text x="243" y="302.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">活跃题数 N_active</text>
-<text x="243" y="323.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">客户端缓存固定64 MiB</text>
-<text x="573" y="302.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">总容量与驱动内存</text>
-<line x1="48" y1="337" x2="912" y2="337" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="337" width="864" height="60" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="362.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E3 · 单步读取</text>
-<text x="243" y="362.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">批题数B、经验题比例ρ</text>
-<text x="243" y="383.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">每题历史数R、缓存容量C</text>
-<text x="573" y="362.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">候选读取量与延迟</text>
-<line x1="48" y1="397" x2="912" y2="397" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="397" width="864" height="60" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="422.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#263747">E4 · 持久化与并发</text>
-<text x="243" y="422.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">恢复方式、生产线程数P</text>
-<text x="573" y="422.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">保存停顿、恢复与提交</text>
-<line x1="48" y1="457" x2="912" y2="457" stroke="#D6DEE3" stroke-width="1.2"/>
-<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">补充对照：P1 连接与查询优化；P2 更大经验池；P3 受限内存；P4 张量预算。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 数据形态  |  真实多轮轨迹结构与前缀增长</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">真实多轮编码轨迹：每轮追加少量观测，全量重存造成 20.87× 写放大</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">SWE-smith 全量 3,013 条 / 89,926 轮，100% 无损重建；右图为中位 25 轮成功轨迹。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">08 / 19</text>
+<rect x="48" y="166" width="415" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">SWE-smith row #30 · resolved=true · 25 轮</text>
+<rect x="62" y="203" width="387" height="148" rx="4" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="74" y="224.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">Turn 01  prompt 2.78 KB → reply 1.07 KB</text>
+<text x="74" y="239.39999999999998" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">Turn 03  工具观测 +15.36 KB → 累计 23.5 KB</text>
+<text x="74" y="254.04" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">Turn 12  补丁回复 +5.10 KB → 累计 42.5 KB</text>
+<text x="74" y="268.68" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">Turn 25  prompt 73.59 KB；本轮新增 0.48 KB</text>
+<text x="62" y="377.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">ExGRPO：question_id / text / token_ids / old_log_prob</text>
+<text x="62" y="406.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">Lightning：Rollout → Attempt → Span(v0.3) / Event(v1.0)</text>
+<text x="62" y="435.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">公共重载荷：历史消息前缀 / token IDs / MoE 路由</text>
+<rect x="483" y="166" width="429" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="497" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">真实逐轮累计字节 / KB（十进制）</text>
+<rect x="535" y="204" width="8" height="8" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="548" y="211.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">逐轮全量重存</text>
+<rect x="710" y="204" width="8" height="8" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="723" y="211.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">不可变前缀</text>
+<line x1="539" y1="405.0" x2="835" y2="405.0" stroke="#D6DEE3" stroke-width="0.6"/>
+<text x="493" y="407.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">0</text>
+<line x1="539" y1="349.6666666666667" x2="835" y2="349.6666666666667" stroke="#D6DEE3" stroke-width="0.6"/>
+<text x="493" y="352.4666666666667" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">400</text>
+<line x1="539" y1="294.3333333333333" x2="835" y2="294.3333333333333" stroke="#D6DEE3" stroke-width="0.6"/>
+<text x="493" y="297.1333333333333" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">800</text>
+<line x1="539" y1="239.0" x2="835" y2="239.0" stroke="#D6DEE3" stroke-width="0.6"/>
+<text x="493" y="241.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">1200</text>
+<text x="534.0" y="419.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">1</text>
+<text x="645.0" y="419.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">10</text>
+<text x="768.3333333333333" y="419.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">20</text>
+<text x="830.0" y="419.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">25</text>
+<polyline points="539.0,404.466725 551.3333333333334,403.4448566666667 563.6666666666666,400.1965133333333 576.0,396.7893633333333 588.3333333333334,393.1460783333333 600.6666666666666,389.31383 613.0,385.278785 625.3333333333334,380.79208166666666 637.6666666666666,376.0717333333333 650.0,371.022705 662.3333333333334,365.8881866666667 674.6666666666666,360.00736 687.0,353.74487166666665 699.3333333333333,346.8550416666667 711.6666666666667,339.87709333333333 724.0,332.55511 736.3333333333333,324.99118166666665 748.6666666666667,317.28324833333335 761.0,309.2608833333333 773.3333333333333,301.07971166666664 785.6666666666667,292.220015 798.0,283.28492666666665 810.3333333333333,274.047995 822.6666666666667,263.9022133333333 835.0,253.69003166666667" fill="none" stroke="#B3665E" stroke-width="2"/>
+<circle cx="539.0" cy="404.466725" r="1.7" fill="#B3665E"/>
+<circle cx="551.3333333333334" cy="403.4448566666667" r="1.7" fill="#B3665E"/>
+<circle cx="563.6666666666666" cy="400.1965133333333" r="1.7" fill="#B3665E"/>
+<circle cx="576.0" cy="396.7893633333333" r="1.7" fill="#B3665E"/>
+<circle cx="588.3333333333334" cy="393.1460783333333" r="1.7" fill="#B3665E"/>
+<circle cx="600.6666666666666" cy="389.31383" r="1.7" fill="#B3665E"/>
+<circle cx="613.0" cy="385.278785" r="1.7" fill="#B3665E"/>
+<circle cx="625.3333333333334" cy="380.79208166666666" r="1.7" fill="#B3665E"/>
+<circle cx="637.6666666666666" cy="376.0717333333333" r="1.7" fill="#B3665E"/>
+<circle cx="650.0" cy="371.022705" r="1.7" fill="#B3665E"/>
+<circle cx="662.3333333333334" cy="365.8881866666667" r="1.7" fill="#B3665E"/>
+<circle cx="674.6666666666666" cy="360.00736" r="1.7" fill="#B3665E"/>
+<circle cx="687.0" cy="353.74487166666665" r="1.7" fill="#B3665E"/>
+<circle cx="699.3333333333333" cy="346.8550416666667" r="1.7" fill="#B3665E"/>
+<circle cx="711.6666666666667" cy="339.87709333333333" r="1.7" fill="#B3665E"/>
+<circle cx="724.0" cy="332.55511" r="1.7" fill="#B3665E"/>
+<circle cx="736.3333333333333" cy="324.99118166666665" r="1.7" fill="#B3665E"/>
+<circle cx="748.6666666666667" cy="317.28324833333335" r="1.7" fill="#B3665E"/>
+<circle cx="761.0" cy="309.2608833333333" r="1.7" fill="#B3665E"/>
+<circle cx="773.3333333333333" cy="301.07971166666664" r="1.7" fill="#B3665E"/>
+<circle cx="785.6666666666667" cy="292.220015" r="1.7" fill="#B3665E"/>
+<circle cx="798.0" cy="283.28492666666665" r="1.7" fill="#B3665E"/>
+<circle cx="810.3333333333333" cy="274.047995" r="1.7" fill="#B3665E"/>
+<circle cx="822.6666666666667" cy="263.9022133333333" r="1.7" fill="#B3665E"/>
+<circle cx="835.0" cy="253.69003166666667" r="1.7" fill="#B3665E"/>
+<polyline points="539.0,404.46714 551.3333333333334,403.9788233333333 563.6666666666666,401.752625 576.0,401.594095 588.3333333333334,401.35823666666664 600.6666666666666,401.16955 613.0,400.96703 625.3333333333334,400.51564833333333 637.6666666666666,400.28228 650.0,399.95387666666664 662.3333333333334,399.86866333333336 674.6666666666666,399.1226316666667 687.0,398.74124666666665 699.3333333333333,398.11418166666664 711.6666666666667,398.02634 724.0,397.6825816666667 736.3333333333333,397.44091333333336 748.6666666666667,397.297185 761.0,396.98303 773.3333333333333,396.8245 785.6666666666667,396.14625166666667 798.0,396.0711366666667 810.3333333333333,395.76957 822.6666666666667,394.86099666666667 835.0,394.7948733333333" fill="none" stroke="#397E76" stroke-width="2"/>
+<circle cx="539.0" cy="404.46714" r="1.7" fill="#397E76"/>
+<circle cx="551.3333333333334" cy="403.9788233333333" r="1.7" fill="#397E76"/>
+<circle cx="563.6666666666666" cy="401.752625" r="1.7" fill="#397E76"/>
+<circle cx="576.0" cy="401.594095" r="1.7" fill="#397E76"/>
+<circle cx="588.3333333333334" cy="401.35823666666664" r="1.7" fill="#397E76"/>
+<circle cx="600.6666666666666" cy="401.16955" r="1.7" fill="#397E76"/>
+<circle cx="613.0" cy="400.96703" r="1.7" fill="#397E76"/>
+<circle cx="625.3333333333334" cy="400.51564833333333" r="1.7" fill="#397E76"/>
+<circle cx="637.6666666666666" cy="400.28228" r="1.7" fill="#397E76"/>
+<circle cx="650.0" cy="399.95387666666664" r="1.7" fill="#397E76"/>
+<circle cx="662.3333333333334" cy="399.86866333333336" r="1.7" fill="#397E76"/>
+<circle cx="674.6666666666666" cy="399.1226316666667" r="1.7" fill="#397E76"/>
+<circle cx="687.0" cy="398.74124666666665" r="1.7" fill="#397E76"/>
+<circle cx="699.3333333333333" cy="398.11418166666664" r="1.7" fill="#397E76"/>
+<circle cx="711.6666666666667" cy="398.02634" r="1.7" fill="#397E76"/>
+<circle cx="724.0" cy="397.6825816666667" r="1.7" fill="#397E76"/>
+<circle cx="736.3333333333333" cy="397.44091333333336" r="1.7" fill="#397E76"/>
+<circle cx="748.6666666666667" cy="397.297185" r="1.7" fill="#397E76"/>
+<circle cx="761.0" cy="396.98303" r="1.7" fill="#397E76"/>
+<circle cx="773.3333333333333" cy="396.8245" r="1.7" fill="#397E76"/>
+<circle cx="785.6666666666667" cy="396.14625166666667" r="1.7" fill="#397E76"/>
+<circle cx="798.0" cy="396.0711366666667" r="1.7" fill="#397E76"/>
+<circle cx="810.3333333333333" cy="395.76957" r="1.7" fill="#397E76"/>
+<circle cx="822.6666666666667" cy="394.86099666666667" r="1.7" fill="#397E76"/>
+<circle cx="835.0" cy="394.7948733333333" r="1.7" fill="#397E76"/>
+<text x="762" y="229.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#B3665E">1,093.8 KB</text>
+<text x="770" y="388.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#397E76">73.8 KB</text>
+<rect x="604" y="264" width="134" height="26" rx="13" fill="#F4EEE3" stroke="#F4EEE3" stroke-width=".7"/>
+<text x="613" y="279.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#AB8045">单条 14.8×</text>
+<text x="856" y="419.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">Turn</text>
+<text x="497" y="451.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">7.67 GB → 367.4 MB  ·  总体 20.87×</text>
+<text x="497" y="478.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">重复 95.21%  ·  51+ 轮 34.88× / 97.13%</text>
 </svg>

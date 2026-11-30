@@ -1,30 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">03 执行与训练  |  Agent Lightning</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">Agent Lightning 让既有 Agent 接入训练流程</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">以 v1.0 路线为例：通过模型代理，连接 SQL、检索与编码 Agent 的执行和训练。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">17 / 23</text>
-<rect x="48" y="196" width="261" height="236" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="66" y="232.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">既有 Agent</text>
-<text x="66" y="293.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">应用控制循环</text>
-<text x="66" y="314.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">工具与执行环境</text>
-<text x="66" y="334.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="66" y="355.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">模型请求与奖励</text>
-<rect x="349" y="196" width="262" height="236" rx="8" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="367" y="232.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">代理与执行协调</text>
-<text x="367" y="293.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">OpenAI 兼容接口</text>
-<text x="367" y="314.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">记录请求、响应和奖励</text>
-<text x="367" y="334.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="367" y="355.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">控制 rollout 生命周期</text>
-<rect x="651" y="196" width="261" height="236" rx="8" fill="#EAF0EC" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="669" y="232.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">训练适配与优化</text>
-<text x="669" y="293.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">一次模型调用形成训练单元</text>
-<text x="669" y="314.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">满足前缀条件后合并轨迹</text>
-<text x="669" y="334.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="669" y="355.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">训练器更新模型</text>
-<line x1="313" y1="307" x2="343" y2="307" stroke="#55768A" stroke-width="1.5"/>
-<polygon points="343,307 336.5525730419798,309.72592839616055 336.5525730419798,304.27407160383945" fill="#55768A"/>
-<line x1="615" y1="307" x2="645" y2="307" stroke="#55768A" stroke-width="1.5"/>
-<polygon points="645,307 638.5525730419798,309.72592839616055 638.5525730419798,304.27407160383945" fill="#55768A"/>
-<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">示意数据流；环境、启动配置、奖励上报仍需集成。不同版本的状态后端分别讨论。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">03 Agent Lightning  |  同口径三方案实测与强杀验证</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">不可变前缀分块 + 目录提速 50.7×、空间降 25.4× 且强杀零污染</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">100 条真实 SWE-smith 轨迹 / 2,618 轮，原始 transition 567.1 MB；100.0% 无损重建。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">17 / 19</text>
+<rect x="48" y="166" width="460" height="186" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">顺序写入吞吐 / rollout/s · 越高越好</text>
+<text x="62" y="213.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">原生 v0.3 Mongo</text>
+<line x1="62" y1="219" x2="62" y2="234" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="221" width="2.005333333333333" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="71.00533333333334" y="229.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#B3665E">0.94</text>
+<text x="62" y="249.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">强优化 Mongo · sync</text>
+<line x1="62" y1="255" x2="62" y2="270" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="257" width="22.741333333333333" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="91.74133333333333" y="265.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">10.66</text>
+<text x="62" y="285.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">前缀 Parquet+目录 · sync · 50.7×</text>
+<line x1="62" y1="291" x2="62" y2="306" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="293" width="101.73866666666666" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="170.73866666666666" y="301.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">47.69</text>
+<text x="62" y="321.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">前缀 Parquet+目录 · async · 3,731 轮/s</text>
+<line x1="62" y1="327" x2="62" y2="342" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="329" width="304.04266666666666" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="373.04266666666666" y="337.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">142.52</text>
+<rect x="48" y="362" width="460" height="138" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="387.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">读取并完整重建 p95 / ms · 越低越好</text>
+<text x="62" y="406.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">原生 v0.3 Mongo</text>
+<line x1="62" y1="412" x2="62" y2="427" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="414" width="297.9657142857143" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="366.9657142857143" y="422.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#B3665E">1,955.4</text>
+<text x="62" y="440.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">强优化 Mongo · sync</text>
+<line x1="62" y1="446" x2="62" y2="461" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="448" width="160.6247619047619" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="229.6247619047619" y="456.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">1,054.1</text>
+<text x="62" y="474.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">前缀 Parquet+目录 · sync · 较优化 53×</text>
+<line x1="62" y1="480" x2="62" y2="495" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="482" width="3.0171428571428573" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="72.01714285714286" y="490.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">19.8</text>
+<rect x="528" y="166" width="384" height="172" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="542" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">物理空间 / MB · 原始 567.1 MB</text>
+<text x="542" y="214.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">原生 Mongo</text>
+<line x1="542" y1="220" x2="542" y2="235" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="542" y="222" width="248.2289361702128" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="797.2289361702128" y="230.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#B3665E">438.6</text>
+<text x="542" y="250.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">优化 Mongo</text>
+<line x1="542" y1="256" x2="542" y2="271" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="542" y="258" width="248.11574468085107" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="797.1157446808511" y="266.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">438.4</text>
+<text x="542" y="286.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">前缀 Parquet+目录 · 较原始 25.4×</text>
+<line x1="542" y1="292" x2="542" y2="307" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="542" y="294" width="12.649148936170214" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="561.6491489361703" y="302.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">22.35</text>
+<text x="542" y="324.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#596B79">Parquet 9.24 + SQLite 13.11；较 Mongo 19.6×。</text>
+<text x="528" y="360.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#55768A">SIGKILL · 15 条 ACK 后强杀（写入进程）</text>
+<rect x="528" y="374" width="384" height="30" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="536" y="390.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">方案</text>
+<text x="646" y="390.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">ACK 恢复</text>
+<text x="734" y="390.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">污染 / 孤儿</text>
+<rect x="528" y="404" width="384" height="25" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="536" y="420.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#263747">v1.0 内存</text>
+<text x="646" y="420.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">0 / 15</text>
+<text x="734" y="420.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">非持久</text>
+<line x1="528" y1="429" x2="912" y2="429" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="528" y="429" width="384" height="25" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="536" y="445.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#263747">优化 Mongo</text>
+<text x="646" y="445.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">15 / 15</text>
+<text x="734" y="445.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">1 条部分写入</text>
+<line x1="528" y1="454" x2="912" y2="454" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="528" y="454" width="384" height="25" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="536" y="470.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#263747">前缀 + 目录</text>
+<text x="646" y="470.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">15 / 15</text>
+<text x="734" y="470.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">0 污染；回收 1/1</text>
+<line x1="528" y1="479" x2="912" y2="479" stroke="#D6DEE3" stroke-width="1.0"/>
+<text x="528" y="492.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">内存参照：写 8.75/s；读 p95 0.10 ms；RSS +6.71 MiB/条。</text>
 </svg>

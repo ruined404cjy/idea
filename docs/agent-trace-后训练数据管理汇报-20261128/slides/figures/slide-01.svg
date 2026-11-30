@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="56" y="57.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#55768A">AGENT TRACE  /  后训练数据管理</text>
-<rect x="56" y="136" width="7" height="190" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
-<text x="87" y="185.2" font-family="Microsoft YaHei" font-size="40" font-weight="700" fill="#263747">轨迹复用与数据管理</text>
-<text x="89" y="292.54" font-family="Microsoft YaHei" font-size="23" font-weight="400" fill="#596B79">从 ExGRPO 的经验池，到 Agent Lightning 的执行与训练接口</text>
-<text x="88" y="412.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#65877B">01</text>
-<text x="88" y="452.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">轨迹复用</text>
-<text x="363" y="412.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#65877B">02</text>
-<text x="363" y="452.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">存储实验</text>
-<text x="638" y="412.74" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#65877B">03</text>
-<text x="638" y="452.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">执行接口与后续验证</text>
-<text x="88" y="508.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">组内技术汇报  ·  2026 年 11 月 28 日</text>
+<text x="56" y="43.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#55768A">AGENT TRACE  /  后训练数据管理</text>
+<rect x="56" y="151" width="6" height="164" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="88" y="192.2" font-family="Microsoft YaHei" font-size="40" font-weight="700" fill="#263747">轨迹复用与数据管理</text>
+<text x="89" y="254.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#596B79">从 ExGRPO 经验池，到 Agent Lightning 执行与训练接口</text>
+<text x="56" y="379.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#397E76">01</text>
+<text x="56" y="417.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">原理与数据形态</text>
+<text x="348" y="379.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#397E76">02</text>
+<text x="348" y="417.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">ExGRPO 存储实测</text>
+<text x="640" y="379.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#397E76">03</text>
+<text x="640" y="417.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">Agent Lightning 剖析与对照</text>
+<text x="56" y="496.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">组内技术汇报  ·  2026 年 11 月</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">01 / 19</text>
 </svg>

@@ -1,26 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  全池内存与保存</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">经验池能够装入内存，保存停顿仍然值得测量</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">鲲鹏 ARM · 相同布局的全池对象 · R=4 · 真实文本 + 16K 合成数组</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">10 / 23</text>
-<rect x="48" y="188" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
-<text x="58" y="209.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">轨迹数</text>
-<text x="239" y="209.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">稳态进程内存</text>
-<text x="472" y="209.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">同步保存耗时</text>
-<text x="708" y="209.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">核心原始数据</text>
-<rect x="48" y="225" width="864" height="83" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="254.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">16,000</text>
-<text x="239" y="254.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#263747">6.51 GiB</text>
-<text x="472" y="254.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#263747">40.48 秒</text>
-<text x="708" y="254.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#263747">4.48 GiB</text>
-<line x1="48" y1="308" x2="912" y2="308" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="308" width="864" height="83" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="337.56" font-family="Microsoft YaHei" font-size="22" font-weight="700" fill="#263747">40,000</text>
-<text x="239" y="337.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#263747">15.93 GiB</text>
-<text x="472" y="337.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#263747">115.80 秒</text>
-<text x="708" y="337.56" font-family="Microsoft YaHei" font-size="22" font-weight="400" fill="#263747">11.19 GiB</text>
-<line x1="48" y1="391" x2="912" y2="391" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="415" width="864" height="64" rx="5" fill="#EAF0EC" stroke="#EAF0EC" stroke-width=".7"/>
-<text x="69" y="451.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#65877B">四万条占15.93 GiB，同步保存约两分钟（115.80秒）。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 ExGRPO 存储实验  |  鲲鹏 ARM 大规模实测</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">十万条长轨迹保存达 5.7 分钟，同进程重载峰值破百 GiB</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">鲲鹏 ARM 128C / 2 TiB RAM，同构全内存对象、R=4；OS 页缓存暖读。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">10 / 19</text>
+<rect x="48" y="166" width="440" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">全池 pickle 同步保存 / 秒</text>
+<rect x="62" y="207" width="8" height="8" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="75" y="214.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">dump+flush</text>
+<rect x="220" y="207" width="8" height="8" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="233" y="214.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#596B79">fsync+replace</text>
+<text x="62" y="244.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">16k @16K</text>
+<line x1="62" y1="251" x2="62" y2="266" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="253" width="33.80940449344358" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="102.80940449344358" y="260.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">40.48 s</text>
+<text x="62" y="289.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">40k @16K</text>
+<line x1="62" y1="296" x2="62" y2="311" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="298" width="96.71761463292407" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="165.7176146329241" y="305.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">115.80 s</text>
+<text x="62" y="334.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">40k @64K</text>
+<line x1="62" y1="341" x2="62" y2="356" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="343" width="24.889334335588405" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="86.8893343355884" y="343" width="90.45352042094713" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="184.34285475653553" y="350.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">138.10 s</text>
+<text x="62" y="379.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">100k @16K</text>
+<line x1="62" y1="386" x2="62" y2="401" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="388" width="56.87797544475068" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="118.87797544475069" y="388" width="166.04025724546898" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="291.9182326902196" y="395.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">266.88 s</text>
+<text x="62" y="424.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">100k @64K</text>
+<line x1="62" y1="431" x2="62" y2="446" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="433" width="63.3425206715109" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="125.3425206715109" y="433" width="221.27286394387372" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="353.6153846153846" y="440.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">340.77 s</text>
+<text x="62" y="472.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#596B79">64K 100k：dump 75.8 + fsync 264.9 s，文件 51.33 GiB；16K/40k 为整段。</text>
+<text x="508" y="188.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">内存 / GiB · 稳态与同进程双份峰值</text>
+<rect x="508" y="207" width="404" height="30" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="516" y="223.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">规模预算</text>
+<text x="630" y="223.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">稳态 RSS</text>
+<text x="720" y="223.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">独立加载</text>
+<text x="819" y="223.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">双份峰值</text>
+<rect x="508" y="237" width="404" height="39" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="516" y="254.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">16k @16K</text>
+<text x="630" y="254.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">6.51</text>
+<text x="720" y="254.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">—</text>
+<text x="819" y="254.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">—</text>
+<line x1="508" y1="276" x2="912" y2="276" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="508" y="276" width="404" height="39" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="516" y="293.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">40k @16K</text>
+<text x="630" y="293.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">15.93</text>
+<text x="720" y="293.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">—</text>
+<text x="819" y="293.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">—</text>
+<line x1="508" y1="315" x2="912" y2="315" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="508" y="315" width="404" height="39" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="516" y="332.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">100k @16K</text>
+<text x="630" y="332.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">40.02</text>
+<text x="720" y="332.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">38.90</text>
+<text x="720" y="346.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">47.4 s</text>
+<text x="819" y="332.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">78.90</text>
+<text x="819" y="346.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">1.97×</text>
+<line x1="508" y1="354" x2="912" y2="354" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="508" y="354" width="404" height="39" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="516" y="371.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">40k @64K</text>
+<text x="630" y="371.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">21.20</text>
+<text x="720" y="371.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">20.73</text>
+<text x="720" y="385.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">23.1 s</text>
+<text x="819" y="371.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">41.89</text>
+<text x="819" y="385.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">1.98×</text>
+<line x1="508" y1="393" x2="912" y2="393" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="508" y="393" width="404" height="39" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="516" y="410.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">100k @64K</text>
+<text x="630" y="410.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">52.58</text>
+<text x="720" y="410.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">51.73</text>
+<text x="720" y="424.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">60.3 s</text>
+<text x="819" y="410.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">104.28</text>
+<text x="819" y="424.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">1.98×</text>
+<line x1="508" y1="432" x2="912" y2="432" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="508" y="445" width="404" height="53" rx="4" fill="#F4EEE3" stroke="#F4EEE3" stroke-width=".7"/>
+<text x="520" y="462.78" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#AB8045">WSL：20,032 条触及 8 GiB 守卫。大内存可装入稳态池，同步保存与双份重</text>
+<text x="520" y="476.2" font-family="Microsoft YaHei" font-size="11" font-weight="400" fill="#AB8045">载峰值仍构成约束。</text>
 </svg>

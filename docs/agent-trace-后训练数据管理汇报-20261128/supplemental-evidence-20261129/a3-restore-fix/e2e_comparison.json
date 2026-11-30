@@ -1,0 +1,34 @@
+{
+  "checkpoint_id": "cp_p2_n6000_r2",
+  "questions": 6000,
+  "trajectories": 24000,
+  "historical_p2_restore_s": 22.74,
+  "same_session_before_fix_s": 23.48,
+  "after_fix_runs": [
+    {
+      "rep": 1,
+      "elapsed_s": 1.113,
+      "qs_count": 6000,
+      "mem_count": 24000,
+      "next_seq_sum": 24000
+    },
+    {
+      "rep": 2,
+      "elapsed_s": 1.17,
+      "qs_count": 6000,
+      "mem_count": 24000,
+      "next_seq_sum": 24000
+    },
+    {
+      "rep": 3,
+      "elapsed_s": 1.187,
+      "qs_count": 6000,
+      "mem_count": 24000,
+      "next_seq_sum": 24000
+    }
+  ],
+  "after_fix_median_s": 1.17,
+  "speedup_vs_same_session_before": 20.07,
+  "speedup_vs_historical_p2": 19.44,
+  "fix_method": "correlated_index_subquery_on_memberships_pkey"
+}

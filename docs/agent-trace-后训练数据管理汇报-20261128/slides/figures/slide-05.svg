@@ -1,29 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 轨迹复用  |  经验池与计算资源</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">经验池保存成功轨迹及其采样信息</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">CPU 主机保存历史数据；GPU 承担模型计算与当前训练批。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">05 / 23</text>
-<rect x="48" y="177" width="527" height="250" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="68" y="217.54" font-family="Microsoft YaHei" font-size="23" font-weight="700" fill="#65877B">CPU 经验池</text>
-<rect x="68" y="247" width="487" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
-<text x="78" y="268.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">索引与状态</text>
-<text x="283" y="268.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">轨迹字段</text>
-<rect x="68" y="284" width="487" height="56" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="78" y="308.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">题目、难度桶</text>
-<text x="283" y="308.66" font-family="Microsoft YaHei" font-size="17" font-weight="400" fill="#263747">成功文本 text</text>
-<line x1="68" y1="340" x2="555" y2="340" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="68" y="340" width="487" height="56" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="78" y="364.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">活跃 / 退出</text>
-<text x="283" y="364.66" font-family="Microsoft YaHei" font-size="17" font-weight="400" fill="#263747">逐 token 旧对数概率</text>
-<line x1="68" y1="396" x2="555" y2="396" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="620" y="177" width="292" height="250" rx="8" fill="#E7EEF2" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="638" y="213.57999999999998" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#55768A">GPU 当前训练批</text>
-<text x="638" y="274.64" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">模型权重与激活</text>
-<text x="638" y="295.15999999999997" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747"></text>
-<text x="638" y="315.68" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">候选评分、概率计算</text>
-<text x="638" y="336.2" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#263747">参数更新</text>
-<line x1="579" y1="302" x2="614" y2="302" stroke="#55768A" stroke-width="1.6"/>
-<polygon points="614,302 607.5525730419798,304.72592839616055 607.5525730419798,299.27407160383945" fill="#55768A"/>
-<text x="48" y="461.68" font-family="Microsoft YaHei" font-size="16" font-weight="700" fill="#65877B">部分成功 → 去重入池       全对 → 退出并清理       全错 → 无成功轨迹入池</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 轨迹复用  |  从 GRPO 到 ExGRPO</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">ExGRPO 增加跨批历史经验池，用旧成功轨迹激活难题</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">对比普通 GRPO 的“当批生成、用完即弃”，ExGRPO 按题保存历史成功轨迹并混入后续候选组。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">05 / 19</text>
+<rect x="48" y="166" width="504" height="30" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="56" y="182.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">对比维度</text>
+<text x="148" y="182.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">普通 GRPO</text>
+<text x="322" y="182.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">ExGRPO（历史经验复用）</text>
+<rect x="48" y="196" width="504" height="75" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="56" y="213.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">候选构成</text>
+<text x="148" y="213.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">每题现生成 8 条新候选</text>
+<text x="322" y="213.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">经验题现生成 7 条新候选</text>
+<text x="322" y="227.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">+ 混入 1 条历史成功轨迹</text>
+<line x1="48" y1="271" x2="552" y2="271" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="48" y="271" width="504" height="75" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="56" y="288.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">历史数据</text>
+<text x="148" y="288.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">当批更新后即丢弃，</text>
+<text x="148" y="302.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">无跨批次留存</text>
+<text x="322" y="288.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">按题建立历史经验池，</text>
+<text x="322" y="302.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">留存多条成功轨迹（每题 R 条）</text>
+<line x1="48" y1="346" x2="552" y2="346" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="48" y="346" width="504" height="75" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
+<text x="56" y="363.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">难题全错时</text>
+<text x="148" y="363.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">8 条全错 → 均分 0，</text>
+<text x="148" y="377.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">组内优势全为 0</text>
+<text x="322" y="363.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">7 新全错 + 1 旧成功 → 均分 1/8</text>
+<text x="322" y="377.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">旧轨迹 +7/8，新候选 −1/8</text>
+<line x1="48" y1="421" x2="552" y2="421" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="48" y="421" width="504" height="75" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<text x="56" y="438.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">额外保存</text>
+<text x="148" y="438.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">仅当前批生成内容</text>
+<text x="148" y="452.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">与即时得分</text>
+<text x="322" y="438.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">完整历史文本 + 当年采样时的</text>
+<text x="322" y="452.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">逐词元概率（old_log_prob）</text>
+<line x1="48" y1="496" x2="552" y2="496" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="572" y="166" width="340" height="158" rx="6" fill="#EAF2EE" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="586" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">保存采样概率（old_log_prob）的原因</text>
+<text x="586" y="215.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">旧轨迹由更早版本模型生成，与当前模型输出习惯不同（</text>
+<text x="586" y="230.39999999999998" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">离策略数据）。参数更新时须对比当前与当年采样模型的</text>
+<text x="586" y="245.04" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">概率差异，控制更新幅度、防止过时样本带偏。</text>
+<rect x="572" y="340" width="340" height="158" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="586" y="365.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">多条历史中筛选单条（低熵优先）</text>
+<text x="586" y="389.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">每道经验题在池中保存多条不同成功轨迹（记为 R 条，默</text>
+<text x="586" y="404.4" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">认 R=4）。每轮先读出该题全部 R 条历史，用当前模型</text>
+<text x="586" y="419.03999999999996" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">评估不确定度（熵），选当前模型最有把握（低熵）的 1</text>
+<text x="586" y="433.68" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">条混入本批。</text>
 </svg>

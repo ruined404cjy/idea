@@ -1,0 +1,77 @@
+{
+  "stage": "L1",
+  "slot": "S5",
+  "date": "2026-11-29",
+  "commits": {
+    "v0.3.0": "3b5d7338",
+    "main_v1.0": "2070bad5",
+    "legacy_removed": "f033bb2cb871d4107120a312bc2a824c6f4d97da"
+  },
+  "v1_0_gateway_audit": {
+    "store_structures": ["_rollouts", "_events", "_models", "_terminal_order"],
+    "store_evidence": "agentlightning/server/store.py:L3-L18",
+    "has_capacity_limit_or_ttl_or_lru": false,
+    "verl_best_effort_delete_after_consume": true,
+    "verl_delete_evidence": "agentlightning/verl/agl_rollout_manager.py:L322-L327,L557-L591,L652-L682",
+    "terminal_order_unbounded_leak": true,
+    "terminal_order_evidence": "agentlightning/server/routes/rollouts.py:L210-L220",
+    "attempt_fencing_or_terminal_rejection": false,
+    "fencing_evidence": "agentlightning/server/routes/events.py:L46-L66;agentlightning/server/routes/proxy.py:L47-L49",
+    "patch_expected_version_check": false,
+    "persistence_wal_or_snapshot": false,
+    "drain_mechanism": "client_poll_0.25s_no_deadline",
+    "drain_evidence": "agentlightning/verl/trainer.py:L167-L193",
+    "model_request_stores_full_request_and_response": true,
+    "only_in_memory_trimming": "prior_routed_experts_only (agentlightning/server/routes/events.py:L24-L43)",
+    "request_body_size_limit": false
+  },
+  "v0_3_0_store_audit": {
+    "projection_calls_in_repo": 0,
+    "find_always_runs_count_documents_first": true,
+    "atomic_opens_mongo_transaction": false,
+    "execute_commit_true_opens_mongo_transaction": true,
+    "ops_per_method": {
+      "enqueue_rollout": {"ops": 3, "tx": 1, "collections": ["resources", "rollout_queue", "rollouts"]},
+      "dequeue_rollout_hit": {"ops": 7, "tx": 1, "collections": ["rollout_queue", "rollouts", "attempts", "workers"]},
+      "add_span_or_otel": {"ops_min": 8, "ops_max": 9, "tx": 1, "collections": ["span_sequence_ids", "rollouts", "attempts", "spans"]},
+      "update_attempt": {"ops_min": 4, "ops_max": 6, "tx": 1, "full_doc_replace": true},
+      "query_spans": {"ops_min": 2, "ops_max": 3, "tx": 0, "projection": false, "default_limit": -1},
+      "query_rollouts": {"ops": 4, "tx": 0},
+      "wait_for_rollouts_mongo_per_poll": {"ops": 2, "tx": 0, "poll_interval_s": 10.0}
+    },
+    "watchdog_debounce_s": 10.0,
+    "watchdog_default_timeouts_none": true,
+    "adapter_requires_full_span_tree": true,
+    "adapter_quadratic_paths": [
+      "TracerTraceToTriplet.repair_hierarchy (adapter/triplet.py:L478-L520)",
+      "TraceToMessages child tool scan (adapter/messages.py:L211-L268)"
+    ],
+    "extra_indexes_shape_bug": {
+      "resources": {"source": "[\"update_time\"]", "line": "collection/mongo.py:L1155", "normalized": ["u","p","d","a","t","e","_","t","i","m","e"]},
+      "workers": {"source": "[\"status\"]", "line": "collection/mongo.py:L1169", "normalized": ["s","t","a","t","u","s"]}
+    }
+  },
+  "sqlite_git_history": {
+    "shipped_in_v0_2_2_or_v0_3_0_or_main": false,
+    "unmerged_experimental_branches": [
+      {"branch": "origin/codex/implement-sqlitelightningstore-parallel-to-inmemorylightning", "commits": ["df0eb301", "2dac228c"], "lines": 1519},
+      {"branch": "SqlLightningStore (SQLAlchemy)", "commits": ["47b0a4e4", "6131c1f7", "5fc8ee0b"], "lines": 642}
+    ]
+  },
+  "arxiv_2608_17528v1_fulltext": {
+    "date": "2026-08-18",
+    "term_counts_in_body": {
+      "mongo": 0,
+      "sqlite": 0,
+      "postgres": 0,
+      "database": 0,
+      "lightningstore": 0,
+      "storage": 0,
+      "crash": 0,
+      "evict": 0
+    },
+    "has_storage_ablation": false,
+    "coding_agent_single_sample_rollout_ratio": 0.36,
+    "coding_agent_avg_samples_per_rollout": 2.4
+  }
+}

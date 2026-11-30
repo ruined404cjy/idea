@@ -28,7 +28,7 @@ def main():
         if verify.get('content_status')!='PASS':raise ValueError('当前内容验收未通过')
         for name,sha in verify['sha256'].items():
             if digest(ROOT/'slides'/name)!=sha:raise ValueError('验收后的文件已变化：'+name)
-        manifest={'scope':'完整公开交付发布快照；重建内容验收独立执行','root':'group-talk-20261128',
+        manifest={'scope':'完整private源交付发布快照；重建内容验收独立执行','root':'group-talk-20261128',
                   'created_utc':datetime.now(timezone.utc).isoformat(),'excludes':['slides/source/artifact-manifest.json','*.zip','__pycache__','*.pyc'],
                   'files':[{'path':str(x.relative_to(ROOT)),'bytes':x.stat().st_size,'sha256':digest(x)} for x in current]}
         MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2))

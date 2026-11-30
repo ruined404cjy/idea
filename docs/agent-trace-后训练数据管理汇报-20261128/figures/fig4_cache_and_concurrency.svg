@@ -24,7 +24,7 @@
 <rect x="535" y="245" width="246.5" height="27" fill="#65877B"/>
 <text x="791.5" y="265" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#65877B" font-weight="700">11.60</text>
 <text x="535" y="326" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">每轮128组成功、13次重复、3次冲突</text>
-<text x="35" y="374" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#596B79" font-weight="400">每个并发度3轮、432次请求；两档合计864次。发布修订号与回读条数均通过检查。</text>
-<text x="35" y="401" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">吞吐计时至全部组接收完毕，训练步发布与回读另计。</text>
-<text x="35" y="424" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">受限内存实验使用本机NVMe、串行读并保留OS缓存。</text>
+<text x="35" y="374" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#596B79" font-weight="400">两档并发共864次请求，修订号与回读条数全通；恢复索引修复后WSL 24k由23.48→1.17 s（20.1×）。</text>
+<text x="35" y="401" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">ARM 40k（7.05 GiB / 99.0% TOAST）受限128 MB命中26.9%，1/R降未命中读块74.6%。</text>
+<text x="35" y="424" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">受限内存实验使用本机盘、串行读并保留OS页缓存；冷盘与高并发需另测。</text>
 </svg>

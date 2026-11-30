@@ -1,0 +1,2232 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-29T13:04:32.745218+00:00",
+  "parameters": {
+    "mongo_uri": "mongodb://127.0.0.1:27019/?replicaSet=rs0&directConnection=true",
+    "database_name": "agl_v03_audit",
+    "parquet": "labs/swe-trace-study-20261105/data/SWE-bench__SWE-smith-trajectories/data/tool-00000-of-00008.parquet",
+    "num_rollouts": 50,
+    "output_json": "research/supplemental-evidence-20261129/l2-lightning-bench/l2_1_v03_mongo_audit.json",
+    "keep_db": false
+  },
+  "sections": {
+    "initialization": {
+      "partition_id": "p_bench_a",
+      "note": "通过真实 collections.atomic 初始化；不修补上游索引",
+      "success": true,
+      "collections": {
+        "rollouts": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_rollout_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "rollout_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_status",
+              "key": [
+                [
+                  "status",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "attempts": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_rollout_id_attempt_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "rollout_id",
+                  1
+                ],
+                [
+                  "attempt_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_status",
+              "key": [
+                [
+                  "status",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_sequence_id",
+              "key": [
+                [
+                  "sequence_id",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "spans": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_rollout_id_attempt_id_span_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "rollout_id",
+                  1
+                ],
+                [
+                  "attempt_id",
+                  1
+                ],
+                [
+                  "span_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_sequence_id",
+              "key": [
+                [
+                  "sequence_id",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "resources": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_resources_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "resources_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_u_p_d_a_t_e___t_i_m_e",
+              "key": [
+                [
+                  "u",
+                  1
+                ],
+                [
+                  "p",
+                  1
+                ],
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "t",
+                  1
+                ],
+                [
+                  "e",
+                  1
+                ],
+                [
+                  "_",
+                  1
+                ],
+                [
+                  "i",
+                  1
+                ],
+                [
+                  "m",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "workers": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_worker_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "worker_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_s_t_a_t_u_s",
+              "key": [
+                [
+                  "s",
+                  1
+                ],
+                [
+                  "t",
+                  1
+                ],
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "u",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "rollout_queue": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_consumed__id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "consumed",
+                  1
+                ],
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": true
+            }
+          ]
+        },
+        "span_sequence_ids": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_key",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "key",
+                  1
+                ]
+              ],
+              "unique": true
+            }
+          ]
+        }
+      },
+      "resources_verification": {
+        "upstream_extra_indexes_argument": [
+          "update_time"
+        ],
+        "desired_field_index_present": false,
+        "actual_non_primary_indexes": [
+          {
+            "name": "idx_u_p_d_a_t_e___t_i_m_e",
+            "key": [
+              [
+                "u",
+                1
+              ],
+              [
+                "p",
+                1
+              ],
+              [
+                "d",
+                1
+              ],
+              [
+                "a",
+                1
+              ],
+              [
+                "t",
+                1
+              ],
+              [
+                "e",
+                1
+              ],
+              [
+                "_",
+                1
+              ],
+              [
+                "i",
+                1
+              ],
+              [
+                "m",
+                1
+              ]
+            ],
+            "unique": false
+          }
+        ],
+        "note": "字符串传 create_index 可成为正确单字段索引；索引名可能按字符拼接。以实际结果为准。"
+      },
+      "workers_verification": {
+        "upstream_extra_indexes_argument": [
+          "status"
+        ],
+        "desired_field_index_present": false,
+        "actual_non_primary_indexes": [
+          {
+            "name": "idx_s_t_a_t_u_s",
+            "key": [
+              [
+                "s",
+                1
+              ],
+              [
+                "t",
+                1
+              ],
+              [
+                "a",
+                1
+              ],
+              [
+                "u",
+                1
+              ]
+            ],
+            "unique": false
+          }
+        ],
+        "note": "字符串传 create_index 可成为正确单字段索引；索引名可能按字符拼接。以实际结果为准。"
+      }
+    },
+    "single_calls": {
+      "condition": "已初始化；默认 scan_debounce_seconds=10.0；包含方法实际触发的健康扫描",
+      "calls": [
+        {
+          "label": "single.add_resources",
+          "method": "add_resources",
+          "elapsed_ms": 5.7564000017009676,
+          "total_commands": 1,
+          "commands": {
+            "insert": 1
+          },
+          "by_collection": {
+            "resources": {
+              "insert": 1
+            }
+          },
+          "command_duration_ms": {
+            "insert": 5.105
+          },
+          "transactions": 0,
+          "transaction_starts": 0,
+          "commit_commands": 0,
+          "successful_commit_commands": 0,
+          "insert_acknowledged_documents": {
+            "resources": 1
+          },
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        {
+          "label": "single.enqueue_rollout",
+          "method": "enqueue_rollout",
+          "elapsed_ms": 16.59860002109781,
+          "total_commands": 8,
+          "commands": {
+            "aggregate": 2,
+            "find": 2,
+            "commitTransaction": 2,
+            "insert": 2
+          },
+          "by_collection": {
+            "rollouts": {
+              "aggregate": 1,
+              "find": 1,
+              "insert": 1
+            },
+            "attempts": {
+              "aggregate": 1,
+              "find": 1
+            },
+            "$database": {
+              "commitTransaction": 2
+            },
+            "rollout_queue": {
+              "insert": 1
+            }
+          },
+          "command_duration_ms": {
+            "aggregate": 2.363,
+            "find": 2.0839999999999996,
+            "commitTransaction": 4.73,
+            "insert": 2.8520000000000003
+          },
+          "transactions": 2,
+          "transaction_starts": 2,
+          "commit_commands": 2,
+          "successful_commit_commands": 2,
+          "insert_acknowledged_documents": {
+            "rollout_queue": 1,
+            "rollouts": 1
+          },
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        {
+          "label": "single.dequeue_rollout",
+          "method": "dequeue_rollout",
+          "elapsed_ms": 14.580100018065423,
+          "total_commands": 7,
+          "commands": {
+            "findAndModify": 2,
+            "find": 2,
+            "aggregate": 1,
+            "insert": 1,
+            "commitTransaction": 1
+          },
+          "by_collection": {
+            "rollout_queue": {
+              "findAndModify": 1
+            },
+            "rollouts": {
+              "find": 1,
+              "findAndModify": 1
+            },
+            "attempts": {
+              "aggregate": 1,
+              "find": 1,
+              "insert": 1
+            },
+            "$database": {
+              "commitTransaction": 1
+            }
+          },
+          "command_duration_ms": {
+            "findAndModify": 3.932,
+            "find": 1.916,
+            "aggregate": 1.021,
+            "insert": 0.948,
+            "commitTransaction": 3.807
+          },
+          "transactions": 1,
+          "transaction_starts": 1,
+          "commit_commands": 1,
+          "successful_commit_commands": 1,
+          "insert_acknowledged_documents": {
+            "attempts": 1
+          },
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        {
+          "label": "single.add_span",
+          "method": "add_span",
+          "elapsed_ms": 19.876800011843443,
+          "total_commands": 10,
+          "commands": {
+            "findAndModify": 3,
+            "find": 5,
+            "insert": 1,
+            "commitTransaction": 1
+          },
+          "by_collection": {
+            "span_sequence_ids": {
+              "findAndModify": 1
+            },
+            "rollouts": {
+              "find": 2,
+              "findAndModify": 1
+            },
+            "attempts": {
+              "find": 3,
+              "findAndModify": 1
+            },
+            "spans": {
+              "insert": 1
+            },
+            "$database": {
+              "commitTransaction": 1
+            }
+          },
+          "command_duration_ms": {
+            "findAndModify": 5.202,
+            "find": 5.439,
+            "insert": 3.607,
+            "commitTransaction": 2.318
+          },
+          "transactions": 1,
+          "transaction_starts": 1,
+          "commit_commands": 1,
+          "successful_commit_commands": 1,
+          "insert_acknowledged_documents": {
+            "spans": 1
+          },
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        {
+          "label": "single.update_attempt",
+          "method": "update_attempt",
+          "elapsed_ms": 8.512799977324903,
+          "total_commands": 6,
+          "commands": {
+            "find": 3,
+            "findAndModify": 2,
+            "commitTransaction": 1
+          },
+          "by_collection": {
+            "rollouts": {
+              "find": 1,
+              "findAndModify": 1
+            },
+            "attempts": {
+              "find": 2,
+              "findAndModify": 1
+            },
+            "$database": {
+              "commitTransaction": 1
+            }
+          },
+          "command_duration_ms": {
+            "find": 2.745,
+            "findAndModify": 1.887,
+            "commitTransaction": 2.216
+          },
+          "transactions": 1,
+          "transaction_starts": 1,
+          "commit_commands": 1,
+          "successful_commit_commands": 1,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        {
+          "label": "single.query_spans",
+          "method": "query_spans",
+          "elapsed_ms": 6.6559999831952155,
+          "total_commands": 3,
+          "commands": {
+            "find": 2,
+            "aggregate": 1
+          },
+          "by_collection": {
+            "attempts": {
+              "find": 1
+            },
+            "spans": {
+              "aggregate": 1,
+              "find": 1
+            }
+          },
+          "command_duration_ms": {
+            "find": 2.3179999999999996,
+            "aggregate": 2.201
+          },
+          "transactions": 0,
+          "transaction_starts": 0,
+          "commit_commands": 0,
+          "successful_commit_commands": 0,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        {
+          "label": "single.query_rollouts",
+          "method": "query_rollouts",
+          "elapsed_ms": 6.473100045695901,
+          "total_commands": 4,
+          "commands": {
+            "aggregate": 2,
+            "find": 2
+          },
+          "by_collection": {
+            "rollouts": {
+              "aggregate": 1,
+              "find": 1
+            },
+            "attempts": {
+              "aggregate": 1,
+              "find": 1
+            }
+          },
+          "command_duration_ms": {
+            "aggregate": 2.826,
+            "find": 2.276
+          },
+          "transactions": 0,
+          "transaction_starts": 0,
+          "commit_commands": 0,
+          "successful_commit_commands": 0,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        }
+      ],
+      "rollout_id": "ro-c70a56e90e17",
+      "attempt_id": "at-8fbfd83c"
+    },
+    "replay": {
+      "requested_rollouts": 50,
+      "source": "labs/swe-trace-study-20261105/data/SWE-bench__SWE-smith-trajectories/data/tool-00000-of-00008.parquet",
+      "rollouts": [
+        {
+          "source_id": "django-money__django-money.835c1ab8.func_pm_ctrl_shuffle__viqnyl9u.8qa84d2e",
+          "rollout_id": "ro-56e087ed3944",
+          "attempt_id": "at-f4fe9e0b",
+          "spans": 24,
+          "messages_sha256": "7694facbefb92b1988e2c7908419286b0af53b6b0bf6cef8b3d41b6a235d9f22"
+        },
+        {
+          "source_id": "marshmallow-code__apispec.8b421526.func_pm_remove_assign__kdkrbg6a.8qa84d2e",
+          "rollout_id": "ro-dd7e80cb2233",
+          "attempt_id": "at-1b1376de",
+          "spans": 21,
+          "messages_sha256": "8812b9ddc80af6491353bf6080c7968db2d38ba46aefa69b4cd3ddc1af55a2b1"
+        },
+        {
+          "source_id": "mozillazg__python-pinyin.e42dede5.func_pm_remove_assign__vn346ybe.8qa84d2e",
+          "rollout_id": "ro-765a48976f09",
+          "attempt_id": "at-b9d0eb5a",
+          "spans": 32,
+          "messages_sha256": "77a959c8b6500294e9eb2171f16d6fb175180b35332e4f7b774b7a89d0756605"
+        },
+        {
+          "source_id": "marshmallow-code__marshmallow.9716fc62.func_pm_class_rm_funcs__e35a2bbx.8qa84d2e",
+          "rollout_id": "ro-cefcc548ba53",
+          "attempt_id": "at-3e407602",
+          "spans": 24,
+          "messages_sha256": "9c2988f71a0c82bf8999135fce5e2aeaaee4c06679a679d99c2454b3d7243a95"
+        },
+        {
+          "source_id": "luozhouyang__python-string-similarity.115acaac.func_pm_remove_cond__gch4emzr.8qa84d2e",
+          "rollout_id": "ro-c055f7a53d51",
+          "attempt_id": "at-bdc23146",
+          "spans": 24,
+          "messages_sha256": "53c3d03196fb1913227e1293f1f50d2f294047f7a8676bbe637a67828c89e734"
+        },
+        {
+          "source_id": "tkrajina__gpxpy.09fc46b3.func_pm_ctrl_shuffle__grix6fbc.8qa84d2e",
+          "rollout_id": "ro-129b159ba18f",
+          "attempt_id": "at-1e7fa412",
+          "spans": 18,
+          "messages_sha256": "07a4a34eeb32a76e394c2ef2b9f2b8a5075a60f67f7a332c009b39c7571b68d9"
+        },
+        {
+          "source_id": "sloria__environs.73c372df.func_pm_remove_assign__l35izs7k.8qa84d2e",
+          "rollout_id": "ro-d32a787134f0",
+          "attempt_id": "at-ac713f03",
+          "spans": 22,
+          "messages_sha256": "12befd36e1090fd756911d6027acb179fe9cdbeba14f886af978aa234b7b19eb"
+        },
+        {
+          "source_id": "amueller__word_cloud.ec24191c.func_pm_ctrl_shuffle__3gl981ew.8qa84d2e",
+          "rollout_id": "ro-49c8847ce6e8",
+          "attempt_id": "at-be3bbcb5",
+          "spans": 17,
+          "messages_sha256": "c74e871109128d8e63cb82af1ed50e1059c1fc4a5eaeea4faa081bd70e4d33f6"
+        },
+        {
+          "source_id": "facelessuser__soupsieve.a8080d97.func_pm_remove_cond__0nmyui1x.8qa84d2e",
+          "rollout_id": "ro-95bd2f05367a",
+          "attempt_id": "at-0dafce62",
+          "spans": 25,
+          "messages_sha256": "23be8109e28ee8519ada3f2f523aba550e3c37ba5ed046cb3992d0c6c28ad38a"
+        },
+        {
+          "source_id": "joke2k__faker.8b401a7d.func_pm_ctrl_invert_if__bompadwm.8qa84d2e",
+          "rollout_id": "ro-bbc85a467f68",
+          "attempt_id": "at-bb3ddbb6",
+          "spans": 14,
+          "messages_sha256": "a49f870835b98a7231b9173ebcdedee995541e44978bd2b56d8b66439d192765"
+        },
+        {
+          "source_id": "Project-MONAI__MONAI.a09c1f08.func_pm_remove_assign__z47lyy02.8qa84d2e",
+          "rollout_id": "ro-629c35c572b1",
+          "attempt_id": "at-ea3737e6",
+          "spans": 25,
+          "messages_sha256": "62fd20e52136c692eb4f6372e78b2c810f7bc4987933f1b544c241f69fcee0bb"
+        },
+        {
+          "source_id": "pydata__patsy.a5d16484.func_pm_ctrl_invert_if__kmfroe83.8qa84d2e",
+          "rollout_id": "ro-b1cee37b19fb",
+          "attempt_id": "at-21609965",
+          "spans": 12,
+          "messages_sha256": "56f2d81755221c91f2c8d517b4665956d42f096f18045cff72d69e9d21708e9d"
+        },
+        {
+          "source_id": "pallets__jinja.ada0a9a6.func_pm_ctrl_invert_if__ik1ndo54.8qa84d2e",
+          "rollout_id": "ro-abe8f224bb08",
+          "attempt_id": "at-58c28ec7",
+          "spans": 38,
+          "messages_sha256": "5b2e9cabd2ec482c5d31e430792b59fee3c7cad5d8e4754fb2d16c1fb938f7fb"
+        },
+        {
+          "source_id": "google__textfsm.c31b6007.func_pm_ctrl_shuffle__hjtsbxdc.8qa84d2e",
+          "rollout_id": "ro-f0e4e97152b8",
+          "attempt_id": "at-6ae4e739",
+          "spans": 12,
+          "messages_sha256": "770a43ca66cd60dafd2af1cee707a80e8f556abddfd25ff20ba0a07e531f316c"
+        },
+        {
+          "source_id": "weaveworks__grafanalib.5c3b17ed.func_pm_remove_loop__nopdbhmj.8qa84d2e",
+          "rollout_id": "ro-ee22eb57ac10",
+          "attempt_id": "at-0f6b496e",
+          "spans": 17,
+          "messages_sha256": "c84731980b79b822820baed3e5faeca2809a1773dc31ded3e6a14838aefe8f06"
+        },
+        {
+          "source_id": "Suor__funcy.207a7810.func_pm_remove_assign__n7ae59f0.8qa84d2e",
+          "rollout_id": "ro-1752a8762cde",
+          "attempt_id": "at-f03364bd",
+          "spans": 24,
+          "messages_sha256": "0e3bdc2e433529035e481ca6f4bcd98a3448a8f57d6d86a3ebe20f45267bbc6f"
+        },
+        {
+          "source_id": "jd__tenacity.0d40e76f.func_pm_ctrl_shuffle__3ljvivv1.8qa84d2e",
+          "rollout_id": "ro-0a088fe47e4d",
+          "attempt_id": "at-99106f00",
+          "spans": 20,
+          "messages_sha256": "132c5992ebc1edf34b597256e32ab13a70414c7ff314d87728a66248186b92ea"
+        },
+        {
+          "source_id": "dask__dask.5f61e423.func_pm_remove_cond__qmm9c0fa.8qa84d2e",
+          "rollout_id": "ro-4171c7155579",
+          "attempt_id": "at-0375f85e",
+          "spans": 27,
+          "messages_sha256": "04b413fda3240a8a685aafd01ed4afed2c1f412bd782ed7f0387f03a7a982fb8"
+        },
+        {
+          "source_id": "andialbrecht__sqlparse.e57923b3.func_pm_remove_cond__5xn3knbz.8qa84d2e",
+          "rollout_id": "ro-ad3ba41c920b",
+          "attempt_id": "at-1e1a5f3c",
+          "spans": 20,
+          "messages_sha256": "cbc9aaeebc1873f922aa1acb343e5122c8d0695362b233818178af187b11368e"
+        },
+        {
+          "source_id": "scrapy__scrapy.35212ec5.func_pm_remove_cond__jwp4lc0o.8qa84d2e",
+          "rollout_id": "ro-5654f0c89e16",
+          "attempt_id": "at-06e3f7f1",
+          "spans": 19,
+          "messages_sha256": "9794f192d97c257e5f80893d03e211588b8e838ba6f211330dd60394e629eb2a"
+        },
+        {
+          "source_id": "mozillazg__python-pinyin.e42dede5.func_pm_remove_assign__dkvumnr1.8qa84d2e",
+          "rollout_id": "ro-c8778544c338",
+          "attempt_id": "at-dfcfa61c",
+          "spans": 11,
+          "messages_sha256": "300d3aedee9c122fa1b8577f5e62ed1b9976f1aa47853ee7a9fb6a498d603805"
+        },
+        {
+          "source_id": "jd__tenacity.0d40e76f.func_pm_ctrl_shuffle__ct54v4gk.8qa84d2e",
+          "rollout_id": "ro-702e37a00d5f",
+          "attempt_id": "at-10a254d8",
+          "spans": 27,
+          "messages_sha256": "eb6869d2e495fc8fdc0c782cc79f1edbe3a76ae097ad39b7c5feba500241fc63"
+        },
+        {
+          "source_id": "scrapy__scrapy.35212ec5.func_pm_ctrl_shuffle__emx74xng.8qa84d2e",
+          "rollout_id": "ro-9d050614c51f",
+          "attempt_id": "at-0eda37c9",
+          "spans": 9,
+          "messages_sha256": "8e91d2fede2be6cc9e4eb13f4f0c46ec697b8d370d65921fb0d8874b9884af64"
+        },
+        {
+          "source_id": "paramiko__paramiko.23f92003.func_pm_ctrl_invert_if__qvlmt37m.8qa84d2e",
+          "rollout_id": "ro-752aebb29c18",
+          "attempt_id": "at-a38fe422",
+          "spans": 72,
+          "messages_sha256": "ae3ab7d135394fa7e946764843027791b7dd8244fec4d9d618af6ef67d182f1c"
+        },
+        {
+          "source_id": "iterative__dvc.1d6ea681.func_pm_ctrl_invert_if__uiypznal.8qa84d2e",
+          "rollout_id": "ro-65822dc39839",
+          "attempt_id": "at-4108bfd8",
+          "spans": 46,
+          "messages_sha256": "8cad37ae05a1a76b0b51934e2537d4811201049760d08c5dab9cc773e52dc7ef"
+        },
+        {
+          "source_id": "mahmoud__glom.fb3c4e76.func_pm_remove_assign__tuizqj7y.8qa84d2e",
+          "rollout_id": "ro-22358a7cc31e",
+          "attempt_id": "at-255ed028",
+          "spans": 20,
+          "messages_sha256": "70486c6a4a4fe9baf197cb4b8b76066a261bb52e9f9eb4bf6e32c4ee5a0428a1"
+        },
+        {
+          "source_id": "pydantic__pydantic.acb0f10f.func_pm_remove_cond__nwctaubn.8qa84d2e",
+          "rollout_id": "ro-6cc11a9b5b06",
+          "attempt_id": "at-fdf8eaf2",
+          "spans": 27,
+          "messages_sha256": "db54fc06c76245ed8f2397af6df9bc19b5ea026c68d6630e293388eeb464745c"
+        },
+        {
+          "source_id": "agronholm__exceptiongroup.0b4f4937.func_pm_remove_loop__5rijazp0.8qa84d2e",
+          "rollout_id": "ro-ca87badc0cea",
+          "attempt_id": "at-ba4def23",
+          "spans": 62,
+          "messages_sha256": "00541bd71d640dcee0eac2de265f97ee2b2c5e6da34f8a27c3a99053a250281d"
+        },
+        {
+          "source_id": "bottlepy__bottle.a8dfef30.func_pm_ctrl_invert_if__rsfvwrzq.8qa84d2e",
+          "rollout_id": "ro-6aaa3e1fe2a6",
+          "attempt_id": "at-86548d9d",
+          "spans": 120,
+          "messages_sha256": "9ee1133798245b9a1f2961d17d03d42be5c33cb340867f554c8dc01a4eec682b"
+        },
+        {
+          "source_id": "mahmoud__glom.fb3c4e76.func_pm_ctrl_invert_if__raknbles.8qa84d2e",
+          "rollout_id": "ro-b6ca1b7ef43c",
+          "attempt_id": "at-74350d0a",
+          "spans": 29,
+          "messages_sha256": "30a0e29efba599db76c19a4af914f575d32a9e4155376f78ebf7ffd77cad38c0"
+        },
+        {
+          "source_id": "encode__starlette.db5063c2.func_pm_class_rm_base__jwyals4x.8qa84d2e",
+          "rollout_id": "ro-7fa173908a30",
+          "attempt_id": "at-641904aa",
+          "spans": 25,
+          "messages_sha256": "40ad2b614bc7dcc0a9acfb53f3a2e6d3ec00226ca8fc4fc90e38eb5fdf6844b8"
+        },
+        {
+          "source_id": "pallets__jinja.ada0a9a6.func_pm_remove_cond__0r1sepln.8qa84d2e",
+          "rollout_id": "ro-3d270f521164",
+          "attempt_id": "at-81c97aff",
+          "spans": 28,
+          "messages_sha256": "0e6cbd3431418671a11ff43fc301ea91f265afedf357cd6c692f34b32f1236c8"
+        },
+        {
+          "source_id": "keleshev__schema.24a30457.func_pm_ctrl_shuffle__t2num235.8qa84d2e",
+          "rollout_id": "ro-20cbe6d5444f",
+          "attempt_id": "at-f7aa0a66",
+          "spans": 18,
+          "messages_sha256": "a7a4b775bbd9d9c4412457059d17410429ccbe21acdbbf2d6a7f511281c7b3b7"
+        },
+        {
+          "source_id": "modin-project__modin.8c7799fd.func_pm_remove_assign__xrusxciv.8qa84d2e",
+          "rollout_id": "ro-80d12a418682",
+          "attempt_id": "at-405511ce",
+          "spans": 31,
+          "messages_sha256": "99fd1a1c60c916caa22e61b462441e07bba1ac1ea35576039fe89b8cdb3aa7f8"
+        },
+        {
+          "source_id": "pydata__patsy.a5d16484.func_pm_ctrl_shuffle__p93vnmwg.8qa84d2e",
+          "rollout_id": "ro-836a0ac9fb1b",
+          "attempt_id": "at-cf169e96",
+          "spans": 19,
+          "messages_sha256": "4ef3b85f742153dec56fce5ec79e8ae0bac3a060b8ffeaf39e9d5f486fd73331"
+        },
+        {
+          "source_id": "joke2k__faker.8b401a7d.func_pm_class_rm_funcs__cqdxidw3.8qa84d2e",
+          "rollout_id": "ro-9967a630f839",
+          "attempt_id": "at-bc3f1d50",
+          "spans": 20,
+          "messages_sha256": "d3c76b795b9b32a32642307ab9593c9b8176b2a4f1328fec9cd96829f4221f41"
+        },
+        {
+          "source_id": "john-kurkowski__tldextract.3d1bf184.func_pm_remove_cond__g83pi8sy.8qa84d2e",
+          "rollout_id": "ro-f59581f49629",
+          "attempt_id": "at-61fcb783",
+          "spans": 15,
+          "messages_sha256": "835e6d49a5acee04b0f1824bbe902202ed69d787b8816b75e142136ea5f69993"
+        },
+        {
+          "source_id": "lepture__mistune.bf54ef67.func_pm_ctrl_shuffle__revil84t.8qa84d2e",
+          "rollout_id": "ro-cf836a437119",
+          "attempt_id": "at-b95b5e56",
+          "spans": 16,
+          "messages_sha256": "e9cd5e9946fd359b424d99af34b89a4020583c620ecbeb9465ca7f508f186ea7"
+        },
+        {
+          "source_id": "pexpect__ptyprocess.1067dbda.func_pm_ctrl_shuffle__xib4ybaf.8qa84d2e",
+          "rollout_id": "ro-d8c508db69be",
+          "attempt_id": "at-c9aa84e5",
+          "spans": 27,
+          "messages_sha256": "c2a72f04b20d28a4c25fc89cdbc560b4d7887d04efee917d885d7c27bd66b256"
+        },
+        {
+          "source_id": "pydicom__pydicom.7d361b3d.func_pm_remove_cond__c4ctdv6a.8qa84d2e",
+          "rollout_id": "ro-9acc830da71b",
+          "attempt_id": "at-55ac5459",
+          "spans": 16,
+          "messages_sha256": "0dfd8c1c63cf91d6aa9a9a4b95ca7bb94e658ce591223198ffadeff881e4313b"
+        },
+        {
+          "source_id": "matthewwithanm__python-markdownify.6258f5c3.func_pm_remove_assign__lkj9fjf0.8qa84d2e",
+          "rollout_id": "ro-7c4ceb525b27",
+          "attempt_id": "at-4d251429",
+          "spans": 19,
+          "messages_sha256": "8342fba161887b314bec935c766608b88b8014d4d9a5234fdbd62d4261f3e20b"
+        },
+        {
+          "source_id": "tornadoweb__tornado.d5ac65c1.func_pm_remove_wrapper__7nxviy4t.8qa84d2e",
+          "rollout_id": "ro-349e5f74b401",
+          "attempt_id": "at-4e620b32",
+          "spans": 19,
+          "messages_sha256": "f13f4815863df1ce717462e11ca8bff93ea9b4465aff2779af613d14f11be84e"
+        },
+        {
+          "source_id": "pyasn1__pyasn1.0f07d724.func_pm_ctrl_shuffle__nl69pjbw.8qa84d2e",
+          "rollout_id": "ro-483549b5eafe",
+          "attempt_id": "at-427b9300",
+          "spans": 22,
+          "messages_sha256": "fecda60316aec77534bc319158ac4bbe772e6360840072c421f6f5a63ab591ae"
+        },
+        {
+          "source_id": "marshmallow-code__apispec.8b421526.func_pm_ctrl_invert_if__sfjed7bx.8qa84d2e",
+          "rollout_id": "ro-7ad29405a2eb",
+          "attempt_id": "at-16668388",
+          "spans": 32,
+          "messages_sha256": "490c0ffd7a2671d7e0d70a3a414d964633c0d37e6b4348f383565d1791ad6791"
+        },
+        {
+          "source_id": "r1chardj0n3s__parse.30da9e4f.func_pm_remove_cond__k4df18dk.8qa84d2e",
+          "rollout_id": "ro-34c3af7ea524",
+          "attempt_id": "at-f971018f",
+          "spans": 43,
+          "messages_sha256": "f90676c2a11a9040e139ab65183d8c6ff29ae0fd0b102028096b8dcc83f07d68"
+        },
+        {
+          "source_id": "jawah__charset_normalizer.1fdd6463.func_pm_ctrl_shuffle__a0443m9b.8qa84d2e",
+          "rollout_id": "ro-901c01c387d0",
+          "attempt_id": "at-a546248c",
+          "spans": 34,
+          "messages_sha256": "9461eb490ef992b79987308006b22e9ec23f0ea6cae285d3556dbad4f5733f98"
+        },
+        {
+          "source_id": "getmoto__moto.694ce1f4.func_pm_remove_cond__1bg2g8en.8qa84d2e",
+          "rollout_id": "ro-28fb9f5cc188",
+          "attempt_id": "at-76162741",
+          "spans": 45,
+          "messages_sha256": "51996b36259a90a0a3c86c581b6690e258e76f980e54a378a03dac31ea80b585"
+        },
+        {
+          "source_id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__rbjxq852.8qa84d2e",
+          "rollout_id": "ro-56acaf2c2f2a",
+          "attempt_id": "at-37ea46f1",
+          "spans": 46,
+          "messages_sha256": "1a352e7ad64c19c7bcf61711316e4d6f1cc95ee36b80fe800f777c25d2ee5804"
+        },
+        {
+          "source_id": "pndurette__gTTS.dbcda4f3.func_pm_class_rm_base__n9eahnvx.8qa84d2e",
+          "rollout_id": "ro-53c0fc84834b",
+          "attempt_id": "at-c0e466f6",
+          "spans": 24,
+          "messages_sha256": "e27145cc2abc9182af1864e56884526a5edf3b84873bbba037c117d7a310ee7d"
+        },
+        {
+          "source_id": "mahmoud__glom.fb3c4e76.func_pm_remove_assign__dkikiptf.8qa84d2e",
+          "rollout_id": "ro-50ba1407d55b",
+          "attempt_id": "at-91d89f9b",
+          "spans": 40,
+          "messages_sha256": "70db3d4dcbce87bd5cdf04e8c5167bfd2a648aff418d37d142ecf4e638490043"
+        }
+      ],
+      "payload_note": "原始 messages 前缀/assistant 完整 JSON 文本；每个 assistant 一条 Span；token_ids=每4个UTF-8字节 little-endian整数 %32000；log_probs=-((token_id%100)+1)/100，非实测模型概率",
+      "parquet_schema": "messages: string\ninstance_id: string\nresolved: bool\nmodel: string\ntraj_id: string\npatch: string\n-- schema metadata --\nhuggingface: '{\"info\": {\"features\": {\"messages\": {\"dtype\": \"string\", \"_ty' + 265",
+      "source_file_size_bytes": 248851790,
+      "elapsed_seconds": 111.36508630000753,
+      "completed_rollouts": 50,
+      "skipped_non_multiturn_rows": 0,
+      "written_spans": 1397,
+      "ledger": {
+        "total_commands": 13627,
+        "commands": {
+          "insert": 1547,
+          "commitTransaction": 1556,
+          "findAndModify": 3044,
+          "find": 7353,
+          "aggregate": 118,
+          "getMore": 9
+        },
+        "by_collection": {
+          "rollout_queue": {
+            "insert": 50,
+            "findAndModify": 50
+          },
+          "rollouts": {
+            "insert": 50,
+            "find": 2903,
+            "findAndModify": 150,
+            "aggregate": 9
+          },
+          "$database": {
+            "commitTransaction": 1556
+          },
+          "attempts": {
+            "aggregate": 59,
+            "find": 4400,
+            "insert": 50,
+            "findAndModify": 1447
+          },
+          "span_sequence_ids": {
+            "findAndModify": 1397
+          },
+          "spans": {
+            "insert": 1397,
+            "aggregate": 50,
+            "find": 50,
+            "getMore": 9
+          }
+        },
+        "command_duration_ms": {
+          "insert": 9368.536000000007,
+          "commitTransaction": 4545.12,
+          "findAndModify": 7315.554000000001,
+          "find": 9870.307000000004,
+          "aggregate": 142.35799999999998,
+          "getMore": 522.726
+        },
+        "transactions": 1556,
+        "transaction_starts": 1556,
+        "commit_commands": 1556,
+        "successful_commit_commands": 1556,
+        "insert_acknowledged_documents": {
+          "rollout_queue": 50,
+          "rollouts": 50,
+          "attempts": 50,
+          "spans": 1397
+        },
+        "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+        "failed_commands": 0
+      },
+      "collStats_before": {
+        "rollouts": {
+          "count": 1,
+          "size": 319,
+          "storageSize": 4096,
+          "totalIndexSize": 12288
+        },
+        "attempts": {
+          "count": 1,
+          "size": 237,
+          "storageSize": 4096,
+          "totalIndexSize": 16384
+        },
+        "spans": {
+          "count": 1,
+          "size": 1004,
+          "storageSize": 4096,
+          "totalIndexSize": 12288
+        },
+        "resources": {
+          "count": 1,
+          "size": 155,
+          "storageSize": 4096,
+          "totalIndexSize": 12288
+        },
+        "workers": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 12288
+        },
+        "rollout_queue": {
+          "count": 1,
+          "size": 108,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        },
+        "span_sequence_ids": {
+          "count": 1,
+          "size": 86,
+          "storageSize": 4096,
+          "totalIndexSize": 8192
+        }
+      },
+      "collStats_after": {
+        "rollouts": {
+          "count": 51,
+          "size": 23299,
+          "storageSize": 40960,
+          "totalIndexSize": 118784
+        },
+        "attempts": {
+          "count": 51,
+          "size": 12087,
+          "storageSize": 36864,
+          "totalIndexSize": 147456
+        },
+        "spans": {
+          "count": 1398,
+          "size": 413992613,
+          "storageSize": 229105664,
+          "totalIndexSize": 401408
+        },
+        "resources": {
+          "count": 1,
+          "size": 155,
+          "storageSize": 20480,
+          "totalIndexSize": 61440
+        },
+        "workers": {
+          "count": 0,
+          "size": 0,
+          "storageSize": 4096,
+          "totalIndexSize": 12288
+        },
+        "rollout_queue": {
+          "count": 51,
+          "size": 5508,
+          "storageSize": 36864,
+          "totalIndexSize": 73728
+        },
+        "span_sequence_ids": {
+          "count": 51,
+          "size": 4386,
+          "storageSize": 36864,
+          "totalIndexSize": 73728
+        }
+      },
+      "net_new_documents": {
+        "rollouts": 50,
+        "attempts": 50,
+        "spans": 1397,
+        "resources": 0,
+        "workers": 0,
+        "rollout_queue": 50,
+        "span_sequence_ids": 50
+      },
+      "latency_ms": {
+        "add_span": {
+          "n": 1397,
+          "p50": 25.896399980410933,
+          "p95": 41.38822000240909,
+          "p99": 55.10043223854153,
+          "min": 17.256000021006912,
+          "max": 67.14570702752098,
+          "mean": 27.95603358093116
+        },
+        "query_spans": {
+          "n": 50,
+          "p50": 168.07169647654518,
+          "p95": 1329.642615566263,
+          "p99": 2465.8968013548274,
+          "min": 42.68899996532127,
+          "max": 2856.6056929994375,
+          "mean": 362.3487018852029
+        }
+      }
+    },
+    "explain": {
+      "interference": {
+        "partition": "p_bench_b",
+        "rollouts": 50,
+        "spans_per_rollout": 3,
+        "resources": 5,
+        "workers": 12,
+        "pending_queue_rows": 5
+      },
+      "queries": {
+        "resources": {
+          "command": {
+            "find": "resources",
+            "filter": {
+              "partition_id": "p_bench_a"
+            },
+            "sort": {
+              "update_time": -1
+            },
+            "limit": 1
+          },
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "update_time": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 1,
+            "type": "simple",
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "partition_id": 1,
+                  "resources_id": 1
+                },
+                "indexName": "uniq_partition_resources_id",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "partition_id": [],
+                  "resources_id": []
+                },
+                "isUnique": true,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "partition_id": [
+                    "[\"p_bench_a\", \"p_bench_a\"]"
+                  ],
+                  "resources_id": [
+                    "[MinKey, MaxKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "operator_chain": [
+            {
+              "stage": "SORT",
+              "indexName": null
+            },
+            {
+              "stage": "FETCH",
+              "indexName": null
+            },
+            {
+              "stage": "IXSCAN",
+              "indexName": "uniq_partition_resources_id"
+            }
+          ],
+          "indexNames": [
+            "uniq_partition_resources_id"
+          ],
+          "has_COLLSCAN": false,
+          "has_SORT": true,
+          "has_IXSCAN": true,
+          "nReturned": 1,
+          "totalKeysExamined": 1,
+          "totalDocsExamined": 1,
+          "executionTimeMillis": 0
+        },
+        "workers": {
+          "command": {
+            "find": "workers",
+            "filter": {
+              "partition_id": "p_bench_a",
+              "status": "idle"
+            }
+          },
+          "winningPlan": {
+            "stage": "FETCH",
+            "filter": {
+              "status": {
+                "$eq": "idle"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "partition_id": 1,
+                "worker_id": 1
+              },
+              "indexName": "uniq_partition_worker_id",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "partition_id": [],
+                "worker_id": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "partition_id": [
+                  "[\"p_bench_a\", \"p_bench_a\"]"
+                ],
+                "worker_id": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          },
+          "operator_chain": [
+            {
+              "stage": "FETCH",
+              "indexName": null
+            },
+            {
+              "stage": "IXSCAN",
+              "indexName": "uniq_partition_worker_id"
+            }
+          ],
+          "indexNames": [
+            "uniq_partition_worker_id"
+          ],
+          "has_COLLSCAN": false,
+          "has_SORT": false,
+          "has_IXSCAN": true,
+          "nReturned": 12,
+          "totalKeysExamined": 12,
+          "totalDocsExamined": 12,
+          "executionTimeMillis": 0
+        },
+        "rollouts": {
+          "command": {
+            "find": "rollouts",
+            "filter": {
+              "partition_id": "p_bench_a",
+              "status": "succeeded"
+            }
+          },
+          "winningPlan": {
+            "stage": "FETCH",
+            "filter": {
+              "status": {
+                "$eq": "succeeded"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "partition_id": 1,
+                "rollout_id": 1
+              },
+              "indexName": "uniq_partition_rollout_id",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "partition_id": [],
+                "rollout_id": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "partition_id": [
+                  "[\"p_bench_a\", \"p_bench_a\"]"
+                ],
+                "rollout_id": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          },
+          "operator_chain": [
+            {
+              "stage": "FETCH",
+              "indexName": null
+            },
+            {
+              "stage": "IXSCAN",
+              "indexName": "uniq_partition_rollout_id"
+            }
+          ],
+          "indexNames": [
+            "uniq_partition_rollout_id"
+          ],
+          "has_COLLSCAN": false,
+          "has_SORT": false,
+          "has_IXSCAN": true,
+          "nReturned": 51,
+          "totalKeysExamined": 56,
+          "totalDocsExamined": 56,
+          "executionTimeMillis": 0,
+          "succeeded_by_partition": {
+            "p_bench_a": 51,
+            "p_bench_b": 50
+          },
+          "examined_more_than_returned": true,
+          "interpretation": "仅记录优化器实际选择；未 hint，不能预设一定使用全局 status 索引"
+        },
+        "spans": {
+          "command": {
+            "find": "spans",
+            "filter": {
+              "partition_id": "p_bench_a",
+              "rollout_id": "ro-c70a56e90e17",
+              "attempt_id": "at-8fbfd83c"
+            },
+            "sort": {
+              "sequence_id": 1
+            }
+          },
+          "winningPlan": {
+            "stage": "SORT",
+            "sortPattern": {
+              "sequence_id": 1
+            },
+            "memLimit": 104857600,
+            "type": "simple",
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "partition_id": 1,
+                  "rollout_id": 1,
+                  "attempt_id": 1,
+                  "span_id": 1
+                },
+                "indexName": "uniq_partition_rollout_id_attempt_id_span_id",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "partition_id": [],
+                  "rollout_id": [],
+                  "attempt_id": [],
+                  "span_id": []
+                },
+                "isUnique": true,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "partition_id": [
+                    "[\"p_bench_a\", \"p_bench_a\"]"
+                  ],
+                  "rollout_id": [
+                    "[\"ro-c70a56e90e17\", \"ro-c70a56e90e17\"]"
+                  ],
+                  "attempt_id": [
+                    "[\"at-8fbfd83c\", \"at-8fbfd83c\"]"
+                  ],
+                  "span_id": [
+                    "[MinKey, MaxKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "operator_chain": [
+            {
+              "stage": "SORT",
+              "indexName": null
+            },
+            {
+              "stage": "FETCH",
+              "indexName": null
+            },
+            {
+              "stage": "IXSCAN",
+              "indexName": "uniq_partition_rollout_id_attempt_id_span_id"
+            }
+          ],
+          "indexNames": [
+            "uniq_partition_rollout_id_attempt_id_span_id"
+          ],
+          "has_COLLSCAN": false,
+          "has_SORT": true,
+          "has_IXSCAN": true,
+          "nReturned": 1,
+          "totalKeysExamined": 1,
+          "totalDocsExamined": 1,
+          "executionTimeMillis": 0
+        },
+        "rollout_queue": {
+          "command": {
+            "find": "rollout_queue",
+            "filter": {
+              "partition_id": "p_bench_a",
+              "consumed": false
+            },
+            "sort": {
+              "_id": 1
+            }
+          },
+          "winningPlan": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "partition_id": 1,
+                "consumed": 1,
+                "_id": 1
+              },
+              "indexName": "uniq_partition_consumed__id",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "partition_id": [],
+                "consumed": [],
+                "_id": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "partition_id": [
+                  "[\"p_bench_a\", \"p_bench_a\"]"
+                ],
+                "consumed": [
+                  "[false, false]"
+                ],
+                "_id": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          },
+          "operator_chain": [
+            {
+              "stage": "FETCH",
+              "indexName": null
+            },
+            {
+              "stage": "IXSCAN",
+              "indexName": "uniq_partition_consumed__id"
+            }
+          ],
+          "indexNames": [
+            "uniq_partition_consumed__id"
+          ],
+          "has_COLLSCAN": false,
+          "has_SORT": false,
+          "has_IXSCAN": true,
+          "nReturned": 5,
+          "totalKeysExamined": 5,
+          "totalDocsExamined": 5,
+          "executionTimeMillis": 0
+        }
+      },
+      "indexes_after": {
+        "rollouts": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_rollout_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "rollout_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_status",
+              "key": [
+                [
+                  "status",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "attempts": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_rollout_id_attempt_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "rollout_id",
+                  1
+                ],
+                [
+                  "attempt_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_status",
+              "key": [
+                [
+                  "status",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_sequence_id",
+              "key": [
+                [
+                  "sequence_id",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "spans": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_rollout_id_attempt_id_span_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "rollout_id",
+                  1
+                ],
+                [
+                  "attempt_id",
+                  1
+                ],
+                [
+                  "span_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_sequence_id",
+              "key": [
+                [
+                  "sequence_id",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "resources": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_resources_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "resources_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_u_p_d_a_t_e___t_i_m_e",
+              "key": [
+                [
+                  "u",
+                  1
+                ],
+                [
+                  "p",
+                  1
+                ],
+                [
+                  "d",
+                  1
+                ],
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "t",
+                  1
+                ],
+                [
+                  "e",
+                  1
+                ],
+                [
+                  "_",
+                  1
+                ],
+                [
+                  "i",
+                  1
+                ],
+                [
+                  "m",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "workers": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_worker_id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "worker_id",
+                  1
+                ]
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_s_t_a_t_u_s",
+              "key": [
+                [
+                  "s",
+                  1
+                ],
+                [
+                  "t",
+                  1
+                ],
+                [
+                  "a",
+                  1
+                ],
+                [
+                  "u",
+                  1
+                ]
+              ],
+              "unique": false
+            }
+          ]
+        },
+        "rollout_queue": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_consumed__id",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "consumed",
+                  1
+                ],
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": true
+            }
+          ]
+        },
+        "span_sequence_ids": {
+          "indexes": [
+            {
+              "name": "_id_",
+              "key": [
+                [
+                  "_id",
+                  1
+                ]
+              ],
+              "unique": false
+            },
+            {
+              "name": "uniq_partition_key",
+              "key": [
+                [
+                  "partition_id",
+                  1
+                ],
+                [
+                  "key",
+                  1
+                ]
+              ],
+              "unique": true
+            }
+          ]
+        }
+      },
+      "queue_history": {
+        "all": {
+          "total": 111,
+          "consumed_true": 101,
+          "consumed_fraction": 0.9099099099099099
+        },
+        "p_bench_a": {
+          "total": 56,
+          "consumed_true": 51,
+          "consumed_fraction": 0.9107142857142857
+        },
+        "p_bench_b": {
+          "total": 55,
+          "consumed_true": 50,
+          "consumed_fraction": 0.9090909090909091
+        }
+      },
+      "collStats": {
+        "rollouts": {
+          "count": 111,
+          "size": 42349,
+          "storageSize": 40960,
+          "totalIndexSize": 118784
+        },
+        "attempts": {
+          "count": 101,
+          "size": 23937,
+          "storageSize": 36864,
+          "totalIndexSize": 147456
+        },
+        "spans": {
+          "count": 1548,
+          "size": 414148463,
+          "storageSize": 229105664,
+          "totalIndexSize": 401408
+        },
+        "resources": {
+          "count": 6,
+          "size": 930,
+          "storageSize": 20480,
+          "totalIndexSize": 61440
+        },
+        "workers": {
+          "count": 24,
+          "size": 5380,
+          "storageSize": 4096,
+          "totalIndexSize": 12288
+        },
+        "rollout_queue": {
+          "count": 111,
+          "size": 11988,
+          "storageSize": 36864,
+          "totalIndexSize": 73728
+        },
+        "span_sequence_ids": {
+          "count": 101,
+          "size": 8686,
+          "storageSize": 36864,
+          "totalIndexSize": 73728
+        }
+      }
+    },
+    "delays": {
+      "wait_for_rollouts": {
+        "rollout_id": "ro-1c1a183b1484",
+        "timeout_seconds": 15.0,
+        "update_after_seconds": 0.5,
+        "completion_call_started_seconds": 0.5013986999983899,
+        "completion_ack_seconds": 0.5130326000507921,
+        "wait_return_seconds": 10.00797712203348,
+        "wake_after_completion_ack_seconds": 9.494944521982688,
+        "returned_statuses": [
+          "succeeded"
+        ],
+        "all_store_commands_during_wait": {
+          "total_commands": 10,
+          "commands": {
+            "aggregate": 2,
+            "find": 5,
+            "findAndModify": 2,
+            "commitTransaction": 1
+          },
+          "by_collection": {
+            "rollouts": {
+              "aggregate": 2,
+              "find": 3,
+              "findAndModify": 1
+            },
+            "attempts": {
+              "find": 2,
+              "findAndModify": 1
+            },
+            "$database": {
+              "commitTransaction": 1
+            }
+          },
+          "command_duration_ms": {
+            "aggregate": 3.5469999999999997,
+            "find": 5.7379999999999995,
+            "findAndModify": 1.9209999999999998,
+            "commitTransaction": 4.185
+          },
+          "transactions": 1,
+          "transaction_starts": 1,
+          "commit_commands": 1,
+          "successful_commit_commands": 1,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        "wait_only_commands": {
+          "total_commands": 4,
+          "commands": {
+            "aggregate": 2,
+            "find": 2
+          },
+          "by_collection": {
+            "rollouts": {
+              "aggregate": 2,
+              "find": 2
+            }
+          },
+          "command_duration_ms": {
+            "aggregate": 3.5469999999999997,
+            "find": 2.279
+          },
+          "transactions": 0,
+          "transaction_starts": 0,
+          "commit_commands": 0,
+          "successful_commit_commands": 0,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        "concurrent_update_commands": {
+          "total_commands": 6,
+          "commands": {
+            "find": 3,
+            "findAndModify": 2,
+            "commitTransaction": 1
+          },
+          "by_collection": {
+            "rollouts": {
+              "find": 1,
+              "findAndModify": 1
+            },
+            "attempts": {
+              "find": 2,
+              "findAndModify": 1
+            },
+            "$database": {
+              "commitTransaction": 1
+            }
+          },
+          "command_duration_ms": {
+            "find": 3.459,
+            "findAndModify": 1.9209999999999998,
+            "commitTransaction": 4.185
+          },
+          "transactions": 1,
+          "transaction_starts": 1,
+          "commit_commands": 1,
+          "successful_commit_commands": 1,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        }
+      },
+      "lazy_watchdog": {
+        "test_parameters": {
+          "scan_debounce_seconds": 0.1,
+          "timeout_seconds": 1.0,
+          "max_attempts": 1
+        },
+        "rollout_id": "ro-d0b3fddc0ef2",
+        "attempt_id": "at-5615097f",
+        "silent_wait_seconds": 2.5036174100241624,
+        "silent_store_commands": {
+          "total_commands": 0,
+          "commands": {},
+          "by_collection": {},
+          "command_duration_ms": {},
+          "transactions": 0,
+          "transaction_starts": 0,
+          "commit_commands": 0,
+          "successful_commit_commands": 0,
+          "insert_acknowledged_documents": {},
+          "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+          "failed_commands": 0
+        },
+        "state_before_silence": "running",
+        "state_before_trigger": "running",
+        "attempt_before_trigger": "running",
+        "state_after_trigger": "failed",
+        "attempt_after_trigger": "timeout",
+        "trigger_call_elapsed_ms": 25.429199973586947,
+        "trigger_through_direct_verification_ms": 27.89399999892339,
+        "timeout_overdue_at_trigger_seconds": 1.5229599475860596,
+        "note": "Mongo 直查不触发 store 装饰器；测量的是 query_rollouts 返回上界，不是假定的后台定时器"
+      }
+    }
+  },
+  "errors": [],
+  "environment": {
+    "python": "3.11.6",
+    "executable": "local/supplemental-20261129/l2-venv/bin/python",
+    "pymongo": "4.20.2",
+    "mongo_server": "7.0.48",
+    "store_source": "local/third_party/agent-lightning-v0.3.0/agentlightning/store/mongo.py",
+    "signatures": {
+      "MongoLightningStore": "(*, mongo_uri: 'str' = 'mongodb://localhost:27017/?replicaSet=rs0', mongo_client_kwargs: 'Mapping[str, Any] | None' = None, database_name: 'str | None' = None, partition_id: 'str | None' = None, tracker: 'MetricsBackend | None' = None, scan_debounce_seconds: 'float' = 10.0) -> 'None'",
+      "Span": "(*, rollout_id: str, attempt_id: str, sequence_id: int, trace_id: str, span_id: str, parent_id: Optional[str], name: str, status: agentlightning.types.tracer.TraceStatus, attributes: Dict[str, Union[str, bool, int, float, Sequence[str], Sequence[bool], Sequence[int], Sequence[float]]], events: List[agentlightning.types.tracer.Event], links: List[agentlightning.types.tracer.Link], start_time: Optional[float], end_time: Optional[float], context: Optional[agentlightning.types.tracer.SpanContext], parent: Optional[agentlightning.types.tracer.SpanContext], resource: agentlightning.types.tracer.OtelResource, **extra_data: Any) -> None",
+      "Span.from_attributes": "(*, attributes: 'Attributes', rollout_id: 'Optional[str]' = None, attempt_id: 'Optional[str]' = None, sequence_id: 'Optional[int]' = None, name: 'Optional[str]' = None, trace_id: 'Optional[str]' = None, span_id: 'Optional[str]' = None, parent_id: 'Optional[str]' = None, start_time: 'Optional[float]' = None, end_time: 'Optional[float]' = None, resource: 'Optional[OtelResource]' = None, status: 'Optional[TraceStatus]' = None) -> \"'Span'\"",
+      "RolloutConfig": "(*, timeout_seconds: Optional[float] = None, unresponsive_seconds: Optional[float] = None, max_attempts: typing.Annotated[int, Ge(ge=1)] = 1, retry_condition: List[Literal['preparing', 'running', 'failed', 'succeeded', 'unresponsive', 'timeout']] = <factory>) -> None"
+    },
+    "source_sha256": {
+      "store/mongo.py": "4cee5b7098493a823c1ed9b25d8e8dd649e0c5bb4df1ef26421cefd9d484102f",
+      "store/collection/mongo.py": "1e81ae9a54e9ee0b6d1184c7ce1118709d5c3db6c0a24e2e4a9d600d864412e5",
+      "store/collection_based.py": "a37ae7774ed3997914f946aaba60fec8fda77b2978bbdce0312df8af6ca31141",
+      "types/tracer.py": "d41f233a4c485d40e17e81db7533cbcc3394ef7b2335e3032156c19b4e21bb2b",
+      "types/core.py": "c4bbe59c2e97361852dd30ed0276421941660d63678e11be2b27f36f5e023283"
+    }
+  },
+  "initial_drop_completed": true,
+  "cleanup": "dropped",
+  "all_commands_summary": {
+    "total_commands": 16091,
+    "commands": {
+      "listCollections": 21,
+      "create": 7,
+      "createIndexes": 39,
+      "insert": 1883,
+      "aggregate": 186,
+      "find": 8454,
+      "commitTransaction": 1880,
+      "findAndModify": 3609,
+      "getMore": 9,
+      "endSessions": 3
+    },
+    "by_collection": {
+      "$database": {
+        "listCollections": 21,
+        "commitTransaction": 1880,
+        "endSessions": 3
+      },
+      "rollouts": {
+        "create": 1,
+        "createIndexes": 6,
+        "aggregate": 18,
+        "find": 3320,
+        "insert": 113,
+        "findAndModify": 307
+      },
+      "attempts": {
+        "create": 1,
+        "createIndexes": 9,
+        "aggregate": 117,
+        "find": 5022,
+        "insert": 103,
+        "findAndModify": 1653
+      },
+      "spans": {
+        "create": 1,
+        "createIndexes": 6,
+        "insert": 1548,
+        "aggregate": 51,
+        "find": 51,
+        "getMore": 9
+      },
+      "resources": {
+        "create": 1,
+        "createIndexes": 6,
+        "insert": 6,
+        "find": 61
+      },
+      "workers": {
+        "create": 1,
+        "createIndexes": 6,
+        "insert": 2
+      },
+      "rollout_queue": {
+        "create": 1,
+        "createIndexes": 3,
+        "insert": 111,
+        "findAndModify": 101
+      },
+      "span_sequence_ids": {
+        "create": 1,
+        "createIndexes": 3,
+        "findAndModify": 1548
+      }
+    },
+    "command_duration_ms": {
+      "listCollections": 19.795,
+      "create": 114.61200000000001,
+      "createIndexes": 157.36500000000007,
+      "insert": 10056.37200000001,
+      "aggregate": 224.432,
+      "find": 11064.522000000024,
+      "commitTransaction": 5455.451000000003,
+      "findAndModify": 8336.392999999995,
+      "getMore": 522.726,
+      "endSessions": 3.142
+    },
+    "transactions": 1880,
+    "transaction_starts": 1880,
+    "commit_commands": 1880,
+    "successful_commit_commands": 1880,
+    "insert_acknowledged_documents": {
+      "resources": 6,
+      "rollout_queue": 111,
+      "rollouts": 113,
+      "attempts": 103,
+      "spans": 1548,
+      "workers": 24
+    },
+    "insert_count_note": "insert 回复 n；含重试/回滚可能性，净新增以集合 count 差值为准",
+    "failed_commands": 0
+  },
+  "finished_at": "2026-11-29T13:06:41.962034+00:00",
+  "success": true
+}

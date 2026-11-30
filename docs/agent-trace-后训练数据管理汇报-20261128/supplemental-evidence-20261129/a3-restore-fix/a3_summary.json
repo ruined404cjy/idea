@@ -1,0 +1,54 @@
+{
+  "stage": "A3",
+  "slot": "S4",
+  "date": "2026-11-29",
+  "pg_version": "17.6 (Debian 17.6-2.pgdg12+1)",
+  "checkpoint_id": "cp_p2_n6000_r2",
+  "questions": 6000,
+  "trajectories": 24000,
+  "explain_rollback_comparison_ms": {
+    "original_nested_loop_group_agg": {
+      "update_ms": 30037.925,
+      "total_db_steps_ms": 31180.581,
+      "plan_highlight": "Nested Loop (est rows=1, actual=6000) -> Subquery Scan GroupAggregate loops=6000, Heap Fetches=73040568, shared hit=7505412"
+    },
+    "cte_materialized": {
+      "update_ms": 7161.79,
+      "total_db_steps_ms": 8178.908,
+      "plan_highlight": "CTE sub ran once (7.6 ms), but PG still estimated rows=1 and chose Nested Loop over CTE Scan (loops=6000, Rows Removed by Join Filter=35994000)"
+    },
+    "analyze_then_original": {
+      "analyze_ms": 257.488,
+      "update_ms": 137.212,
+      "total_db_steps_ms": 1482.021,
+      "plan_highlight": "Hash Join (est rows=5885, actual=6000) after ANALYZE; requires SHARE UPDATE EXCLUSIVE table lock"
+    },
+    "correlated_index_subquery_chosen": {
+      "update_ms": 117.46,
+      "total_db_steps_ms": 1136.514,
+      "plan_highlight": "Index Scan question_state_pkey + InitPlan Limit 1 Index Only Scan Backward on memberships_pkey (Heap Fetches=6000, shared hit=24001); immune to stale stats and zero ANALYZE lock"
+    }
+  },
+  "end_to_end_restore_run_s": {
+    "historical_p2_s": 22.74,
+    "same_session_before_fix_s": 23.48,
+    "after_fix_reps_s": [1.113, 1.17, 1.187],
+    "after_fix_median_s": 1.17,
+    "speedup_vs_same_session_before": 20.07,
+    "speedup_vs_historical_p2": 19.44
+  },
+  "regression_tests": {
+    "unit_and_integration_passed": 211,
+    "unit_and_integration_subtests_passed": 8,
+    "unit_and_integration_exit_code": 0,
+    "compat_passed": 19,
+    "compat_exit_code": 0,
+    "total_passed": 230
+  },
+  "evidence_files": {
+    "explain_comparison": "research/supplemental-evidence-20261129/a3-restore-fix/explain_comparison.json",
+    "e2e_comparison": "research/supplemental-evidence-20261129/a3-restore-fix/e2e_comparison.json",
+    "pytest_unit_integration": "research/supplemental-evidence-20261129/a3-restore-fix/pytest_unit_integration.log",
+    "pytest_compat": "research/supplemental-evidence-20261129/a3-restore-fix/pytest_compat.log"
+  }
+}

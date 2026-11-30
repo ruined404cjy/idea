@@ -1,0 +1,40 @@
+{
+  "mode": "bench_scale_v2_ext",
+  "machine": "aarch64",
+  "python": "3.10.12",
+  "max_tokens": 16384,
+  "measure_inproc_reload": true,
+  "tiers": [
+    {
+      "questions": 25000,
+      "rollouts": 4,
+      "max_tokens": 16384,
+      "trajectories": 100000,
+      "corpus_sha256": "d8b0d182628a9a59b078a4dbd54824810e490a409b484583ccf4269feb57f1de",
+      "raw_payload_gib": 27.963,
+      "avg_raw_kib_per_traj": 293.22,
+      "populate_s": 722.73,
+      "steady_rss_gib": 40.018,
+      "steady_hwm_gib": 40.018,
+      "rss_to_raw_ratio": 1.431,
+      "dump_flush_s": 68.07,
+      "fsync_replace_s": 198.81,
+      "save_s": 266.88,
+      "save_after_rss_gib": 40.018,
+      "save_after_hwm_gib": 40.112,
+      "pickle_file_gib": 38.503,
+      "pickle_file_mib": 39427.1,
+      "inproc_reload_s": 42.29,
+      "inproc_double_residency_rss_gib": 78.864,
+      "inproc_double_residency_hwm_gib": 78.895,
+      "inproc_double_to_steady_ratio": 1.971,
+      "inproc_reloaded_trajectories": 100000,
+      "inproc_reload_cache_state": "os_page_cache_warm",
+      "load_s": 47.4,
+      "load_rss_gib": 38.903,
+      "load_hwm_gib": 38.937,
+      "restored_trajectories": 100000,
+      "load_cache_state": "os_page_cache_warm"
+    }
+  ]
+}

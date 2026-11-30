@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img">
-<title>图2：WSL检查点停顿缩短，ARM全池保存达115.8秒</title>
+<title>图2：十万条全池保存达340.8秒，PG将检查点停顿缩短两个量级</title>
 <rect width="960" height="440" fill="white"/>
-<text x="25" y="32" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#263747" font-weight="700">图2：WSL检查点停顿缩短，ARM全池保存达115.8秒</text>
-<text x="25" y="58" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">左侧分开标记平台和测量阶段；右侧全池保存包括序列化、写入与同步</text>
-<text x="35" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263747" font-weight="700">驱动内存观测 / GiB</text>
+<text x="25" y="32" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#263747" font-weight="700">图2：十万条全池保存达340.8秒，PG将检查点停顿缩短两个量级</text>
+<text x="25" y="58" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">左侧分开标记稳态内存、双份重载峰值与驱动常驻；右侧对比全池保存与PG检查点</text>
+<text x="35" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263747" font-weight="700">内存观测 / GiB</text>
 <text x="535" y="101" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#263747" font-weight="700">同步检查点耗时 / 秒</text>
-<text x="35" y="143" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">ARM 16k 稳态</text>
-<circle cx="307.9825" cy="138" r="4" fill="#65877B"/>
-<text x="315.9825" y="143" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#65877B" font-weight="700">6.51</text>
-<text x="35" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">ARM 40k 稳态</text>
-<circle cx="409.2475" cy="185" r="4" fill="#65877B"/>
-<text x="417.2475" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#65877B" font-weight="700">15.93</text>
-<text x="35" y="237" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">WSL 16k 含加载峰值</text>
-<circle cx="360.33500000000004" cy="232" r="4" fill="#55768A"/>
-<text x="368.33500000000004" y="237" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">11.38</text>
-<text x="35" y="284" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">WSL PG至24k 客户端</text>
-<circle cx="240.58" cy="279" r="4" fill="#55768A"/>
-<text x="248.58" y="284" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">0.24</text>
-<path d="M 324 336 L 330 342 L 324 348 L 318 342 Z" fill="#A1835D"/>
+<text x="35" y="143" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">ARM 100k@64K 稳态</text>
+<circle cx="320.216" cy="138" r="4" fill="#55768A"/>
+<text x="328.216" y="143" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">52.58</text>
+<text x="35" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">ARM 100k@64K 双份峰值</text>
+<circle cx="401.05600000000004" cy="185" r="4" fill="#A36E68"/>
+<text x="409.05600000000004" y="190" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A36E68" font-weight="700">104.28</text>
+<text x="35" y="237" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">ARM 100k@16K 双份峰值</text>
+<circle cx="361.3709090909091" cy="232" r="4" fill="#A36E68"/>
+<text x="369.3709090909091" y="237" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A36E68" font-weight="700">78.9</text>
+<text x="35" y="284" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">WSL/ARM PG 驱动常驻</text>
+<circle cx="238.37527272727272" cy="279" r="4" fill="#65877B"/>
+<text x="246.37527272727272" y="284" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#65877B" font-weight="700">0.24</text>
+<path d="M 251 336 L 257 342 L 251 348 L 245 342 Z" fill="#A1835D"/>
 <text x="35" y="346" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#263747" font-weight="400">WSL 20,032条停止阈值</text>
-<text x="337" y="346" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A1835D" font-weight="400">8 GiB（主动停止）</text>
-<text x="535" y="136" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">WSL PG 16k</text>
-<rect x="535" y="142" width="0.14725000000000002" height="19" fill="#65877B"/>
-<text x="543.14725" y="158" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#65877B" font-weight="700">0.0589</text>
-<line x1="535.14725" y1="161" x2="570" y2="168" stroke="#65877B" stroke-width="1"/>
+<text x="264" y="346" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A1835D" font-weight="400">8 GiB（主动停止）</text>
+<text x="535" y="136" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">WSL/ARM PG 16k/40k</text>
+<rect x="535" y="142" width="2.0" height="19" fill="#65877B"/>
+<text x="545.0" y="158" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#65877B" font-weight="700">0.148</text>
+<line x1="537.0" y1="161" x2="570" y2="168" stroke="#65877B" stroke-width="1"/>
 <text x="535" y="189" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">WSL pickle 16k</text>
-<rect x="535" y="195" width="27.174999999999997" height="19" fill="#55768A"/>
-<text x="570.175" y="211" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">10.87</text>
-<text x="535" y="242" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">ARM pickle 16k</text>
-<rect x="535" y="248" width="101.19999999999999" height="19" fill="#A36E68"/>
-<text x="644.2" y="264" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A36E68" font-weight="700">40.48</text>
-<text x="535" y="295" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">ARM pickle 40k</text>
-<rect x="535" y="301" width="289.5" height="19" fill="#A36E68"/>
-<text x="832.5" y="317" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A36E68" font-weight="700">115.8</text>
-<text x="35" y="389" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#596B79" font-weight="400">ARM仅比较全池对象；WSL同机16k保存：10.87秒 / 0.0589秒 ≈ 184.5倍。</text>
-<text x="35" y="414" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">PG 0.24 GiB只计客户端；日常事务写入、服务端内存与OS缓存另计。</text>
+<rect x="535" y="195" width="9.058333333333334" height="19" fill="#55768A"/>
+<text x="552.0583333333333" y="211" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#55768A" font-weight="700">10.87</text>
+<text x="535" y="242" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">ARM pickle 100k@16K</text>
+<rect x="535" y="248" width="222.39999999999998" height="19" fill="#A36E68"/>
+<text x="765.4" y="264" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A36E68" font-weight="700">266.88</text>
+<text x="535" y="295" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#263747" font-weight="400">ARM pickle 100k@64K</text>
+<rect x="535" y="301" width="283.975" height="19" fill="#A36E68"/>
+<text x="826.975" y="317" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#A36E68" font-weight="700">340.77</text>
+<text x="35" y="389" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#596B79" font-weight="400">WSL 16k检查点184.5×（10.87→0.059 s）；ARM 40k PG 0.15 s（较40k全池115.8 s提速783×）。</text>
+<text x="35" y="414" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13" fill="#596B79" font-weight="400">PG驱动0.21–0.24 GiB只计客户端；全池保存中fsync占74%–78%。</text>
 </svg>

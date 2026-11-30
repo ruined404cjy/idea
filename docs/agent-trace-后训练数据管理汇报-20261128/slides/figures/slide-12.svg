@@ -1,24 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  读取路径</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">连接复用与批量查询有效，剩余读取成本仍大</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">固定实验条件：B=128、ρ=0.50、R=4；每步读取 256 条历史候选。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">12 / 23</text>
-<text x="48" y="205.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">PG 初始路径</text>
-<rect x="245" y="190" width="360.6494" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
-<text x="614.6494" y="206.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">3,891.9</text>
-<text x="48" y="270.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">连接复用</text>
-<rect x="245" y="255" width="204.01493333333332" height="27" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
-<text x="458.0149333333333" y="271.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#55768A">2,201.6</text>
-<text x="48" y="335.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">批量查询与分页</text>
-<rect x="245" y="320" width="172.46193333333332" height="27" rx="0" fill="#65877B" stroke="#65877B" stroke-width=".7"/>
-<text x="426.4619333333333" y="336.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#65877B">1,861.1</text>
-<text x="48" y="400.66" font-family="Microsoft YaHei" font-size="17" font-weight="700" fill="#263747">内存参考</text>
-<rect x="245" y="385" width="2.353733333333333" height="27" rx="0" fill="#A1835D" stroke="#A1835D" stroke-width=".7"/>
-<text x="256.35373333333337" y="401.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#A1835D">25.4</text>
-<text x="785" y="212.64" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#596B79">中位读取</text>
-<text x="785" y="233.16" font-family="Microsoft YaHei" font-size="18" font-weight="700" fill="#596B79">毫秒</text>
-<text x="785" y="332.58" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">SQL 次数</text>
-<text x="785" y="356.52" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#65877B">193 → 6</text>
-<text x="48" y="475.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">相同批配置下的读取时间；批量PG仍为内存约73倍。计时到客户端解码与校验结束。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 ExGRPO 存储实验  |  读取路径分解与读放大</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">连接复用与批量查询提速 2.09×，R 倍读放大与解码成主开销</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">64 道经验题 × R=4 读入 256 条（解码 100.5 MiB），最终复用 64 条；三轮各 12 步中位数。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">12 / 19</text>
+<rect x="48" y="166" width="490" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">五种读取模式 / ms · 共同零基线</text>
+<text x="62" y="216.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 初始 · 193 SQL</text>
+<line x1="62" y1="222" x2="62" y2="237" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="224" width="324.325" height="11" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="393.325" y="232.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#B3665E">3,891.9</text>
+<text x="62" y="264.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 连接复用 · 193 SQL</text>
+<line x1="62" y1="270" x2="62" y2="285" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="272" width="183.46666666666667" height="11" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="252.46666666666667" y="280.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#55768A">2,201.6</text>
+<text x="62" y="312.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 批量分页 · 6 SQL · 2.09×</text>
+<line x1="62" y1="318" x2="62" y2="333" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="320" width="155.09166666666667" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="224.09166666666667" y="328.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">1,861.1</text>
+<text x="62" y="360.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">PG 固定首条 · 3 SQL · 仅 64 条</text>
+<line x1="62" y1="366" x2="62" y2="381" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="368" width="36.88333333333333" height="11" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="105.88333333333333" y="376.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#397E76">442.6</text>
+<text x="62" y="408.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#263747">内存参考 · 256 条</text>
+<line x1="62" y1="414" x2="62" y2="429" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="62" y="416" width="2.1166666666666667" height="11" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="71.11666666666666" y="424.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="700" fill="#AB8045">25.4</text>
+<text x="62" y="469.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#596B79">批量 PG 为内存 73×；固定首条改变候选规则。</text>
+<rect x="558" y="166" width="354" height="137" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="572" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">初始路径四段分解 / 秒</text>
+<line x1="572" y1="203" x2="572" y2="225" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="572" y="205" width="112.08923884514437" height="18" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="684.0892388451443" y="205" width="32.514435695538054" height="18" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<rect x="716.6036745406824" y="205" width="64.1732283464567" height="18" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<rect x="780.776902887139" y="205" width="117.2230971128609" height="18" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="572" y="246.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">建连 1.31（34%） / 元数据 0.38（10%）</text>
+<text x="572" y="269.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">取行 0.75（20%） / 解码校验 1.37（36%）</text>
+<rect x="558" y="312" width="354" height="80" rx="6" fill="#EAF2EE" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="572" y="337.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">候选选择的 R 倍读放大</text>
+<text x="572" y="355.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">R=4：256 读入 → 64 复用；R=12 读 768 条。</text>
+<text x="572" y="369.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">固定首条降至 0.44 s；批量路径仍受解码制约。</text>
+<rect x="558" y="402" width="354" height="96" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="572" y="427.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">鲲鹏 ARM · 原生 PG 16.14（P1 实测）</text>
+<text x="572" y="444.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#397E76">批量 2,903.2 ms（1.32×；解码 2.03 s 占 69.9%）</text>
+<line x1="572" y1="454" x2="572" y2="468" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="572" y="456" width="0.008534031413612565" height="10" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="572.0085340314137" y="456" width="0.2474869109947644" height="10" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<rect x="572.2560209424084" y="456" width="74.297277486911" height="10" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<rect x="646.5532984293194" y="456" width="173.07869109947643" height="10" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="572" y="481.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#596B79">初始建连 0.44 s；R=12 批量 9.03 s → 首条 0.70 s（12.9×）</text>
 </svg>

@@ -1,26 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="36.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">02 存储实验  |  阶段认识</text>
-<text x="48" y="91.44" font-family="Microsoft YaHei" font-size="28" font-weight="700" fill="#263747">存储设计需要同时控制停顿与持续访问成本</text>
-<text x="48" y="130.7" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#596B79">ExGRPO长轨迹负载的四项观察，以及继续读取这些轨迹的条件。</text>
-<line x1="48" y1="505" x2="912" y2="505" stroke="#D6DEE3" stroke-width="2.5"/>
-<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#596B79">16 / 23</text>
-<rect x="48" y="183" width="864" height="37" rx="0" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
-<text x="58" y="204.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">观察</text>
-<text x="358" y="204.72" font-family="Microsoft YaHei" font-size="14" font-weight="700" fill="#55768A">设计含义</text>
-<rect x="48" y="220" width="864" height="64" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="247.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">长轨迹 + 累积经验</text>
-<text x="358" y="247.6" font-family="Microsoft YaHei" font-size="20" font-weight="400" fill="#263747">同时测量容量与保存停顿</text>
-<line x1="48" y1="284" x2="912" y2="284" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="284" width="864" height="64" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="311.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">持续持久化 + 按需读取</text>
-<text x="358" y="311.6" font-family="Microsoft YaHei" font-size="20" font-weight="400" fill="#263747">分开规划驱动内存、服务端和每步访问</text>
-<line x1="48" y1="348" x2="912" y2="348" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="348" width="864" height="64" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width=".7"/>
-<text x="58" y="375.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">先读 R 条、再选 1 条</text>
-<text x="358" y="375.6" font-family="Microsoft YaHei" font-size="20" font-weight="400" fill="#263747">消费规则决定数据访问成本</text>
-<line x1="48" y1="412" x2="912" y2="412" stroke="#D6DEE3" stroke-width="1.2"/>
-<rect x="48" y="412" width="864" height="64" rx="0" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
-<text x="58" y="439.6" font-family="Microsoft YaHei" font-size="20" font-weight="700" fill="#263747">共享写入 + 运行恢复</text>
-<text x="358" y="439.6" font-family="Microsoft YaHei" font-size="20" font-weight="400" fill="#263747">明确提交、重试和继续消费的条件</text>
-<line x1="48" y1="476" x2="912" y2="476" stroke="#D6DEE3" stroke-width="1.2"/>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">03 Agent Lightning  |  Mongo 运行时实证与多轮容量账本</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">MongoDB 实测证实写/查放大与轮询空等，多轮字段账本指向前缀去重</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">MongoDB 7.0.48 单节点副本集回放 50 轨 / 1,397 spans；右侧为 3,013 条字段账本。</text>
+<text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">16 / 19</text>
+<rect x="48" y="166" width="425" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">MongoLightningStore · 真实运行时</text>
+<rect x="62" y="204" width="397" height="67" rx="4" fill="#E7EEF2" stroke="#E7EEF2" stroke-width=".7"/>
+<text x="74" y="225.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">resources.idx_u_p_d_a_t_e___t_i_m_e</text>
+<text x="74" y="239.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">workers.idx_s_t_a_t_u_s</text>
+<text x="74" y="253.33" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">9 / 4 单字符键 → 内存 SORT 与全分区扫描</text>
+<text x="62" y="297.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">50 轨 / 1,397 spans → 13,627 命令 + 1,556 事务；9.75 命令</text>
+<text x="62" y="313.6" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">/span。add_span p95 41.4 ms。</text>
+<text x="62" y="347.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">query_spans：p50 168.1 ms / p95 1,329.6 ms / max 2,856.6</text>
+<text x="62" y="363.6" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">ms；全文档读取。</text>
+<text x="62" y="397.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">任务 0.51 s ACK → 10.01 s 返回，空等 9.50 s；静默 2.50 s 内</text>
+<text x="62" y="413.6" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">Watchdog 扫描 0 次。</text>
+<rect x="493" y="166" width="419" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="507" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">多轮字段账本与轮数分桶</text>
+<text x="507" y="212.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">稠密：23.15 → 1.23 GB（18.8×）</text>
+<line x1="507" y1="223" x2="507" y2="241" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="507" y="225" width="259.02013647200005" height="14" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="766.0201364720001" y="225" width="121.54551397200001" height="14" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<rect x="887.5656504440001" y="225" width="8.247891241" height="14" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<rect x="895.8135416850001" y="225" width="2.186458315" height="14" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<text x="507" y="256.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#596B79">IDs 66.2% / text 31.1% / meta 2.1% / log_probs 0.6%</text>
+<text x="507" y="279.76" font-family="Microsoft YaHei" font-size="12" font-weight="700" fill="#263747">MoE 路由：613.5 → 29.4 GB（20.8×）</text>
+<line x1="507" y1="289" x2="507" y2="306" stroke="#D6DEE3" stroke-width="1.0"/>
+<rect x="507" y="291" width="376.78089970860003" height="13" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<rect x="883.7808997086" y="291" width="14.2191002914" height="13" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="507" y="321.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#596B79">MoE+R3 占比：路由 96.4% / 其余 3.6%</text>
+<text x="507" y="348.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">1–10 轮</text>
+<rect x="586" y="342" width="24.577777777777776" height="9" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<line x1="586" y1="340" x2="586" y2="353" stroke="#D6DEE3" stroke-width="1.0"/>
+<text x="616.5777777777778" y="348.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#55768A">5.6× / 82.3%</text>
+<text x="507" y="373.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">11–20 轮</text>
+<rect x="586" y="367" width="43.01111111111111" height="9" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<line x1="586" y1="365" x2="586" y2="378" stroke="#D6DEE3" stroke-width="1.0"/>
+<text x="635.0111111111111" y="373.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#55768A">9.8× / 89.8%</text>
+<text x="507" y="398.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">21–30 轮</text>
+<rect x="586" y="392" width="62.76111111111111" height="9" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<line x1="586" y1="390" x2="586" y2="403" stroke="#D6DEE3" stroke-width="1.0"/>
+<text x="654.7611111111111" y="398.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#397E76">14.3× / 93.0%</text>
+<text x="507" y="423.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">31–50 轮</text>
+<rect x="586" y="417" width="92.16666666666667" height="9" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<line x1="586" y1="415" x2="586" y2="428" stroke="#D6DEE3" stroke-width="1.0"/>
+<text x="684.1666666666666" y="423.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#397E76">21.0× / 95.2%</text>
+<text x="507" y="448.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#263747">51+ 轮</text>
+<rect x="586" y="442" width="153.17222222222222" height="9" rx="0" fill="#B3665E" stroke="#B3665E" stroke-width=".7"/>
+<line x1="586" y1="440" x2="586" y2="453" stroke="#D6DEE3" stroke-width="1.0"/>
+<text x="745.1722222222222" y="448.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="700" fill="#B3665E">34.9× / 97.1%</text>
+<text x="507" y="478.29" font-family="Microsoft YaHei" font-size="10.5" font-weight="400" fill="#596B79">文本实测；张量估算 ceil(utf8/4)。MoE 示意：40 层 × top-8 × uint8。</text>
 </svg>
