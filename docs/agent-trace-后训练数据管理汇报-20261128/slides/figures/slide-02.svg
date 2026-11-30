@@ -1,43 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><rect width="960" height="540" fill="#F5F7F8"/>
-<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 问题边界  |  消费与数据契约</text>
-<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">训练消费决定轨迹保存契约与系统研究主线</text>
-<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">围绕 ExGRPO 经验池与 Agent Lightning 轨迹存储，验证容量、读写、恢复与前缀去重四项边界。</text>
+<text x="48" y="35.78" font-family="Microsoft YaHei" font-size="11" font-weight="700" fill="#55768A">01 研究背景  |  讨论对象与核心问题</text>
+<text x="48" y="76.48" font-family="Microsoft YaHei" font-size="26" font-weight="700" fill="#263747">大模型与 Agent 后训练产生大量执行轨迹，数据管理成为系统瓶颈</text>
+<text x="48" y="133.72" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#596B79">从模型生成作答并复用轨迹继续训练出发，明确本次汇报的讨论对象与三部分结构。</text>
 <text x="846" y="522.82" font-family="Microsoft YaHei" font-size="9" font-weight="400" fill="#A3ADB5">02 / 19</text>
-<rect x="48" y="166" width="420" height="52" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="62" y="189.68" font-family="Microsoft YaHei" font-size="16" font-weight="700" fill="#397E76">执行采集</text>
-<text x="195" y="188.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">模型调用 / 工具 / 环境</text>
-<line x1="257" y1="219" x2="257" y2="228" stroke="#397E76" stroke-width="1.2"/>
-<polygon points="257,228 254.27407160383945,221.5525730419798 259.72592839616055,221.5525730419798" fill="#397E76"/>
-<rect x="48" y="230" width="420" height="52" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="62" y="253.68" font-family="Microsoft YaHei" font-size="16" font-weight="700" fill="#397E76">字段整理</text>
-<text x="195" y="252.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">结构化字段与版本绑定</text>
-<line x1="257" y1="283" x2="257" y2="292" stroke="#397E76" stroke-width="1.2"/>
-<polygon points="257,292 254.27407160383945,285.5525730419798 259.72592839616055,285.5525730419798" fill="#397E76"/>
-<rect x="48" y="294" width="420" height="52" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<text x="62" y="317.68" font-family="Microsoft YaHei" font-size="16" font-weight="700" fill="#397E76">多类消费</text>
-<text x="195" y="316.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">SFT / RL / 重评分</text>
-<text x="58" y="377.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">① 任务 / 尝试标识</text>
-<text x="58" y="403.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">② token / 掩码 / 编码版本</text>
-<text x="58" y="429.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">③ 采样策略版本与旧生成概率</text>
-<text x="58" y="455.74" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#263747">④ 评分器与数据集快照</text>
-<rect x="490" y="166" width="422" height="73" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<rect x="490" y="166" width="4" height="73" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
-<text x="505" y="188.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="700" fill="#55768A">ExGRPO 容量与刷盘停顿</text>
-<text x="505" y="210.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">100k@64K 全池 pickle 同步 fsync 340.8 s（占 78%）；同进程重载双份</text>
-<text x="505" y="224.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">驻留 104.3 GiB。</text>
-<rect x="490" y="248" width="422" height="73" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<rect x="490" y="248" width="4" height="73" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
-<text x="505" y="270.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="700" fill="#397E76">PG 检查点转移与读放大</text>
-<text x="505" y="292.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">PG 日常提交使检查点提速 184.5×；每步读 256 条解码 1.86 s，ARM 解</text>
-<text x="505" y="306.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">码占 69.9%。</text>
-<rect x="490" y="330" width="422" height="73" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<rect x="490" y="330" width="4" height="73" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
-<text x="505" y="352.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="700" fill="#AB8045">TOAST 缓存与恢复计划</text>
-<text x="505" y="374.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">长轨迹外存 TOAST 占 97.8%；主键索引子查询解统计陈旧，恢复提速</text>
-<text x="505" y="388.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">20.1× 且免表锁。</text>
-<rect x="490" y="412" width="422" height="73" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
-<rect x="490" y="412" width="4" height="73" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
-<text x="505" y="434.21" font-family="Microsoft YaHei" font-size="14.5" font-weight="700" fill="#397E76">Lightning 多轮前缀存储</text>
-<text x="505" y="456.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">SWE-smith 每轮重传致 95.21% 重复前缀；前缀分块+目录写 50.7×、空</text>
-<text x="505" y="470.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">间降 25.4×。</text>
+<rect x="48" y="166" width="442" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="62" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">讨论对象与问题来源</text>
+<rect x="62" y="204" width="414" height="86" rx="5" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<rect x="62" y="204" width="4" height="86" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="76" y="224.23" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" fill="#55768A">01 执行轨迹（Trace）</text>
+<text x="76" y="245.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">模型完成数学推理或代码修复任务时留下的完整交互记录，包括输入题目、</text>
+<text x="76" y="259.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">推理过程、多轮工具调用、环境返回与结果得分。</text>
+<rect x="62" y="300" width="414" height="86" rx="5" fill="#EAF2EE" stroke="#EAF2EE" stroke-width=".7"/>
+<rect x="62" y="300" width="4" height="86" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="76" y="320.23" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" fill="#397E76">02 轨迹保存与复用需求</text>
+<text x="76" y="341.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">生成长多轮轨迹消耗大量推理算力；保存历史成功轨迹可用于强化学习复用</text>
+<text x="76" y="355.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">（如 ExGRPO），也可支持监督微调、失败分析与重评分。</text>
+<rect x="62" y="396" width="414" height="86" rx="5" fill="#F5F7F8" stroke="#F5F7F8" stroke-width=".7"/>
+<rect x="62" y="396" width="4" height="86" rx="0" fill="#AB8045" stroke="#AB8045" stroke-width=".7"/>
+<text x="76" y="416.23" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" fill="#AB8045">03 数据库与系统管理问题</text>
+<text x="76" y="437.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">多轮轨迹单条体积远超短文本，长期累积后引发内存容量、检查点保存停顿</text>
+<text x="76" y="451.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">、每步读取放大、故障恢复与跨运行共享等问题。</text>
+<rect x="510" y="166" width="402" height="332" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<text x="524" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">汇报结构与研究主线</text>
+<rect x="524" y="204" width="374" height="86" rx="5" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="524" y="204" width="4" height="86" rx="0" fill="#55768A" stroke="#55768A" stroke-width=".7"/>
+<text x="538" y="224.23" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" fill="#55768A">第一部分 · 原理与数据形态</text>
+<text x="538" y="245.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">介绍强化学习基本循环、GRPO 与 ExGRPO 工作流程，并剖析真实</text>
+<text x="538" y="259.3" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">多轮编码轨迹的字段构成与前缀增长特征。</text>
+<rect x="524" y="300" width="374" height="86" rx="5" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="524" y="300" width="4" height="86" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="538" y="320.23" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" fill="#397E76">第二部分 · ExGRPO 存储实测</text>
+<text x="538" y="341.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">以 ExGRPO 历史经验池为对象，对照全内存文件与 PostgreSQL，</text>
+<text x="538" y="355.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">测量容量、刷盘停顿、每步读取、恢复与并发。</text>
+<rect x="524" y="396" width="374" height="86" rx="5" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
+<rect x="524" y="396" width="4" height="86" rx="0" fill="#397E76" stroke="#397E76" stroke-width=".7"/>
+<text x="538" y="416.23" font-family="Microsoft YaHei" font-size="13.5" font-weight="700" fill="#397E76">第三部分 · Agent Lightning 与存储方案</text>
+<text x="538" y="437.27" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">剖析跨框架后训练中间件 Agent Lightning 的两代实现，对比原生</text>
+<text x="538" y="451.29999999999995" font-family="Microsoft YaHei" font-size="11.5" font-weight="400" fill="#263747">数据库与“目录 + 前缀列存”方案的实测表现。</text>
 </svg>

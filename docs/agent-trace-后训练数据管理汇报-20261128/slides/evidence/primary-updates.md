@@ -44,7 +44,7 @@
 | 核心字节 | 文本、token ID、旧log_probs三段之和 | 短数学256×16 KiB=4 MiB；长轨迹256×294 KiB≈73.5 MiB |
 | 解码对象字节 | 核心字节加pool_text、标识/版本及可选consumer_view等可变长字段 | 长轨迹全候选约100.5 MiB；固定首条64条约25.4 MiB |
 
-计数是对象字段大小，网络传输字节另测。原工作区：[memory.py:45–80](../../../../.claude/worktrees/exgrpo-pg-20261124/labs/exgrpo-pg/src/exgrpo_pg/memory.py:45)、[bench_store.py:257](../../../../.claude/worktrees/exgrpo-pg-20261124/labs/exgrpo-pg/scripts/bench_store.py:257)。
+计数是对象字段大小，网络传输字节另测。原工作区：`memory.py:45–80`（内部实验仓库）、`bench_store.py:257`（内部实验仓库）。
 
 ## 基础实验与读取计量
 
@@ -52,7 +52,7 @@ E1比较短数学与长编码文本；E2固定客户端缓存64 MiB、增加活�
 
 基础结果159次PASS；补充结果104次，其中102次PASS、2次达到预设内存阈值而主动停止。请求参数的`.req.json`不计独立运行。合计263次、261次PASS；211项回归来自既有169项单元和42项PG集成测试输出。ARM原件与测试定位见[原始输出摘录](raw-evidence-addendum.md)。
 
-P1每轮12步、独立3轮，汇总各轮读取中位数的中位数。读计时截止客户端解码与校验，存储循环选取候选进行协议检查。各分项单独汇总，不将分项和视为总耗时的完整分解。原工作区：[P1–P4汇总](../../../../.claude/worktrees/exgrpo-pg-20261124/research/exgrpo-pg-migration-20261124/results/path_a/path_a_summary.json)。包内[摘要及原件哈希](benchmark-extracts.json)保留原始数值。
+P1每轮12步、独立3轮，汇总各轮读取中位数的中位数。读计时截止客户端解码与校验，存储循环选取候选进行协议检查。各分项单独汇总，不将分项和视为总耗时的完整分解。原工作区：[P1–P4汇总摘录](benchmark-extracts.json)。包内[摘要及原件哈希](benchmark-extracts.json)保留原始数值。
 
 | B=128、R=4读取方式 | 中位毫秒 | SQL/步 | 解码对象MiB/步 |
 |---|---:|---:|---:|
@@ -68,7 +68,7 @@ P3始终512 MiB容器限额、shared_buffers=128MB；关系数据151 MiB→4.30 
 
 ## 线程与请求计数
 
-单客户端进程使用ThreadPoolExecutor；有效吞吐为128个唯一组除以接收全部请求阶段耗时，训练步发布和回读在其后。实现：[bench_recovery.py:154–240](../../../../.claude/worktrees/exgrpo-pg-20261124/labs/exgrpo-pg/scripts/bench_recovery.py:154)。逐轮原始JSON字段与SHA256见[包内摘录](benchmark-extracts.json)。
+单客户端进程使用ThreadPoolExecutor；有效吞吐为128个唯一组除以接收全部请求阶段耗时，训练步发布和回读在其后。实现：`bench_recovery.py:154–240`（内部实验仓库）。逐轮原始JSON字段与SHA256见[包内摘录](benchmark-extracts.json)。
 
 | 原始文件 | 首次成功 | 重复 | 冲突 | 意外失败 | 请求数 | 发布及回读 |
 |---|---:|---:|---:|---:|---:|---|

@@ -8,10 +8,10 @@ Agent Trace 组 · 2026-11-30 · 组内汇报主报告
 
 | 研究对象与场景 | 核心二级结论（含触发机制） | 关键实测依据与边界 |
 |---|---|---|
-| **ExGRPO 全内存经验池**（SWE-smith 长编码 16K/64K 上下文，池规模至 `100,000` 条） | 长编码轨迹单条核心体积较短数学放大 `18.4×–27.1×`。即使大内存主机足以容纳稳态经验池，全池 `pickle` 同步 `fsync` 造成的训练停顿（占保存耗时 `74%–78%`）与同进程重载时新旧对象并存的双份内存峰值（约 `1.98×`）仍构成独立约束，工程规划须将稳态容量、刷盘停顿与重载峰值分开核算。 | 鲲鹏 ARM（2 TiB）`100k@16K` 稳态 `40.02 GiB`、保存 `266.88 s`、双份峰值 `78.90 GiB`；`100k@64K` 稳态 `52.58 GiB`、保存 **`340.77 s`**（`fsync 264.93 s`）、双份峰值 **`104.28 GiB`**；WSL 在 `20,032` 条处触及 `8 GiB` 守卫（[a1_summary.json](../supplemental-evidence-20261129/a1-arm-scale/a1_summary.json)）。 |
-| **ExGRPO 外置 PostgreSQL 后端**（WSL PG 17.6 与鲲鹏 ARM 原生 PG 16.14，默认每步 64 经验题 × `R=4/12`） | PostgreSQL 通过日常事务持续提交轨迹，消除检查点停顿并将训练驱动端常驻内存压低至 `0.21–0.24 GiB`，但代价转移为每步外部读取与客户端对象解码。由于 ExGRPO 每题须先读出全部 `R` 条历史再评熵选 1 条，削减 `R` 倍读放大比单纯连接池或批量 SQL 合并更具决定性，在单核解码较慢的 ARM 端差距进一步扩大。 | WSL 16k 检查点提速 **`184.5×`**（`10.87 → 0.0589 s`）、落盘降 `4,895×`；ARM 40k PG 检查点 `147.8 ms`（较全池 `783×`）。WSL 批量读 `1,861.1 ms`（提速 `2.09×`，为内存 `73×`）；ARM 单核解码 `2.03 s` 占批量 `2,903.2 ms` 的 **`69.9%`**（批优化仅 `1.32×`），`R=12` 下固定单条由 `9.03 s` 降至 `0.70 s`（`12.93×`）（[a2_summary.json](../supplemental-evidence-20261129/a2-arm-pg16/a2_summary.json)）。 |
-| **PG 受限内存、慢恢复修复与多生产者并发**（`shared_buffers=128 MB`、`restore_run` 回滚与 4 生产线程） | 长轨迹外存 TOAST 占总关系空间 `97.8%–99.0%`，受限内存下双架构批量命中率一致跌至约 `27%`。旧版 `restore_run` 因批量写入后统计信息陈旧误选 `Nested Loop` 循环扫描 `6,000` 次（`7,304 万` 堆抓取），改写为 `memberships_pkey` 主键倒序 `LIMIT 1` 索引关联子查询可彻底免疫统计陈旧且免去 `ANALYZE` 表锁；唯一键事务满足多生产者幂等并发。 | 受限内存下 WSL 与 ARM TOAST 命中率 `27.2% / 26.9%`，`1ofR` 均降未命中读块约 `74.5%`。回滚 `UPDATE` 由 `30.04 s` 降至 **`0.12 s`**（`255.7×`），端到端恢复 WSL 24k `23.48 → 1.17 s`（`20.07×`）、ARM 40k `2.14 s`（较暖读 `pickle` 快 `7.7×`），`230 / 230` 项回归全通；4 线程并发提交 `2.58×`（`864` 请求零偏差）（[a3_summary.json](../supplemental-evidence-20261129/a3-restore-fix/a3_summary.json)）。 |
-| **Agent Lightning 两代剖析与三方案存储对照**（`v0.3.0` MongoDB、`v1.0` 内存字典与 `3,013` 条 SWE-smith 轨迹） | 两代实现均存在持久化盲区：`v0.3.0` MongoDB 存在单字符无效索引、每 span `9.75` 命令与 `10 s` 轮询空等；`v1.0` 退回 18 行无界易失内存字典且 `DELETE` 漏清结构。真实多轮编码轨迹每轮重传完整历史导致 `95.21%` 前缀重复（`20.87×` 写放大）。采用「轻事务目录 + 不可变前缀列存 Parquet + 先 `fsync` 对象后发目录引用」在吞吐、空间与强杀一致性上全面胜出。 | `3,013` 条文本 `7.67 GB → 367.4 MB`（51+ 轮 `34.88×`）。100 条同口径对照（100% 无损重建）：前缀 Parquet+目录同步写入 **`47.69 rollout/s`**（原生 Mongo `50.7×` / 调优 Mongo `4.5×`），重建 `p95 = 19.8 ms`（`53×`），落盘 **`22.35 MB`**（较原始降 `25.4×`、较 Mongo 降 `19.6×`）；`SIGKILL` 后 `15/15` 恢复、0 污染、自动回收 `1/1` 孤儿（[l2_3_summary.json](../supplemental-evidence-20261129/l2-lightning-bench/l2_3_summary.json)）。 |
+| **ExGRPO 全内存经验池**（SWE-smith 长编码 16K/64K 上下文，池规模至 `100,000` 条） | 长编码轨迹单条核心体积较短数学放大 `18.4×–27.1×`。即使大内存主机足以容纳稳态经验池，全池 `pickle` 同步 `fsync` 造成的训练停顿（占保存耗时 `74%–78%`）与同进程重载时新旧对象并存的双份内存峰值（约 `1.98×`）仍构成独立约束，工程规划须将稳态容量、刷盘停顿与重载峰值分开核算。 | 鲲鹏 ARM（2 TiB）`100k@16K` 稳态 `40.02 GiB`、保存 `266.88 s`、双份峰值 `78.90 GiB`；`100k@64K` 稳态 `52.58 GiB`、保存 **`340.77 s`**（`fsync 264.93 s`）、双份峰值 **`104.28 GiB`**；WSL 在 `20,032` 条处触及 `8 GiB` 守卫（[a1_summary.json](supplemental-evidence-20261129/a1-arm-scale/a1_summary.json)）。 |
+| **ExGRPO 外置 PostgreSQL 后端**（WSL PG 17.6 与鲲鹏 ARM 原生 PG 16.14，默认每步 64 经验题 × `R=4/12`） | PostgreSQL 通过日常事务持续提交轨迹，消除检查点停顿并将训练驱动端常驻内存压低至 `0.21–0.24 GiB`，但代价转移为每步外部读取与客户端对象解码。由于 ExGRPO 每题须先读出全部 `R` 条历史再评熵选 1 条，削减 `R` 倍读放大比单纯连接池或批量 SQL 合并更具决定性，在单核解码较慢的 ARM 端差距进一步扩大。 | WSL 16k 检查点提速 **`184.5×`**（`10.87 → 0.0589 s`）、落盘降 `4,895×`；ARM 40k PG 检查点 `147.8 ms`（较全池 `783×`）。WSL 批量读 `1,861.1 ms`（提速 `2.09×`，为内存 `73×`）；ARM 单核解码 `2.03 s` 占批量 `2,903.2 ms` 的 **`69.9%`**（批优化仅 `1.32×`），`R=12` 下固定单条由 `9.03 s` 降至 `0.70 s`（`12.93×`）（[a2_summary.json](supplemental-evidence-20261129/a2-arm-pg16/a2_summary.json)）。 |
+| **PG 受限内存、慢恢复修复与多生产者并发**（`shared_buffers=128 MB`、`restore_run` 回滚与 4 生产线程） | 长轨迹外存 TOAST 占总关系空间 `97.8%–99.0%`，受限内存下双架构批量命中率一致跌至约 `27%`。旧版 `restore_run` 因批量写入后统计信息陈旧误选 `Nested Loop` 循环扫描 `6,000` 次（`7,304 万` 堆抓取），改写为 `memberships_pkey` 主键倒序 `LIMIT 1` 索引关联子查询可彻底免疫统计陈旧且免去 `ANALYZE` 表锁；唯一键事务满足多生产者幂等并发。 | 受限内存下 WSL 与 ARM TOAST 命中率 `27.2% / 26.9%`，`1ofR` 均降未命中读块约 `74.5%`。回滚 `UPDATE` 由 `30.04 s` 降至 **`0.12 s`**（`255.7×`），端到端恢复 WSL 24k `23.48 → 1.17 s`（`20.07×`）、ARM 40k `2.14 s`（较暖读 `pickle` 快 `7.7×`），`230 / 230` 项回归全通；4 线程并发提交 `2.58×`（`864` 请求零偏差）（[a3_summary.json](supplemental-evidence-20261129/a3-restore-fix/a3_summary.json)）。 |
+| **Agent Lightning 两代剖析与三方案存储对照**（`v0.3.0` MongoDB、`v1.0` 内存字典与 `3,013` 条 SWE-smith 轨迹） | 两代实现均存在持久化盲区：`v0.3.0` MongoDB 存在单字符无效索引、每 span `9.75` 命令与 `10 s` 轮询空等；`v1.0` 退回 18 行无界易失内存字典且 `DELETE` 漏清结构。真实多轮编码轨迹每轮重传完整历史导致 `95.21%` 前缀重复（`20.87×` 写放大）。采用「轻事务目录 + 不可变前缀列存 Parquet + 先 `fsync` 对象后发目录引用」在吞吐、空间与强杀一致性上全面胜出。 | `3,013` 条文本 `7.67 GB → 367.4 MB`（51+ 轮 `34.88×`）。100 条同口径对照（100% 无损重建）：前缀 Parquet+目录同步写入 **`47.69 rollout/s`**（原生 Mongo `50.7×` / 调优 Mongo `4.5×`），重建 `p95 = 19.8 ms`（`53×`），落盘 **`22.35 MB`**（较原始降 `25.4×`、较 Mongo 降 `19.6×`）；`SIGKILL` 后 `15/15` 恢复、0 污染、自动回收 `1/1` 孤儿（[l2_3_summary.json](supplemental-evidence-20261129/l2-lightning-bench/l2_3_summary.json)）。 |
 
 ---
 
@@ -55,7 +55,7 @@ ExGRPO（Experiential Group Relative Policy Optimization）在普通 GRPO 中引
 
 ExGRPO 的运行依赖两项直接影响存储负载的机制：
 
-1. **保存采样概率（`old_log_prob`）应对离策略差异**：历史轨迹由更早版本的模型生成，其输出分布与当前模型存在差异（离策略数据）。参数更新阶段必须逐词元比较当前模型与当年采样模型赋予该轨迹的概率差异，借此控制更新幅度、避免过时样本带偏模型。
+1. **保存采样概率（`old_log_prob`）应对离策略差异**：历史轨迹由更早版本的模型生成，其输出分布与当前模型存在差异（离策略数据）。参数更新阶段必须逐词元比较当前模型与当年采样模型赋予该轨迹的概率差异，借此控制更新幅度、避免过时样本引入更新偏差。
 2. **每题读出全部 `R` 条历史并按低熵筛选单条**：同一道经验题在池中保留多条不同成功轨迹（记为 `R` 条）。每轮处理该题时，先从经验池读出全部 `R` 条历史，用当前模型评估各条轨迹的不确定度（熵），选出当前模型最有把握（低熵）的 1 条混入本批。随着模型持续更新，同一条轨迹的熵会动态变化，因此选择前需要反复访问全部 `R` 条候选。
 
 在一个完整的默认混合训练批中（批成功率超过 `35%` 后开启混合，每批 `B=128` 题、经验题占一半即 `ρ=0.50`、每题 `K=8` 条候选、池中留存 `R=4` 条历史），数据流与硬件分工如下图所示：
@@ -189,7 +189,7 @@ PostgreSQL 把全池保存工作前移到日常提交后，随之引入每步训
 
 在受限缓冲配置（`shared_buffers=128 MB`；WSL 容器限额 `512 MiB`）下，随着关系数据超过数据库缓冲容量，WSL 与鲲鹏 ARM 呈现出高度一致的衰减规律：WSL 数据集由 `151 MiB` 扩至 `4.30 GiB` 时，TOAST 缓冲命中率从 `83.4%` 跌至 `27.2%`（零 OOM，保留 OS 页缓存下本机串行读取中位由 `1.81 s` 升至 `2.11 s`）；ARM 40k（`7.05 GiB`）批量读取的 TOAST 命中率为 **`26.92%`**（`2,977.1 ms`），切换为 `1ofR` 后命中率回升至 **`53.03%`**（`747.0 ms`，提速 `3.99×`），未命中读块减少 **`74.6%`**（与 WSL 的 `74.4%` 基本一致）。这表明减少每步读取条数同时缓解了解码开销与数据库缓冲淘汰压力。
 
-#### （2）慢恢复根因定位与无锁索引子查询修复闭环
+#### （2）慢恢复根因定位与无锁索引子查询修复验证
 
 早期大池测试中，WSL `24,000` 条轨迹（`6,000` 题）执行 `restore_run` 检查点恢复耗时高达 `22.74 s`（同会话复现 `23.48 s`）。使用 `EXPLAIN (ANALYZE, BUFFERS)` 剖析发现，插入 `question_state`（`128.3 ms`）与插入 `24,000` 条 `memberships`（`1,118.6 ms`）均极快，瓶颈全部集中在随后一条回填各题序号的 `UPDATE question_state SET next_member_seq` 语句（回滚诊断耗时 `30,037.9 ms`）。
 
@@ -241,7 +241,7 @@ flowchart LR
     end
 ```
 
-固定提交源码核验揭示，两代版本在持久化存储上均存在明显缺陷（[l1_audit_summary.json](../supplemental-evidence-20261129/l1-lightning-audit/l1_audit_summary.json)）：
+固定提交源码核验揭示，两代版本在持久化存储上均存在明显缺陷（[l1_audit_summary.json](supplemental-evidence-20261129/l1-lightning-audit/l1_audit_summary.json)）：
 
 - **`v0.3.0`（提交 `3b5d7338`）**：发布包中的 `sqlite.py` 仅为 `72 B` 占位文件，实际持久化依赖 `MongoLightningStore`。该实现将控制队列与大载荷 Span 混存于 `7` 个集合中；全仓 `projection=` 字段裁剪调用为 `0`，每次 `find` 前强制执行 `count_documents`；单次 `add_span` 触发 `8–9` 条数据库命令与 `1` 次副本集事务；`extra_indexes` 缺少 `partition_id` 前缀，且 `resources` / `workers` 的扁平字符串配置缺陷会导致建出无意义的单字符索引；`atomic()` 仅充当分派锁；任务等待采用固定 `10 s` 轮询，Adapter 亦包含 $O(N^2)$ 修复路径。
 - **`v1.0`（提交 `2070bad5`）**：架构大幅收缩，存储层退回 `18` 行代码维护的四个进程内无界字典（`_rollouts`、`_events`、`_models`、`_terminal_order`），缺少 TTL、LRU、WAL 与快照，进程崩溃即全部丢失；VERL 消费后的 `DELETE` 路由漏清 `_terminal_order` 引发持续内存泄漏；事件写入缺少 `attempt_id` 隔离与终态拒绝；`model_request` 全量留存请求响应；`drain` 循环以 `0.25 s` 无超时轮询。
@@ -256,17 +256,17 @@ flowchart LR
 
 ### 5.2 MongoDB 7.0.48 运行时实证与多轮字段容量账本
 
-在真实 MongoDB 7.0.48 单节点副本集上回放 `50` 条 SWE-smith 真实轨迹（`1,397` spans），源码中的静态隐患全部在运行时坐实（[l2_2_summary.json](../supplemental-evidence-20261129/l2-lightning-bench/l2_2_summary.json)）：
+在真实 MongoDB 7.0.48 单节点副本集上回放 `50` 条 SWE-smith 真实轨迹（`1,397` spans），源码中的静态缺陷在运行时全部得到证实（[l2_2_summary.json](supplemental-evidence-20261129/l2-lightning-bench/l2_2_summary.json)）：
 
 - **无效单字符索引与全分区扫描**：`list_indexes()` 实测建出 `resources.idx_u_p_d_a_t_e___t_i_m_e`（9 个单字符键）与 `workers.idx_s_t_a_t_u_s`（4 个单字符键），导致查询退化为内存 `SORT` 与全分区扫描。
 - **严重写放大与尾延迟**：`1,397` 条 span 共触发 **`13,627` 条数据库命令与 `1,556` 次事务**（均值 **`9.75` 命令/span**）；`add_span p95 = 41.4 ms`，无投影全文档读取使 `query_spans p95` 高达 **`1,329.6 ms`**（最大 `2,856.6 ms`）。
 - **轮询空等与惰性巡检**：`wait_for_rollouts` 在任务 `0.51 s` 完成 ACK 后仍空等到 `10.01 s` 才返回（空等 **`9.50 s`**）；静默 `2.50 s` 内 Watchdog 扫描为 `0` 次。
 
-同步在全量 `3,013` 条 SWE-smith 轨迹上统计多字段体积构成（[l2_1_summary.json](../supplemental-evidence-20261129/l2-lightning-bench/l2_1_summary.json)）：除纯文本 `7.67 GB → 367.4 MB`（`20.87×`）外，计入稠密训练字段（文本 + `int64 token_ids` + `log_probs` + 元数据，张量按 `ceil(utf8/4)` 估算）可从 `23.15 GB` 缩减至 `1.23 GB`（其中 `token_ids` 占 `66.2%`、文本占 `31.1%`）；若进一步计入 MoE 模型 R3 场景的 `routed_experts`（按 40 层 × top-8 × `uint8` 示意估算），路由字段占组合体积 **`96.4%`**，去重后路由字段本身可从 `613.5 GB` 降至 `29.4 GB`。多轮前缀去重与冷热列分离对稠密与 MoE 场景均具备数量级收益。
+同步在全量 `3,013` 条 SWE-smith 轨迹上统计多字段体积构成（[l2_1_summary.json](supplemental-evidence-20261129/l2-lightning-bench/l2_1_summary.json)）：除纯文本 `7.67 GB → 367.4 MB`（`20.87×`）外，计入稠密训练字段（文本 + `int64 token_ids` + `log_probs` + 元数据，张量按 `ceil(utf8/4)` 估算）可从 `23.15 GB` 缩减至 `1.23 GB`（其中 `token_ids` 占 `66.2%`、文本占 `31.1%`）；若进一步计入 MoE 模型 R3 场景的 `routed_experts`（按 40 层 × top-8 × `uint8` 示意估算），路由字段占组合体积 **`96.4%`**，去重后路由字段本身可从 `613.5 GB` 降至 `29.4 GB`。多轮前缀去重与冷热列分离对稠密与 MoE 场景均具备数量级收益。
 
 ### 5.3 三方案同口径吞吐、空间与写入进程强杀对照
 
-为验证控制面与不可变载荷分层的实际收益，我们选取 `100` 条真实 SWE-smith 多轮编码轨迹（`2,618` 轮、原始逐轮 `transition` 载荷 `567.1 MB`），在 **100% 无损重建** 与相同确认口径下，对照四种实现，并在确认 `15` 条 ACK 后向写入进程发送 `SIGKILL` 检验崩溃一致性（[l2_3_summary.json](../supplemental-evidence-20261129/l2-lightning-bench/l2_3_summary.json)）：
+为验证控制面与不可变载荷分层的实际收益，我们选取 `100` 条真实 SWE-smith 多轮编码轨迹（`2,618` 轮、原始逐轮 `transition` 载荷 `567.1 MB`），在 **100% 无损重建** 与相同确认口径下，对照四种实现，并在确认 `15` 条 ACK 后向写入进程发送 `SIGKILL` 检验崩溃一致性（[l2_3_summary.json](supplemental-evidence-20261129/l2-lightning-bench/l2_3_summary.json)）：
 
 | 存储方案 | 顺序写入吞吐 (`rollout/s`) | 完整读取重建 `p95` (ms) | 物理落盘空间 (MB) | `15` 条 ACK 后 `SIGKILL` 结果 |
 |---|---:|---:|---:|---|
@@ -294,5 +294,5 @@ flowchart LR
 
 - **19 页组会演示文稿与逐页讲稿**：[slides/README.md](slides/README.md) · [PPTX](slides/Agent-Trace-轨迹复用与数据管理-20261128.pptx) · [PDF](slides/Agent-Trace-轨迹复用与数据管理-20261128.pdf) · [逐页讲稿](slides/逐页讲稿.md)
 - **分节口述讲稿与备问**：[speaker-notes.md](speaker-notes.md)
-- **实测原始汇总 JSON**：[ARM 100k 全内存规模](../supplemental-evidence-20261129/a1-arm-scale/a1_summary.json) · [ARM 原生 PG 16.14](../supplemental-evidence-20261129/a2-arm-pg16/a2_summary.json) · [PG 恢复执行计划修复](../supplemental-evidence-20261129/a3-restore-fix/a3_summary.json) · [Agent Lightning 两代审计](../supplemental-evidence-20261129/l1-lightning-audit/l1_audit_summary.json) · [多轮前缀与三方案对照](../supplemental-evidence-20261129/l2-lightning-bench/l2_3_summary.json)
-- **前置深度调研报告**：[Agent Lightning 源码调研笔记](../agent-lightning-study-20261127/research-notes.md) · [Rollout 复用调研](../rollout-reuse-study-20261123/report.md) · [Trace 数据管理简报](../round5-trace-management-20261120/briefing.md)
+- **实测原始汇总 JSON**：[ARM 100k 全内存规模](supplemental-evidence-20261129/a1-arm-scale/a1_summary.json) · [ARM 原生 PG 16.14](supplemental-evidence-20261129/a2-arm-pg16/a2_summary.json) · [PG 恢复执行计划修复](supplemental-evidence-20261129/a3-restore-fix/a3_summary.json) · [Agent Lightning 两代审计](supplemental-evidence-20261129/l1-lightning-audit/l1_audit_summary.json) · [多轮前缀与三方案对照](supplemental-evidence-20261129/l2-lightning-bench/l2_3_summary.json)
+- **前置深度调研报告**：[Agent Lightning 源码调研笔记](agent-lightning-research-notes.md)

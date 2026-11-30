@@ -38,7 +38,7 @@
 <text x="586" y="191.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">保存采样概率（old_log_prob）的原因</text>
 <text x="586" y="215.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">旧轨迹由更早版本模型生成，与当前模型输出习惯不同（</text>
 <text x="586" y="230.39999999999998" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">离策略数据）。参数更新时须对比当前与当年采样模型的</text>
-<text x="586" y="245.04" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">概率差异，控制更新幅度、防止过时样本带偏。</text>
+<text x="586" y="245.04" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">概率差异，控制更新幅度、避免过时样本引入偏差。</text>
 <rect x="572" y="340" width="340" height="158" rx="6" fill="#FFFFFF" stroke="#D6DEE3" stroke-width=".7"/>
 <text x="586" y="365.7" font-family="Microsoft YaHei" font-size="15" font-weight="700" fill="#55768A">多条历史中筛选单条（低熵优先）</text>
 <text x="586" y="389.76" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#263747">每道经验题在池中保存多条不同成功轨迹（记为 R 条，默</text>

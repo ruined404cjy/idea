@@ -190,18 +190,26 @@ def render(c,s):
         c.page_number();return
     c.header()
     if k=='overview_contract':
-        for i,(a,b) in enumerate([('执行采集','模型调用 / 工具 / 环境'),('字段整理','结构化字段与版本绑定'),('多类消费','SFT / RL / 重评分')]):
-            yy=166+i*64;c.box(48,yy,420,52,WHITE)
-            txt(c,62,yy+8,122,a,16,True,TEAL);txt(c,195,yy+10,256,b,13)
-            if i<2:c.line(257,yy+53,257,yy+62,TEAL,1.2,True)
-        prose(c,58,365,400,['① 任务 / 尝试标识','② token / 掩码 / 编码版本','③ 采样策略版本与旧生成概率','④ 评分器与数据集快照'],13,gap=7)
-        cards=[('ExGRPO 容量与刷盘停顿','100k@64K 全池 pickle 同步 fsync 340.8 s（占 78%）；同进程重载双份驻留 104.3 GiB。',BLUE),
-               ('PG 检查点转移与读放大','PG 日常提交使检查点提速 184.5×；每步读 256 条解码 1.86 s，ARM 解码占 69.9%。',TEAL),
-               ('TOAST 缓存与恢复计划','长轨迹外存 TOAST 占 97.8%；主键索引子查询解统计陈旧，恢复提速 20.1× 且免表锁。',AMBER),
-               ('Lightning 多轮前缀存储','SWE-smith 每轮重传致 95.21% 重复前缀；前缀分块+目录写 50.7×、空间降 25.4×。',TEAL)]
-        for i,(a,b,col) in enumerate(cards):
-            yy=166+i*82;c.box(490,yy,422,73,WHITE);c.box(490,yy,4,73,col,None,0)
-            txt(c,505,yy+8,390,a,14.5,True,col);txt(c,505,yy+33,390,b,11.5)
+        panel(c,48,166,442,332,'讨论对象与问题来源',WHITE)
+        left_items=[
+            ('01 执行轨迹（Trace）','模型完成数学推理或代码修复任务时留下的完整交互记录，包括输入题目、推理过程、多轮工具调用、环境返回与结果得分。',BLUE),
+            ('02 轨迹保存与复用需求','生成长多轮轨迹消耗大量推理算力；保存历史成功轨迹可用于强化学习复用（如 ExGRPO），也可支持监督微调、失败分析与重评分。',TEAL),
+            ('03 数据库与系统管理问题','多轮轨迹单条体积远超短文本，长期累积后引发内存容量、检查点保存停顿、每步读取放大、故障恢复与跨运行共享等问题。',AMBER)]
+        for i,(head,body,col) in enumerate(left_items):
+            yy=204+i*96
+            c.box(62,yy,414,86,BG if i!=1 else GREEN,None,5);c.box(62,yy,4,86,col,None,0)
+            txt(c,76,yy+7,390,head,13.5,True,col)
+            txt(c,76,yy+30,390,body,11.5)
+        panel(c,510,166,402,332,'汇报结构与研究主线',WHITE)
+        right_items=[
+            ('第一部分 · 原理与数据形态','介绍强化学习基本循环、GRPO 与 ExGRPO 工作流程，并剖析真实多轮编码轨迹的字段构成与前缀增长特征。',BLUE),
+            ('第二部分 · ExGRPO 存储实测','以 ExGRPO 历史经验池为对象，对照全内存文件与 PostgreSQL，测量容量、刷盘停顿、每步读取、恢复与并发。',TEAL),
+            ('第三部分 · Agent Lightning 与存储方案','剖析跨框架后训练中间件 Agent Lightning 的两代实现，对比原生数据库与“目录 + 前缀列存”方案的实测表现。',TEAL)]
+        for i,(head,body,col) in enumerate(right_items):
+            yy=204+i*96
+            c.box(524,yy,374,86,WHITE,BORDER,5);c.box(524,yy,4,86,col,None,0)
+            txt(c,538,yy+7,350,head,13.5,True,col)
+            txt(c,538,yy+30,350,body,11.5)
     elif k=='rl_loop':
         steps=[('01 抽取题目','从题库取出一批\n数学或代码任务',BLUE),
                ('02 模型作答','每题独立生成\n多条候选过程',TEAL),
@@ -252,7 +260,7 @@ def render(c,s):
             ['额外保存','仅当前批生成内容\n与即时得分','完整历史文本 + 当年采样时的\n逐词元概率（old_log_prob）']],
             [92,174,238],75,11.5)
         panel(c,572,166,340,158,'保存采样概率（old_log_prob）的原因',GREEN)
-        txt(c,586,204,312,'旧轨迹由更早版本模型生成，与当前模型输出习惯不同（离策略数据）。参数更新时须对比当前与当年采样模型的概率差异，控制更新幅度、防止过时样本带偏。',12)
+        txt(c,586,204,312,'旧轨迹由更早版本模型生成，与当前模型输出习惯不同（离策略数据）。参数更新时须对比当前与当年采样模型的概率差异，控制更新幅度、避免过时样本引入偏差。',12)
         panel(c,572,340,340,158,'多条历史中筛选单条（低熵优先）',WHITE)
         txt(c,586,378,312,'每道经验题在池中保存多条不同成功轨迹（记为 R 条，默认 R=4）。每轮先读出该题全部 R 条历史，用当前模型评估不确定度（熵），选当前模型最有把握（低熵）的 1 条混入本批。',12)
     elif k=='exgrpo_workflow':
@@ -531,7 +539,7 @@ def main():
     # 与只读验证器保持逐字兼容；附录证据沿用 evidence 路径，新增 JSON 由 SOURCES 定位。
     script.append('\n---\n\n'+supplement.replace('# 备问与参数','# 补充与备问',1).replace('](../evidence/','](evidence/'))
     (ROOT/'逐页讲稿.md').write_text('\n'.join(script));(ROOT/'来源与证据.md').write_text('\n'.join(mapping))
-    segments=[(1,2,'问题边界与数据契约',60),(3,7,'RL 流程、GRPO、ExGRPO 原理与规模对照',230),
+    segments=[(1,2,'研究背景与汇报范围',60),(3,7,'RL 流程、GRPO、ExGRPO 原理与规模对照',230),
         (8,8,'真实多轮轨迹字段与前缀写放大实例',55),(9,11,'长轨迹负载、ARM 规模与 PG 检查点',150),
         (12,14,'PG 读取、受限内存、恢复修复与并发',160),(15,17,'Lightning 源码、Mongo 实证与三方案对照',175),
         (18,19,'统一数据架构、系统分工与收尾',70)]

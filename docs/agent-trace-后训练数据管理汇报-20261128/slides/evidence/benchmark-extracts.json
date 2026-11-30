@@ -1,6 +1,6 @@
 {
   "scope": "留存结果的只读摘录；未重新运行实验",
-  "base": "../../../../.claude/worktrees/exgrpo-pg-20261124",
+  "base": "../../../../internal-worktrees/exgrpo-pg-20261124",
   "concurrency": [
     {
       "file": "research/exgrpo-pg-migration-20261124/results/raw/e4/e4_conc_p1__postgres__rep1.json",

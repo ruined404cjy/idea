@@ -2,7 +2,7 @@
   "status": "PASS",
   "mode": "content",
   "pages": 19,
-  "native_shapes": 852,
+  "native_shapes": 849,
   "notes_match": true,
   "content_status": "PASS",
   "source_status": "NOT_REQUIRED",
@@ -37,9 +37,9 @@
   "export": "LibreOffice 7.3.7.2；实际PPTX转PDF",
   "powerpoint_live_playback_tested": false,
   "sha256": {
-    "Agent-Trace-轨迹复用与数据管理-20261128.pptx": "b57b173e01ceca92abeedb17223f60c007895f6c0a15852218e99a3abb927ca7",
-    "Agent-Trace-轨迹复用与数据管理-20261128.pdf": "5152bfa80389a81a3978d6771872bfd5a7618b46777f97ab078b8cd8e50a519c",
-    "逐页讲稿.md": "90d69de8b41ff67eb48cce5f3acdc0e5832bb4456364d0a3ee0a15b955f6caed"
+    "Agent-Trace-轨迹复用与数据管理-20261128.pptx": "bc5beb9e53f5e3b2af5abdeb2d8377c525b543c2a53c91fded59665f8c51320a",
+    "Agent-Trace-轨迹复用与数据管理-20261128.pdf": "d25a1a19b176b97098481831f008ca1ec85c09c59e763cc28e73441f2ad67d48",
+    "逐页讲稿.md": "efb84d5aac62fcbe2b05aad10905a4e746eaf94999c4ec05352d9cf1dad33597"
   },
   "content_errors": [],
   "note_errors": [],
