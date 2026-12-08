@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="528" viewBox="0 0 1040 528">
+  <defs>
+    <style>
+      .bg { fill: #F5F7F8; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #263747; }
+      .subtitle { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #596B79; }
+      .zone { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #596B79; }
+      .node-title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #263747; }
+      .node-body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12.5px; fill: #3E5263; }
+      .edge-label { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .badge { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; font-weight: 700; }
+      .pill-title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; font-weight: 700; fill: #263747; }
+      .pill-sub { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 11.5px; fill: #596B79; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#55768A"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#397E76"/>
+    </marker>
+    <marker id="arrow-bronze" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A1835D"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1040" height="528" rx="10"/>
+
+  <!-- 标题与副标题 -->
+  <text class="title" x="32" y="38">Trace 统一存储与经验辅助决策闭环</text>
+  <text class="subtitle" x="32" y="60">底层以数据库统一承载执行过程，上层将历史实时加工为决策提示与可溯源记忆，持续驱动下一次行动</text>
+
+  <!-- 上层容器：在线交互与经验闭环 -->
+  <rect x="32" y="80" width="976" height="278" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1.2"/>
+  <text class="zone" x="48" y="103">上层 · 在线决策与经验闭环（兼容上游 VISTA 交互接口）</text>
+
+  <!-- 顶层回流箭头：④ 执行新动作 -> ① 环境观测与历史 -->
+  <path d="M894 148 V122 H155 V146" fill="none" stroke="#55768A" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="424" y="110" width="196" height="22" rx="4" fill="#FFFFFF"/>
+  <text class="edge-label" x="522" y="125" text-anchor="middle">新观测回流，进入下一回合</text>
+
+  <!-- 主流程四节点（y=148..236，高 88） -->
+  <!-- 节点 1 -->
+  <rect x="52" y="148" width="206" height="88" rx="8" fill="#E7EEF2" stroke="#55768A" stroke-width="1.4"/>
+  <text class="node-title" x="155" y="176" text-anchor="middle">1. 环境观测与历史</text>
+  <text class="node-body" x="155" y="199" text-anchor="middle">无损 64×64 像素帧</text>
+  <text class="node-body" x="155" y="219" text-anchor="middle">整局动作与尝试结局</text>
+
+  <!-- 箭头 1 -> 2 -->
+  <path d="M258 192 H295" fill="none" stroke="#397E76" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- 节点 2：11 项经验辅助 -->
+  <rect x="298" y="148" width="216" height="88" rx="8" fill="#EAF2EE" stroke="#397E76" stroke-width="1.6"/>
+  <text class="node-title" x="406" y="176" text-anchor="middle">2. 11 项经验辅助</text>
+  <text class="node-body" x="406" y="199" text-anchor="middle">观测解码：前后变化与坐标</text>
+  <text class="node-body" x="406" y="219" text-anchor="middle">历史检索：相似局面与统计</text>
+
+  <!-- 箭头 2 -> 3 -->
+  <path d="M514 192 H551" fill="none" stroke="#397E76" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- 节点 3：模型推理与规划 -->
+  <rect x="554" y="148" width="206" height="88" rx="8" fill="#F3EFF8" stroke="#7E709B" stroke-width="1.4"/>
+  <text class="node-title" x="657" y="176" text-anchor="middle">3. 模型推理与判断</text>
+  <text class="node-body" x="657" y="199" text-anchor="middle">上游 9 行极简提示</text>
+  <text class="node-body" x="657" y="219" text-anchor="middle">引用证据、验证或修正规则</text>
+
+  <!-- 箭头 3 -> 4 -->
+  <path d="M760 192 H797" fill="none" stroke="#55768A" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- 节点 4：执行新动作 -->
+  <rect x="800" y="148" width="188" height="88" rx="8" fill="#E7EEF2" stroke="#55768A" stroke-width="1.4"/>
+  <text class="node-title" x="894" y="176" text-anchor="middle">4. 执行新动作</text>
+  <text class="node-body" x="894" y="199" text-anchor="middle">play / 主动重开</text>
+  <text class="node-body" x="894" y="219" text-anchor="middle">获取新画面与反馈</text>
+
+  <!-- 第二行右侧：可溯源记忆与结构化交接（y=272..340） -->
+  <rect x="554" y="272" width="434" height="68" rx="8" fill="#EAF2EE" stroke="#397E76" stroke-width="1.4"/>
+  <text class="node-title" x="771" y="299" text-anchor="middle">可溯源规则记忆与结构化交接</text>
+  <text class="node-body" x="771" y="322" text-anchor="middle">长期笔记、草稿与机制规则（绑定证据回合号，支持修订撤回与压缩交接）</text>
+
+  <!-- 节点 3 <-> 记忆框 双向箭头 -->
+  <path d="M618 236 V270" fill="none" stroke="#397E76" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text class="edge-label" x="608" y="258" text-anchor="end">提取与修订</text>
+  <path d="M696 272 V238" fill="none" stroke="#397E76" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text class="edge-label" x="706" y="258" text-anchor="start">检索与交接</text>
+
+  <!-- 底层容器：基础设施层 · 统一 Trace 数据库（y=394..502） -->
+  <rect x="32" y="394" width="976" height="108" rx="8" fill="#FFFFFF" stroke="#A1835D" stroke-width="1.6"/>
+  <rect x="32" y="394" width="212" height="108" rx="8" fill="#F2EEE7"/>
+  <rect x="232" y="394" width="12" height="108" fill="#F2EEE7"/>
+  <line x1="244" y1="394" x2="244" y2="502" stroke="#A1835D" stroke-width="1.2"/>
+  <text class="badge" x="48" y="423" fill="#A1835D">底层 · 本地迁移</text>
+  <text class="node-title" x="48" y="449">统一 Trace 存储</text>
+  <text class="pill-sub" x="48" y="473">替代上游散落本地文件</text>
+
+  <!-- 底层三块能力卡片 -->
+  <rect x="266" y="412" width="226" height="72" rx="6" fill="#F8F9FA" stroke="#D6DEE3"/>
+  <text class="pill-title" x="379" y="440" text-anchor="middle">OTel 采集入库 PostgreSQL</text>
+  <text class="pill-sub" x="379" y="463" text-anchor="middle">动作、画面、调用与笔记统一归档</text>
+
+  <rect x="510" y="412" width="226" height="72" rx="6" fill="#F8F9FA" stroke="#D6DEE3"/>
+  <text class="pill-title" x="623" y="440" text-anchor="middle">读屏障保证写后可读</text>
+  <text class="pill-sub" x="623" y="463" text-anchor="middle">按序去重读取，保持原工具契约</text>
+
+  <rect x="754" y="412" width="234" height="72" rx="6" fill="#F2EEE7" stroke="#A1835D"/>
+  <text class="pill-title" x="871" y="440" text-anchor="middle">已确认前缀断点恢复</text>
+  <text class="pill-sub" x="871" y="463" text-anchor="middle">中断后重放校验，精准续跑新会话</text>
+
+  <!-- 上下层连接箭头（贯穿 y=236..394，无交叉） -->
+  <!-- 1. 节点 1 写入底层 -->
+  <path d="M116 236 V392" fill="none" stroke="#A1835D" stroke-width="1.8" marker-end="url(#arrow-bronze)"/>
+  <text class="edge-label" x="108" y="302" text-anchor="end">实时写入</text>
+  <text class="edge-label" x="108" y="319" text-anchor="end">帧与动作</text>
+
+  <!-- 2. 底层回读给节点 1 -->
+  <path d="M194 394 V238" fill="none" stroke="#55768A" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="edge-label" x="204" y="302" text-anchor="start">按需回查</text>
+  <text class="edge-label" x="204" y="319" text-anchor="start">历史原貌</text>
+
+  <!-- 3. 底层向经验辅助提供检索数据源 -->
+  <path d="M406 394 V238" fill="none" stroke="#397E76" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text class="edge-label" x="416" y="302" text-anchor="start">检索相似局面</text>
+  <text class="edge-label" x="416" y="319" text-anchor="start">与尝试统计</text>
+
+  <!-- 4. 记忆层 <-> 底层版本归档与恢复 -->
+  <path d="M735 340 V392" fill="none" stroke="#A1835D" stroke-width="1.8" marker-end="url(#arrow-bronze)"/>
+  <text class="edge-label" x="725" y="379" text-anchor="end">版本留存</text>
+  <path d="M807 394 V342" fill="none" stroke="#55768A" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <text class="edge-label" x="817" y="379" text-anchor="start">断点恢复</text>
+</svg>

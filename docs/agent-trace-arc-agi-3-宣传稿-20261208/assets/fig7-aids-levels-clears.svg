@@ -10,58 +10,58 @@
       .val-base { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; font-weight: 600; fill: #596B79; }
       .val-lift { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #2B6961; }
       .model { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13.5px; font-weight: 700; fill: #263747; }
-      .scope { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .scope { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; font-weight: 600; fill: #2B6961; }
     </style>
   </defs>
 
   <rect class="bg" x="0" y="0" width="900" height="440" rx="10"/>
 
   <!-- 标题与图例 -->
-  <text class="title" x="28" y="38">公开 25 游戏全集：VISTA Trace vs 叠加 11 项经验辅助</text>
+  <text class="title" x="28" y="38">公开 25 游戏全集：叠加经验辅助前后的过关与通关对比</text>
 
   <rect x="28" y="54" width="14" height="14" rx="2" fill="#55768A"/>
   <text class="legend" x="48" y="66">VISTA Trace</text>
   <rect x="152" y="54" width="14" height="14" rx="2" fill="#397E76"/>
-  <text class="legend" x="172" y="66">VISTA Trace + 11 aids</text>
-  <text class="unit" x="872" y="66" text-anchor="end">两板均为全部 25 个公开游戏统计（按真实比例绘制）</text>
+  <text class="legend" x="172" y="66">VISTA Trace + 11 项经验辅助</text>
+  <text class="unit" x="872" y="66" text-anchor="end">两板均为 25 游戏全集统计（2,000 动作预算）</text>
 
-  <!-- 左面板：25 游戏平均 RHAE (0-100, y=340..150, 1 pt = 1.9 px) -->
+  <!-- 左面板：通过关卡数 (0..183, y=340..150, 1 level = 1.0383 px) -->
   <rect x="28" y="84" width="412" height="328" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1"/>
-  <text class="panel-title" x="48" y="114">25 游戏平均 RHAE 得分（满分 100）</text>
+  <text class="panel-title" x="48" y="114">累计通过关卡数（共 183 关）</text>
 
-  <line x1="86" y1="150" x2="414" y2="150" stroke="#E8EEF1" stroke-width="1"/>
-  <line x1="86" y1="197.5" x2="414" y2="197.5" stroke="#E8EEF1" stroke-width="1"/>
-  <line x1="86" y1="245" x2="414" y2="245" stroke="#E8EEF1" stroke-width="1"/>
-  <line x1="86" y1="292.5" x2="414" y2="292.5" stroke="#E8EEF1" stroke-width="1"/>
-  <line x1="86" y1="340" x2="414" y2="340" stroke="#C5D1D9" stroke-width="1.2"/>
+  <line x1="86" y1="150.0" x2="414" y2="150.0" stroke="#CBD5DC" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="86" y1="184.3" x2="414" y2="184.3" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="86" y1="236.2" x2="414" y2="236.2" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="86" y1="288.1" x2="414" y2="288.1" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="86" y1="340.0" x2="414" y2="340.0" stroke="#C5D1D9" stroke-width="1.2"/>
 
-  <text class="axis" x="76" y="154" text-anchor="end">100</text>
-  <text class="axis" x="76" y="201.5" text-anchor="end">75</text>
-  <text class="axis" x="76" y="249" text-anchor="end">50</text>
-  <text class="axis" x="76" y="296.5" text-anchor="end">25</text>
+  <text class="axis" x="76" y="154" text-anchor="end">183</text>
+  <text class="axis" x="76" y="188" text-anchor="end">150</text>
+  <text class="axis" x="76" y="240" text-anchor="end">100</text>
+  <text class="axis" x="76" y="292" text-anchor="end">50</text>
   <text class="axis" x="76" y="344" text-anchor="end">0</text>
 
-  <!-- GPT-6 Luna: 32.39 vs 37.31 -->
-  <rect x="119" y="278.5" width="44" height="61.5" rx="3" fill="#55768A"/>
-  <text class="val-base" x="141" y="270" text-anchor="middle">32.39</text>
-  <rect x="173" y="269.1" width="44" height="70.9" rx="3" fill="#397E76"/>
-  <text class="val-lift" x="195" y="259" text-anchor="middle">37.31</text>
+  <!-- GPT-6 Luna: 108 vs 124 -->
+  <rect x="119" y="227.9" width="44" height="112.1" rx="3" fill="#55768A"/>
+  <text class="val-base" x="141" y="219" text-anchor="middle">108 关</text>
+  <rect x="173" y="211.3" width="44" height="128.7" rx="3" fill="#397E76"/>
+  <text class="val-lift" x="195" y="201" text-anchor="middle">124 关</text>
   <text class="model" x="168" y="368" text-anchor="middle">GPT-6 Luna</text>
-  <text class="scope" x="168" y="388" text-anchor="middle">公开 25 游戏</text>
+  <text class="scope" x="168" y="388" text-anchor="middle">+16 关</text>
 
-  <!-- GLM-5.3-Flash: 34.79 vs 45.63 -->
-  <rect x="283" y="273.9" width="44" height="66.1" rx="3" fill="#55768A"/>
-  <text class="val-base" x="305" y="265" text-anchor="middle">34.79</text>
-  <rect x="337" y="253.3" width="44" height="86.7" rx="3" fill="#397E76"/>
-  <text class="val-lift" x="359" y="243" text-anchor="middle">45.63</text>
+  <!-- GLM-5.3-Flash: 116 vs 133 -->
+  <rect x="283" y="219.6" width="44" height="120.4" rx="3" fill="#55768A"/>
+  <text class="val-base" x="305" y="211" text-anchor="middle">116 关</text>
+  <rect x="337" y="201.9" width="44" height="138.1" rx="3" fill="#397E76"/>
+  <text class="val-lift" x="359" y="192" text-anchor="middle">133 关</text>
   <text class="model" x="332" y="368" text-anchor="middle">GLM-5.3-Flash</text>
-  <text class="scope" x="332" y="388" text-anchor="middle">公开 25 游戏</text>
+  <text class="scope" x="332" y="388" text-anchor="middle">+17 关</text>
 
-  <!-- 右面板：25 游戏通关局数 (0-25, y=340..150, 1 game = 7.6 px) -->
+  <!-- 右面板：通关游戏局数 (0..25, y=340..150, 1 game = 7.6 px) -->
   <rect x="460" y="84" width="412" height="328" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1"/>
-  <text class="panel-title" x="480" y="114">25 游戏通关局数（共 25 局）</text>
+  <text class="panel-title" x="480" y="114">整局通关游戏数（共 25 局）</text>
 
-  <line x1="518" y1="150" x2="846" y2="150" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="518" y1="150" x2="846" y2="150" stroke="#CBD5DC" stroke-width="1" stroke-dasharray="4 3"/>
   <line x1="518" y1="188" x2="846" y2="188" stroke="#E8EEF1" stroke-width="1"/>
   <line x1="518" y1="226" x2="846" y2="226" stroke="#E8EEF1" stroke-width="1"/>
   <line x1="518" y1="264" x2="846" y2="264" stroke="#E8EEF1" stroke-width="1"/>
@@ -81,7 +81,7 @@
   <rect x="605" y="286.8" width="44" height="53.2" rx="3" fill="#397E76"/>
   <text class="val-lift" x="627" y="277" text-anchor="middle">7 局</text>
   <text class="model" x="600" y="368" text-anchor="middle">GPT-6 Luna</text>
-  <text class="scope" x="600" y="388" text-anchor="middle">通过 108 → 124 关</text>
+  <text class="scope" x="600" y="388" text-anchor="middle">+3 局</text>
 
   <!-- GLM-5.3-Flash: 8 vs 11 -->
   <rect x="715" y="279.2" width="44" height="60.8" rx="3" fill="#55768A"/>
@@ -89,5 +89,5 @@
   <rect x="769" y="256.4" width="44" height="83.6" rx="3" fill="#397E76"/>
   <text class="val-lift" x="791" y="246" text-anchor="middle">11 局</text>
   <text class="model" x="764" y="368" text-anchor="middle">GLM-5.3-Flash</text>
-  <text class="scope" x="764" y="388" text-anchor="middle">通过 116 → 133 关</text>
+  <text class="scope" x="764" y="388" text-anchor="middle">+3 局</text>
 </svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="448" viewBox="0 0 900 448">
+  <defs>
+    <style>
+      .bg { fill: #F5F7F8; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #263747; }
+      .legend { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #263747; }
+      .unit { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .axis { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .val-base { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; font-weight: 600; fill: #596B79; }
+      .val-mid { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13.5px; font-weight: 700; fill: #3E5B6E; }
+      .val-lift { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #2B6961; }
+      .model { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 14.5px; font-weight: 700; fill: #263747; }
+      .scope { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="900" height="448" rx="10"/>
+
+  <!-- 标题与图例 -->
+  <text class="title" x="28" y="38">公开 25 游戏全集：平价与国产模型三阶段得分对比</text>
+
+  <rect x="28" y="54" width="14" height="14" rx="2" fill="#A1835D"/>
+  <text class="legend" x="48" y="66">官方 / 论文基线</text>
+  <rect x="172" y="54" width="14" height="14" rx="2" fill="#55768A"/>
+  <text class="legend" x="192" y="66">VISTA Trace</text>
+  <rect x="298" y="54" width="14" height="14" rx="2" fill="#397E76"/>
+  <text class="legend" x="318" y="66">VISTA Trace + 11 项经验辅助</text>
+  <text class="unit" x="872" y="66" text-anchor="end">指标：25 游戏平均 RHAE（满分 100）</text>
+
+  <!-- 绘图卡片 -->
+  <rect x="28" y="84" width="844" height="336" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1"/>
+
+  <!-- 网格线与 Y 轴刻度（y=350 对应 0，y=130 对应 60，1 分 = 3.6667 px） -->
+  <line x1="92" y1="130" x2="832" y2="130" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="92" y1="185" x2="832" y2="185" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="92" y1="240" x2="832" y2="240" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="92" y1="295" x2="832" y2="295" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="92" y1="350" x2="832" y2="350" stroke="#C5D1D9" stroke-width="1.2"/>
+
+  <text class="axis" x="80" y="134" text-anchor="end">60</text>
+  <text class="axis" x="80" y="189" text-anchor="end">45</text>
+  <text class="axis" x="80" y="244" text-anchor="end">30</text>
+  <text class="axis" x="80" y="299" text-anchor="end">15</text>
+  <text class="axis" x="80" y="354" text-anchor="end">0</text>
+
+  <!-- 组 1：GPT-6 Luna (0.31 -> 32.39 -> 37.31) -->
+  <rect x="178" y="348.0" width="56" height="2.0" rx="1" fill="#A1835D"/>
+  <text class="val-base" x="206" y="339" text-anchor="middle">0.31</text>
+
+  <rect x="252" y="231.2" width="56" height="118.8" rx="3" fill="#55768A"/>
+  <text class="val-mid" x="280" y="222" text-anchor="middle">32.39</text>
+
+  <rect x="326" y="213.2" width="56" height="136.8" rx="3" fill="#397E76"/>
+  <text class="val-lift" x="354" y="203" text-anchor="middle">37.31</text>
+
+  <text class="model" x="280" y="379" text-anchor="middle">GPT-6 Luna</text>
+  <text class="scope" x="280" y="399" text-anchor="middle">平价模型 · 本地 2,000 动作预算</text>
+
+  <!-- 组 2：GLM-5.3-Flash (1.89 -> 34.79 -> 45.63) -->
+  <rect x="542" y="343.1" width="56" height="6.9" rx="2" fill="#A1835D"/>
+  <text class="val-base" x="570" y="334" text-anchor="middle">1.89</text>
+
+  <rect x="616" y="222.4" width="56" height="127.6" rx="3" fill="#55768A"/>
+  <text class="val-mid" x="644" y="213" text-anchor="middle">34.79</text>
+
+  <rect x="690" y="182.7" width="56" height="167.3" rx="3" fill="#397E76"/>
+  <text class="val-lift" x="718" y="172" text-anchor="middle">45.63</text>
+
+  <text class="model" x="644" y="379" text-anchor="middle">GLM-5.3-Flash</text>
+  <text class="scope" x="644" y="399" text-anchor="middle">国产平价 · 本地 2,000 动作预算</text>
+</svg>
