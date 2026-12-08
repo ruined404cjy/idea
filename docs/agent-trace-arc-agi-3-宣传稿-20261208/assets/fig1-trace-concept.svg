@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390">
+  <defs>
+    <style>
+      .bg { fill: #F5F7F8; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #263747; }
+      .subtitle { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #596B79; }
+      .card-title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #263747; }
+      .body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #263747; }
+      .muted { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .badge { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; font-weight: 700; }
+      .code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 12px; fill: #263747; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="390" rx="8"/>
+
+  <!-- 标题 -->
+  <text class="title" x="32" y="40">Agent Trace 与对话上下文、State、Memory 的关系</text>
+  <text class="subtitle" x="32" y="62">Trace 完整保留执行过程，支撑运行时组装当前输入、恢复状态以及提炼可核验的长期经验</text>
+
+  <!-- 顶部主横条：Agent Trace -->
+  <rect x="32" y="84" width="896" height="106" rx="8" fill="#FFFFFF"/>
+  <rect x="32" y="84" width="896" height="34" rx="8" fill="#E7EEF2"/>
+  <rect x="32" y="110" width="896" height="8" fill="#E7EEF2"/>
+  <rect x="32" y="84" width="896" height="106" rx="8" fill="none" stroke="#55768A" stroke-width="1.5"/>
+  <text class="card-title" x="48" y="106">Agent Trace（全过程执行记录 · 按运行与调用树持续追加）</text>
+  <rect x="780" y="90" width="132" height="22" rx="4" fill="#FFFFFF" stroke="#55768A" stroke-width="1"/>
+  <text class="badge" x="846" y="105" text-anchor="middle" fill="#55768A">唯一事实过程源</text>
+
+  <!-- Trace 内部四个 span 节点 -->
+  <rect x="52" y="132" width="186" height="44" rx="6" fill="#F5F7F8" stroke="#55768A" stroke-width="1"/>
+  <text class="body" x="145" y="151" text-anchor="middle" font-weight="700">1. 模型推理与决策</text>
+  <text class="muted" x="145" y="169" text-anchor="middle">输入、输出、耗时与状态</text>
+
+  <rect x="242" y="153" width="26" height="2.5" fill="#55768A"/>
+  <polygon points="266,148 275,154.25 266,160.5" fill="#55768A"/>
+
+  <rect x="278" y="132" width="186" height="44" rx="6" fill="#F5F7F8" stroke="#55768A" stroke-width="1"/>
+  <text class="body" x="371" y="151" text-anchor="middle" font-weight="700">2. 工具调用与动作</text>
+  <text class="muted" x="371" y="169" text-anchor="middle">按键、点击、参数与调用 ID</text>
+
+  <rect x="468" y="153" width="26" height="2.5" fill="#55768A"/>
+  <polygon points="492,148 501,154.25 492,160.5" fill="#55768A"/>
+
+  <rect x="504" y="132" width="186" height="44" rx="6" fill="#F5F7F8" stroke="#55768A" stroke-width="1"/>
+  <text class="body" x="597" y="151" text-anchor="middle" font-weight="700">3. 环境反馈与观测</text>
+  <text class="muted" x="597" y="169" text-anchor="middle">无损画面帧、状态变化与报错</text>
+
+  <rect x="694" y="153" width="26" height="2.5" fill="#55768A"/>
+  <polygon points="718,148 727,154.25 718,160.5" fill="#55768A"/>
+
+  <rect x="730" y="132" width="178" height="44" rx="6" fill="#EAF2EE" stroke="#397E76" stroke-width="1"/>
+  <text class="body" x="819" y="151" text-anchor="middle" font-weight="700">4. 笔记版本与结局</text>
+  <text class="muted" x="819" y="169" text-anchor="middle">尝试成败、版本序号与审计</text>
+
+  <!-- 三条向下连接箭头 -->
+  <rect x="172" y="190" width="2.5" height="32" fill="#55768A"/>
+  <polygon points="167,220 173.25,229 179.5,220" fill="#55768A"/>
+  <text class="muted" x="184" y="213">按需组装与输入还原</text>
+
+  <rect x="479" y="190" width="2.5" height="32" fill="#A1835D"/>
+  <polygon points="474,220 480.25,229 486.5,220" fill="#A1835D"/>
+  <text class="muted" x="491" y="213">顺序重放与断点恢复</text>
+
+  <rect x="785" y="190" width="2.5" height="32" fill="#397E76"/>
+  <polygon points="780,220 786.25,229 792.5,220" fill="#397E76"/>
+  <text class="muted" x="797" y="213">证据检索与规则提炼</text>
+
+  <!-- 底部三张对比卡片 -->
+  <!-- 卡片 1：对话上下文 -->
+  <rect x="32" y="232" width="282" height="120" rx="8" fill="#FFFFFF"/>
+  <rect x="32" y="232" width="282" height="32" rx="8" fill="#E7EEF2"/>
+  <rect x="32" y="256" width="282" height="8" fill="#E7EEF2"/>
+  <rect x="32" y="232" width="282" height="120" rx="8" fill="none" stroke="#55768A" stroke-width="1.2"/>
+  <text class="card-title" x="48" y="253">对话上下文（Chat）</text>
+  <text class="body" x="48" y="286">• 当次模型调用实际看到的窗口</text>
+  <text class="body" x="48" y="309">• 长任务中会被裁剪、压缩或重置</text>
+  <text class="muted" x="48" y="335">局限：压缩后易丢失早期视觉与失败细节</text>
+
+  <!-- 卡片 2：当前状态 -->
+  <rect x="339" y="232" width="282" height="120" rx="8" fill="#FFFFFF"/>
+  <rect x="339" y="232" width="282" height="32" rx="8" fill="#F2EEE7"/>
+  <rect x="339" y="256" width="282" height="8" fill="#F2EEE7"/>
+  <rect x="339" y="232" width="282" height="120" rx="8" fill="none" stroke="#A1835D" stroke-width="1.2"/>
+  <text class="card-title" x="355" y="253">当前状态（State）</text>
+  <text class="body" x="355" y="286">• 某一执行时刻的进度、变量与草稿</text>
+  <text class="body" x="355" y="309">• 随步骤覆盖更新（如 WORKING）</text>
+  <text class="muted" x="355" y="335">作用：支撑会话交接与从断点续跑</text>
+
+  <!-- 卡片 3：经验记忆 -->
+  <rect x="646" y="232" width="282" height="120" rx="8" fill="#FFFFFF"/>
+  <rect x="646" y="232" width="282" height="32" rx="8" fill="#EAF2EE"/>
+  <rect x="646" y="256" width="282" height="8" fill="#EAF2EE"/>
+  <rect x="646" y="232" width="282" height="120" rx="8" fill="none" stroke="#397E76" stroke-width="1.2"/>
+  <text class="card-title" x="662" y="253">经验记忆（Memory）</text>
+  <text class="body" x="662" y="286">• 跨关卡、跨任务复用的规律与事实</text>
+  <text class="body" x="662" y="309">• 如 GUIDE 与带证据回合的规则条目</text>
+  <text class="muted" x="662" y="335">关键：需关联 Trace 证据，支持修订与撤回</text>
+
+  <text class="muted" x="32" y="374">类比数据库概念：对话上下文对应单次查询结果，State 对应当前数据状态，Memory 对应派生视图，Trace 对应持续追加的执行日志。</text>
+</svg>

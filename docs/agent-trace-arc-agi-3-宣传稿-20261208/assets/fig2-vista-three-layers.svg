@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+  <defs>
+    <style>
+      .bg { fill: #F5F7F8; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #263747; }
+      .subtitle { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #596B79; }
+      .layer-title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #263747; }
+      .body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #263747; }
+      .muted { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .badge { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; font-weight: 700; }
+      .pill { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #263747; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="430" rx="8"/>
+
+  <text class="title" x="32" y="40">从上游 VISTA 到 Trace 统一存储与 11 项经验辅助</text>
+  <text class="subtitle" x="32" y="62">三层能力逐级递进：先以极简无损存储释放模型基础推理，再通过 Trace 统一管理与主动经验辅助进一步提效</text>
+
+  <!-- 第一层：上游 VISTA -->
+  <rect x="32" y="84" width="896" height="92" rx="8" fill="#FFFFFF" stroke="#55768A" stroke-width="1.4"/>
+  <rect x="32" y="84" width="188" height="92" rx="8" fill="#E7EEF2"/>
+  <rect x="208" y="84" width="12" height="92" fill="#E7EEF2"/>
+  <line x1="220" y1="84" x2="220" y2="176" stroke="#55768A" stroke-width="1"/>
+  <text class="badge" x="48" y="112" fill="#55768A">第一层 · 上游框架</text>
+  <text class="layer-title" x="48" y="136">VISTA 极简存储</text>
+  <text class="muted" x="48" y="158">9 行提示 · 无游戏策略</text>
+
+  <text class="body" x="240" y="112" font-weight="700">核心机制：无损保存每帧画面与整局动作，搭配两份纯文本笔记与 8 个读写工具</text>
+  <rect x="240" y="124" width="150" height="36" rx="5" fill="#F5F7F8" stroke="#D6DEE3"/>
+  <text class="pill" x="315" y="146" text-anchor="middle">play / inspect / 读像素</text>
+  <rect x="402" y="124" width="146" height="36" rx="5" fill="#F5F7F8" stroke="#D6DEE3"/>
+  <text class="pill" x="475" y="146" text-anchor="middle">history 按回合回查</text>
+  <rect x="560" y="124" width="170" height="36" rx="5" fill="#F5F7F8" stroke="#D6DEE3"/>
+  <text class="pill" x="645" y="146" text-anchor="middle">GUIDE + WORKING 笔记</text>
+  <rect x="742" y="124" width="170" height="36" rx="5" fill="#E7EEF2" stroke="#55768A"/>
+  <text class="pill" x="827" y="146" text-anchor="middle" font-weight="700">跨越上下文压缩限制</text>
+
+  <!-- 向下箭头 1 -> 2 -->
+  <rect x="479" y="176" width="2.5" height="16" fill="#55768A"/>
+  <polygon points="474,190 480.25,198 486.5,190" fill="#55768A"/>
+
+  <!-- 第二层：本地 Trace 迁移 -->
+  <rect x="32" y="200" width="896" height="92" rx="8" fill="#FFFFFF" stroke="#A1835D" stroke-width="1.4"/>
+  <rect x="32" y="200" width="188" height="92" rx="8" fill="#F2EEE7"/>
+  <rect x="208" y="200" width="12" height="92" fill="#F2EEE7"/>
+  <line x1="220" y1="200" x2="220" y2="292" stroke="#A1835D" stroke-width="1"/>
+  <text class="badge" x="48" y="228" fill="#A1835D">第二层 · 本地扩展</text>
+  <text class="layer-title" x="48" y="252">Trace 统一存储</text>
+  <text class="muted" x="48" y="274">文件 → PostgreSQL</text>
+
+  <text class="body" x="240" y="228" font-weight="700">核心机制：动作、画面、模型调用与笔记版本统一写入数据库，接口契约不变</text>
+  <rect x="240" y="240" width="150" height="36" rx="5" fill="#F5F7F8" stroke="#D6DEE3"/>
+  <text class="pill" x="315" y="262" text-anchor="middle">OTel 采集入库 events</text>
+  <rect x="402" y="240" width="146" height="36" rx="5" fill="#F5F7F8" stroke="#D6DEE3"/>
+  <text class="pill" x="475" y="262" text-anchor="middle">读屏障保证写后可读</text>
+  <rect x="560" y="240" width="170" height="36" rx="5" fill="#F5F7F8" stroke="#D6DEE3"/>
+  <text class="pill" x="645" y="262" text-anchor="middle">已确认前缀断点恢复</text>
+  <rect x="742" y="240" width="170" height="36" rx="5" fill="#F2EEE7" stroke="#A1835D"/>
+  <text class="pill" x="827" y="262" text-anchor="middle" font-weight="700">735 次调用逐字节一致</text>
+
+  <!-- 向下箭头 2 -> 3 -->
+  <rect x="479" y="292" width="2.5" height="16" fill="#397E76"/>
+  <polygon points="474,306 480.25,314 486.5,306" fill="#397E76"/>
+
+  <!-- 第三层：11 项经验辅助 -->
+  <rect x="32" y="316" width="896" height="92" rx="8" fill="#FFFFFF" stroke="#397E76" stroke-width="1.6"/>
+  <rect x="32" y="316" width="188" height="92" rx="8" fill="#EAF2EE"/>
+  <rect x="208" y="316" width="12" height="92" fill="#EAF2EE"/>
+  <line x1="220" y1="316" x2="220" y2="408" stroke="#397E76" stroke-width="1"/>
+  <text class="badge" x="48" y="344" fill="#397E76">第三层 · 主动复用</text>
+  <text class="layer-title" x="48" y="368">11 项经验辅助</text>
+  <text class="muted" x="48" y="390">历史直接进入决策</text>
+
+  <text class="body" x="240" y="344" font-weight="700">核心机制：将可见历史整理为四类决策提示，显著放大平价与国产模型推理表现</text>
+  <rect x="240" y="356" width="160" height="36" rx="5" fill="#EAF2EE" stroke="#397E76"/>
+  <text class="pill" x="320" y="378" text-anchor="middle">观测解码：diff / 坐标</text>
+  <rect x="412" y="356" width="166" height="36" rx="5" fill="#EAF2EE" stroke="#397E76"/>
+  <text class="pill" x="495" y="378" text-anchor="middle">历史检索：repeat / 统计</text>
+  <rect x="590" y="356" width="162" height="36" rx="5" fill="#EAF2EE" stroke="#397E76"/>
+  <text class="pill" x="671" y="378" text-anchor="middle">可溯源规则与交接</text>
+  <rect x="764" y="356" width="148" height="36" rx="5" fill="#EAF2EE" stroke="#397E76"/>
+  <text class="pill" x="838" y="378" text-anchor="middle">停滞提醒与主动重开</text>
+</svg>

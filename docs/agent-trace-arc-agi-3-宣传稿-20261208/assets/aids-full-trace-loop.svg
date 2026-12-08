@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="440" viewBox="0 0 1260 440" role="img" aria-labelledby="title desc">
+<title id="title">trace 经验进入下一次行动</title>
+<desc id="desc">执行记录经检索和统计进入模型判断；模型提取规则并保存记忆，记忆与文档版本由 trace 支持恢复。新动作产生后续执行记录。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#25364a} .small{font-size:14px}.label{font-size:16px}.heading{font-size:20px;font-weight:700}</style>
+<rect width="1260" height="440" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d7087"/></marker></defs>
+<text x="40" y="35" class="heading">从执行 trace 到经验提示、记忆与行动</text>
+<rect x="35" y="82" width="260" height="115" rx="9" fill="#eef3fb" stroke="#a2b3c7"/>
+<text x="165.0" y="112" text-anchor="middle" class="heading">执行记录 trace</text>
+<text x="165.0" y="140" text-anchor="middle" class="small">动作、前后观测、尝试结局</text>
+<text x="165.0" y="164" text-anchor="middle" class="small">工具返回与笔记写入</text>
+<rect x="345" y="82" width="260" height="115" rx="9" fill="#eef8f2" stroke="#a2b3c7"/>
+<text x="475.0" y="112" text-anchor="middle" class="heading">检索与统计</text>
+<text x="475.0" y="140" text-anchor="middle" class="small">repeat、attempt、coverage</text>
+<text x="475.0" y="164" text-anchor="middle" class="small">已试方案、结果与候选条件</text>
+<rect x="655" y="82" width="250" height="115" rx="9" fill="#f5f1fc" stroke="#a2b3c7"/>
+<text x="780.0" y="112" text-anchor="middle" class="heading">模型判断</text>
+<text x="780.0" y="140" text-anchor="middle" class="small">引用历史、验证或修正规则</text>
+<text x="780.0" y="164" text-anchor="middle" class="small">形成当前计划</text>
+<rect x="955" y="82" width="270" height="115" rx="9" fill="#eef3fb" stroke="#a2b3c7"/>
+<text x="1090.0" y="112" text-anchor="middle" class="heading">下一次行动</text>
+<text x="1090.0" y="140" text-anchor="middle" class="small">选择未试出口或满足成功条件</text>
+<text x="1090.0" y="164" text-anchor="middle" class="small">执行后观察新的结果</text>
+<rect x="80" y="285" width="400" height="90" rx="9" fill="#f3f5f8" stroke="#a2b3c7"/>
+<text x="280.0" y="315" text-anchor="middle" class="heading">持久 trace 与文档版本</text>
+<text x="280.0" y="343" text-anchor="middle" class="small">中断恢复、动作回放、证据追溯</text>
+<rect x="650" y="285" width="435" height="90" rx="9" fill="#eef8f2" stroke="#a2b3c7"/>
+<text x="867.5" y="315" text-anchor="middle" class="heading">可修订的经验记忆</text>
+<text x="867.5" y="343" text-anchor="middle" class="small">mechanisms、GUIDE、WORKING、handoff</text>
+<path d="M295 139 H345" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M605 139 H655" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M905 139 H955" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M160 197 V285" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M780 197 V285" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M480 330 H650" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1085 285 V245 H870 V197" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1090 82 V58 H160 V82" fill="none" stroke="#5d7087" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="560" y="318" text-anchor="middle" class="small">版本恢复</text>
+<text x="793" y="239" class="small">提取、修订</text>
+<text x="1000" y="235" class="small">检索、交接</text>
+<text x="40" y="416" class="small">范围：同一局及续跑链中的跨尝试、跨关卡、跨会话经验复用。</text>
+</svg>

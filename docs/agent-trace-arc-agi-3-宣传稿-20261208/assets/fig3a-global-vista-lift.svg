@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+  <defs>
+    <style>
+      .bg { fill: #F5F7F8; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 700; fill: #263747; }
+      .legend { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; fill: #263747; }
+      .unit { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .axis { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+      .val-base { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; font-weight: 600; fill: #596B79; }
+      .val-lift { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 15px; font-weight: 700; fill: #263747; }
+      .model { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13.5px; font-weight: 700; fill: #263747; }
+      .scope { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 12px; fill: #596B79; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="900" height="440" rx="10"/>
+
+  <!-- 标题与图例 -->
+  <text class="title" x="28" y="38">公开 25 游戏全集：无工具基线 vs VISTA / Trace</text>
+
+  <rect x="28" y="54" width="14" height="14" rx="2" fill="#A1835D"/>
+  <text class="legend" x="48" y="66">无工具 / 最小基线</text>
+  <rect x="184" y="54" width="14" height="14" rx="2" fill="#55768A"/>
+  <text class="legend" x="204" y="66">VISTA / Trace</text>
+  <text class="unit" x="872" y="66" text-anchor="end">指标：25 游戏平均 RHAE（满分 100，按真实比例绘制）</text>
+
+  <!-- 绘图卡片 -->
+  <rect x="28" y="84" width="844" height="328" rx="8" fill="#FFFFFF" stroke="#D6DEE3" stroke-width="1"/>
+
+  <!-- 网格线与 Y 轴刻度（y=340 对应 0，y=140 对应 100，1 分 = 2.0 px） -->
+  <line x1="90" y1="140" x2="834" y2="140" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="90" y1="190" x2="834" y2="190" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="90" y1="240" x2="834" y2="240" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="90" y1="290" x2="834" y2="290" stroke="#E8EEF1" stroke-width="1"/>
+  <line x1="90" y1="340" x2="834" y2="340" stroke="#C5D1D9" stroke-width="1.2"/>
+
+  <text class="axis" x="78" y="144" text-anchor="end">100</text>
+  <text class="axis" x="78" y="194" text-anchor="end">75</text>
+  <text class="axis" x="78" y="244" text-anchor="end">50</text>
+  <text class="axis" x="78" y="294" text-anchor="end">25</text>
+  <text class="axis" x="78" y="344" text-anchor="end">0</text>
+
+  <!-- 组 1：Claude Opus 5.0 (40.68 vs 100.00) -->
+  <rect x="132" y="258.6" width="46" height="81.4" rx="3" fill="#A1835D"/>
+  <text class="val-base" x="155" y="250" text-anchor="middle">40.68</text>
+  <rect x="188" y="140" width="46" height="200" rx="3" fill="#55768A"/>
+  <text class="val-lift" x="211" y="130" text-anchor="middle">100.00</text>
+  <text class="model" x="183" y="368" text-anchor="middle">Claude Opus 5.0</text>
+  <text class="scope" x="183" y="388" text-anchor="middle">旗舰模型 · 上游论文</text>
+
+  <!-- 组 2：GPT-5.6 Sol (13.33 vs 99.00) -->
+  <rect x="318" y="313.3" width="46" height="26.7" rx="3" fill="#A1835D"/>
+  <text class="val-base" x="341" y="305" text-anchor="middle">13.33</text>
+  <rect x="374" y="142" width="46" height="198" rx="3" fill="#55768A"/>
+  <text class="val-lift" x="397" y="132" text-anchor="middle">99.00</text>
+  <text class="model" x="369" y="368" text-anchor="middle">GPT-5.6 Sol</text>
+  <text class="scope" x="369" y="388" text-anchor="middle">旗舰模型 · 上游论文</text>
+
+  <!-- 组 3：GPT-6 Luna (0.31 vs 32.39) -->
+  <rect x="504" y="338" width="46" height="2" rx="1" fill="#A1835D"/>
+  <text class="val-base" x="527" y="329" text-anchor="middle">0.31</text>
+  <rect x="560" y="275.2" width="46" height="64.8" rx="3" fill="#55768A"/>
+  <text class="val-lift" x="583" y="265" text-anchor="middle">32.39</text>
+  <text class="model" x="555" y="368" text-anchor="middle">GPT-6 Luna</text>
+  <text class="scope" x="555" y="388" text-anchor="middle">平价模型 · 本地实测</text>
+
+  <!-- 组 4：GLM-5.3-Flash (< 1 vs 34.79) -->
+  <rect x="690" y="338" width="46" height="2" rx="1" fill="#A1835D"/>
+  <text class="val-base" x="713" y="329" text-anchor="middle">&lt; 1*</text>
+  <rect x="746" y="270.4" width="46" height="69.6" rx="3" fill="#55768A"/>
+  <text class="val-lift" x="769" y="260" text-anchor="middle">34.79</text>
+  <text class="model" x="741" y="368" text-anchor="middle">GLM-5.3-Flash</text>
+  <text class="scope" x="741" y="388" text-anchor="middle">国产平价 · 本地实测</text>
+</svg>
