@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 437" width="1080" height="437" role="img"><title>PPO、DPO 与 GRPO 的采样和更新</title>
+<rect x="0" y="0" width="1080" height="437" rx="9" fill="#F5F7F8"/>
+<text x="28" y="40" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#263747">图 3　PPO、DPO 与 GRPO 的采样和更新</text>
+<rect x="28.0" y="65" width="235.0" height="100" rx="9" fill="#E7EEF2"/>
+<text x="145.5" y="110.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">PPO · 题目与环境</text>
+<text x="145.5" y="139.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">准备测试用例</text>
+<rect x="291.0" y="65" width="235.0" height="100" rx="9" fill="#E4F1EB"/>
+<text x="408.5" y="110.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">在线执行</text>
+<text x="408.5" y="139.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">生成补丁，运行测试</text>
+<path d="M267.0 115.0H281.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M279.0 110.0l8 5 -8 5Z"/>
+<rect x="554.0" y="65" width="235.0" height="100" rx="9" fill="#E4F1EB"/>
+<text x="671.5" y="110.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">估计优势</text>
+<text x="671.5" y="139.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">结合回报和价值估计</text>
+<path d="M530.0 115.0H544.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M542.0 110.0l8 5 -8 5Z"/>
+<rect x="817.0" y="65" width="235.0" height="100" rx="9" fill="#E7EEF2"/>
+<text x="934.5" y="110.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">更新策略</text>
+<text x="934.5" y="139.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">用新策略继续采样</text>
+<path d="M793.0 115.0H807.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M805.0 110.0l8 5 -8 5Z"/>
+<rect x="28.0" y="186" width="235.0" height="100" rx="9" fill="#F4EEE3"/>
+<text x="145.5" y="231.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">DPO · 已标注偏好对</text>
+<text x="145.5" y="260.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">修正与另补的原样重试</text>
+<rect x="291.0" y="186" width="235.0" height="100" rx="9" fill="#F4EEE3"/>
+<text x="408.5" y="231.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">离线读取</text>
+<text x="408.5" y="260.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">保留观测，标出动作</text>
+<path d="M267.0 236.0H281.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M279.0 231.0l8 5 -8 5Z"/>
+<rect x="554.0" y="186" width="235.0" height="100" rx="9" fill="#F4EEE3"/>
+<text x="671.5" y="231.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">比较偏好</text>
+<text x="671.5" y="260.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">对照参考模型的对数概率差</text>
+<path d="M530.0 236.0H544.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M542.0 231.0l8 5 -8 5Z"/>
+<rect x="817.0" y="186" width="235.0" height="100" rx="9" fill="#E7EEF2"/>
+<text x="934.5" y="231.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">更新当前模型</text>
+<text x="934.5" y="260.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">读取下一批候选对</text>
+<path d="M793.0 236.0H807.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M805.0 231.0l8 5 -8 5Z"/>
+<rect x="28.0" y="307" width="235.0" height="100" rx="9" fill="#E7EEF2"/>
+<text x="145.5" y="352.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">GRPO · 题目与环境</text>
+<text x="145.5" y="381.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">准备可重置的任务</text>
+<rect x="291.0" y="307" width="235.0" height="100" rx="9" fill="#E4F1EB"/>
+<text x="408.5" y="352.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">同题多次执行</text>
+<text x="408.5" y="381.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">分别生成、测试和评分</text>
+<path d="M267.0 357.0H281.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M279.0 352.0l8 5 -8 5Z"/>
+<rect x="554.0" y="307" width="235.0" height="100" rx="9" fill="#E4F1EB"/>
+<text x="671.5" y="352.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">估计优势</text>
+<text x="671.5" y="381.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">比较每次得分和组均分</text>
+<path d="M530.0 357.0H544.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M542.0 352.0l8 5 -8 5Z"/>
+<rect x="817.0" y="307" width="235.0" height="100" rx="9" fill="#E7EEF2"/>
+<text x="934.5" y="352.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">更新策略</text>
+<text x="934.5" y="381.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">用新策略继续采样</text>
+<path d="M793.0 357.0H807.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M805.0 352.0l8 5 -8 5Z"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" width="1080" height="490" role="img"><title>复用历史、决策分支和单轨迹方法</title>
+<rect x="0" y="0" width="1080" height="490" rx="9" fill="#F5F7F8"/>
+<text x="28" y="40" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#263747">图 4　复用历史、决策分支和单轨迹方法</text>
+<rect x="28.0" y="64" width="322.6666666666667" height="87" rx="9" fill="#E7EEF2"/>
+<text x="189.33333333333334" y="102.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">ExGRPO · 有历史成功答案</text>
+<text x="189.33333333333334" y="131.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">按题保留答案与采样概率</text>
+<rect x="378.6666666666667" y="64" width="322.6666666666667" height="87" rx="9" fill="#E4F1EB"/>
+<text x="540.0" y="102.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">选平均负对数概率最低者</text>
+<text x="540.0" y="131.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">与同题的新轨迹组成一组</text>
+<path d="M354.6666666666667 107.5H368.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M366.6666666666667 102.5l8 5 -8 5Z"/>
+<rect x="729.3333333333334" y="64" width="322.6666666666667" height="87" rx="9" fill="#E4F1EB"/>
+<text x="890.6666666666667" y="102.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">新旧答案都参与更新</text>
+<text x="890.6666666666667" y="131.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">校正旧策略的采样差异</text>
+<path d="M705.3333333333334 107.5H719.3333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M717.3333333333334 102.5l8 5 -8 5Z"/>
+<rect x="28.0" y="167" width="322.6666666666667" height="87" rx="9" fill="#E7EEF2"/>
+<text x="189.33333333333334" y="205.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">在线分支 · 环境可恢复</text>
+<text x="189.33333333333334" y="234.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">保存对话和文件状态</text>
+<rect x="378.6666666666667" y="167" width="322.6666666666667" height="87" rx="9" fill="#E4F1EB"/>
+<text x="540.0" y="205.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">从同一点尝试不同补丁</text>
+<text x="540.0" y="234.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">各自运行测试</text>
+<path d="M354.6666666666667 210.5H368.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M366.6666666666667 205.5l8 5 -8 5Z"/>
+<rect x="729.3333333333334" y="167" width="322.6666666666667" height="87" rx="9" fill="#E4F1EB"/>
+<text x="890.6666666666667" y="205.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">根据分支结果更新</text>
+<text x="890.6666666666667" y="234.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">区分共享步骤和新增动作</text>
+<path d="M705.3333333333334 210.5H719.3333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M717.3333333333334 205.5l8 5 -8 5Z"/>
+<rect x="28.0" y="270" width="322.6666666666667" height="87" rx="9" fill="#F4EEE3"/>
+<text x="189.33333333333334" y="308.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">GS1 · 每题一次执行</text>
+<text x="189.33333333333334" y="337.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">保留题面特征和奖励</text>
+<rect x="378.6666666666667" y="270" width="322.6666666666667" height="87" rx="9" fill="#F4EEE3"/>
+<text x="540.0" y="308.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">相似任务提供比较基线</text>
+<text x="540.0" y="337.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">排除本题，其他奖励加权</text>
+<path d="M354.6666666666667 313.5H368.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M366.6666666666667 308.5l8 5 -8 5Z"/>
+<rect x="729.3333333333334" y="270" width="322.6666666666667" height="87" rx="9" fill="#E7EEF2"/>
+<text x="890.6666666666667" y="308.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">按本题表现更新</text>
+<text x="890.6666666666667" y="337.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">只用本题动作</text>
+<path d="M705.3333333333334 313.5H719.3333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M717.3333333333334 308.5l8 5 -8 5Z"/>
+<rect x="28.0" y="373" width="322.6666666666667" height="87" rx="9" fill="#F4EEE3"/>
+<text x="189.33333333333334" y="411.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">SDPO++ · 有纠错信息</text>
+<text x="189.33333333333334" y="440.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">保留具体报错或人工反馈</text>
+<rect x="378.6666666666667" y="373" width="322.6666666666667" height="87" rx="9" fill="#F4EEE3"/>
+<text x="540.0" y="411.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">用反馈重新评估动作</text>
+<text x="540.0" y="440.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">得到逐词元的指导信号</text>
+<path d="M354.6666666666667 416.5H368.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M366.6666666666667 411.5l8 5 -8 5Z"/>
+<rect x="729.3333333333334" y="373" width="322.6666666666667" height="87" rx="9" fill="#E7EEF2"/>
+<text x="890.6666666666667" y="411.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">用指导分布训练模型</text>
+<text x="890.6666666666667" y="440.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">预测时只读原输入</text>
+<path d="M705.3333333333334 416.5H719.3333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M717.3333333333334 411.5l8 5 -8 5Z"/>
+</svg>

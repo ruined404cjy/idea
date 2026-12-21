@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 433" width="1080" height="433" role="img"><title>执行记录的写入、读取与恢复</title>
+<rect x="0" y="0" width="1080" height="433" rx="9" fill="#F5F7F8"/>
+<text x="28" y="40" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#263747">图 5　执行记录的写入、读取与恢复</text>
+<text x="28" y="87" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747">Agent Lightning　应用执行与训练分工</text>
+<rect x="28.0" y="107" width="322.6666666666667" height="88" rx="9" fill="#E7EEF2"/>
+<text x="189.33333333333334" y="146.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">应用与网关</text>
+<text x="189.33333333333334" y="175.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">应用执行工具，网关记录模型调用</text>
+<rect x="378.6666666666667" y="107" width="322.6666666666667" height="88" rx="9" fill="#E4F1EB"/>
+<text x="540.0" y="146.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">存储服务</text>
+<text x="540.0" y="175.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">关联任务、动作与返回</text>
+<path d="M354.6666666666667 151.0H368.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M366.6666666666667 146.0l8 5 -8 5Z"/>
+<rect x="729.3333333333334" y="107" width="322.6666666666667" height="88" rx="9" fill="#E7EEF2"/>
+<text x="890.6666666666667" y="146.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">训练器</text>
+<text x="890.6666666666667" y="175.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">读取轨迹，组装训练批次</text>
+<path d="M705.3333333333334 151.0H719.3333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M717.3333333333334 146.0l8 5 -8 5Z"/>
+<text x="28" y="233" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#397E76">本组应用重启实验　恢复的执行记录　　内存 0/6　　PostgreSQL 6/6</text>
+<text x="28" y="288" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#263747">ExGRPO　经验池与训练进度</text>
+<rect x="28.0" y="307" width="322.6666666666667" height="96" rx="9" fill="#E7EEF2"/>
+<text x="189.33333333333334" y="350.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">按题读取</text>
+<text x="189.33333333333334" y="379.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">成功轨迹与采样概率</text>
+<rect x="378.6666666666667" y="307" width="322.6666666666667" height="96" rx="9" fill="#E4F1EB"/>
+<text x="540.0" y="350.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">按步回写</text>
+<text x="540.0" y="379.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">新增成功轨迹，移除已掌握题目</text>
+<rect x="729.3333333333334" y="307" width="322.6666666666667" height="96" rx="9" fill="#F4EEE3"/>
+<text x="890.6666666666667" y="350.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">中断后恢复</text>
+<text x="890.6666666666667" y="379.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">对齐模型、经验池与数据游标</text>
+</svg>

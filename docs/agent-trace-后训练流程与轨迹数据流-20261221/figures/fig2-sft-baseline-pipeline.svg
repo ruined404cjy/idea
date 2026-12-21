@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 353" width="1080" height="353" role="img"><title>SFT 样本构造及多轮监督位置</title>
+<rect x="0" y="0" width="1080" height="353" rx="9" fill="#F5F7F8"/>
+<text x="28" y="40" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#263747">图 2　SFT 样本构造及多轮监督位置</text>
+<rect x="28.0" y="64" width="235.0" height="84" rx="9" fill="#E7EEF2"/>
+<text x="145.5" y="101.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">采集与核验</text>
+<text x="145.5" y="130.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">对齐请求、调用和返回</text>
+<rect x="291.0" y="64" width="235.0" height="84" rx="9" fill="#E7EEF2"/>
+<text x="408.5" y="101.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">构造样本</text>
+<text x="408.5" y="130.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">套用模板，分词并标记</text>
+<path d="M267.0 106.0H281.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M279.0 101.0l8 5 -8 5Z"/>
+<rect x="554.0" y="64" width="235.0" height="84" rx="9" fill="#E4F1EB"/>
+<text x="671.5" y="101.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">训练</text>
+<text x="671.5" y="130.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">计算损失，更新参数</text>
+<path d="M530.0 106.0H544.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M542.0 101.0l8 5 -8 5Z"/>
+<rect x="817.0" y="64" width="235.0" height="84" rx="9" fill="#F4EEE3"/>
+<text x="934.5" y="101.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#90632E">独立评测</text>
+<text x="934.5" y="130.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">生成补丁，执行测试</text>
+<path d="M793.0 106.0H807.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M805.0 101.0l8 5 -8 5Z"/>
+<text x="28" y="191" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#263747">示例中的监督位置</text>
+<rect x="28.0" y="209" width="147.33333333333334" height="82" rx="9" fill="#E7EEF2"/>
+<text x="101.66666666666667" y="245.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">初始输入</text>
+<text x="101.66666666666667" y="274.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">0　任务与工具</text>
+<rect x="203.33333333333334" y="209" width="147.33333333333334" height="82" rx="9" fill="#E4F1EB"/>
+<text x="277.0" y="245.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">助手查找</text>
+<text x="277.0" y="274.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">1　学习查找</text>
+<path d="M179.33333333333334 250.0H193.33333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M191.33333333333334 245.0l8 5 -8 5Z"/>
+<rect x="378.6666666666667" y="209" width="147.33333333333334" height="82" rx="9" fill="#E7EEF2"/>
+<text x="452.33333333333337" y="245.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">工具返回</text>
+<text x="452.33333333333337" y="274.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">0　保留源码</text>
+<path d="M354.6666666666667 250.0H368.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M366.6666666666667 245.0l8 5 -8 5Z"/>
+<rect x="554.0" y="209" width="147.33333333333334" height="82" rx="9" fill="#E7EEF2"/>
+<text x="627.6666666666666" y="245.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">错误调用</text>
+<text x="627.6666666666666" y="274.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">0　误用 file</text>
+<path d="M530.0 250.0H544.0" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M542.0 245.0l8 5 -8 5Z"/>
+<rect x="729.3333333333334" y="209" width="147.33333333333334" height="82" rx="9" fill="#E7EEF2"/>
+<text x="803.0" y="245.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#55768A">环境报错</text>
+<text x="803.0" y="274.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">0　缺少 path</text>
+<path d="M705.3333333333334 250.0H719.3333333333334" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M717.3333333333334 245.0l8 5 -8 5Z"/>
+<rect x="904.6666666666667" y="209" width="147.33333333333334" height="82" rx="9" fill="#E4F1EB"/>
+<text x="978.3333333333334" y="245.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#397E76">助手修正</text>
+<text x="978.3333333333334" y="274.0" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">1　改用 path</text>
+<path d="M880.6666666666667 250.0H894.6666666666667" stroke="#55768A" stroke-width="2"/><path fill="#55768A" d="M892.6666666666667 245.0l8 5 -8 5Z"/>
+<text x="28" y="329" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#263747">0　只作上下文　　　　　1　计入预测损失　　　　　示例范围　从查找到修正的前三轮</text>
+</svg>
