@@ -152,4 +152,4 @@ PPO 可以多次使用一批轨迹。ExGRPO 从更早的训练步取回成功答
 - 第 4–12 页介绍监督微调、偏好优化和在线强化学习。可对照 [InstructGPT](https://arxiv.org/abs/2203.02155)、[DPO](https://arxiv.org/abs/2305.18290) 和 [DeepSeekMath](https://arxiv.org/abs/2402.03300) 的训练流程。代码修复数据见 [SWE-Gym](https://arxiv.org/abs/2412.21139) 和 [SWE-smith](https://arxiv.org/abs/2504.21798)。
 - 第 13–16 页讨论旧答案、共同历史和示范前缀。[ExGRPO](https://arxiv.org/html/2510.02245v2) 第 4 节及算法 1 说明候选选择与概率校正，附录 E.5 表 8 给出单步时间。[GiGPO](https://arxiv.org/abs/2505.10978) 讨论相同观测下的动作比较。[Prefix-RFT](https://arxiv.org/html/2507.01679v3) 介绍前缀长度调度和示范词元的选择。
 - 第 17–18 页涉及 Trajectory Labs 的 GS1、SDPO++ 技术报告，以及 [TraceDance 论文](https://arxiv.org/abs/2609.33295)和[项目说明](https://github.com/ZhishanQ/TraceDance)。
-- 第 20–21 页介绍执行记录和经验池的保存与恢复。框架实现见 [Agent Lightning v1.0.3](https://github.com/microsoft/agent-lightning/blob/v1.0.3/README.md)。本组此前的实验条件和测量结果见[轨迹复用与数据管理报告](../agent-trace-ExGRPO经验池与Agent-Lightning-20261128/report.md)。
+- 第 20–21 页介绍执行记录和经验池的保存与恢复。框架实现见 [Agent Lightning v1.0.3](https://github.com/microsoft/agent-lightning/blob/v1.0.3/README.md)。本组此前的实验条件和测量结果见[轨迹复用与数据管理报告](../20261128-agent-trace-ExGRPO经验池与Agent-Lightning/report.md)。
