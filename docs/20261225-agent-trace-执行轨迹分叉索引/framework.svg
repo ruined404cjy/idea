@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510" role="img" aria-labelledby="title desc">
+  <title id="title">从智能体执行轨迹到分支样本</title>
+  <desc id="desc">两次执行的前五步操作和反馈一致，第六步分别创建空文件和写入工作簿。两条命令均返回成功。设计方案先核对模型输入，再独立检查动作结果，证据充分后才交付样本。</desc>
+  <defs>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#263747}
+      .head{font-size:23px;font-weight:bold}
+      .main{font-size:21px;font-weight:bold}
+      .body{font-size:18px;fill:#596B79}
+      .tag{font-size:17px;fill:#55768A}
+      .link{fill:none;stroke:#55768A;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#arrow)}
+      .plan{fill:#FFFFFF;stroke:#55768A;stroke-width:2;stroke-dasharray:8 5}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#55768A" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect width="1080" height="510" rx="16" fill="#F5F7F8"/>
+  <text x="32" y="43" class="head">公开轨迹中的动作分叉</text>
+  <text x="1048" y="42" text-anchor="end" class="tag">pandas · Excel 读取测试</text>
+  <g fill="#fff" stroke="#55768A" stroke-width="2">
+    <rect x="32" y="103" width="268" height="112" rx="10" fill="#E7EEF2"/>
+    <rect x="367" y="65" width="314" height="82" rx="10"/>
+    <rect x="367" y="171" width="314" height="82" rx="10"/>
+    <rect x="748" y="65" width="300" height="82" rx="10"/>
+    <rect x="748" y="171" width="300" height="82" rx="10"/>
+  </g>
+  <path class="link" d="M300 159H333V106H361"/>
+  <path class="link" d="M333 159V212H361"/>
+  <path class="link" d="M681 106H742"/>
+  <path class="link" d="M681 212H742"/>
+  <g text-anchor="middle">
+    <text x="166" y="148" class="main">前五步</text>
+    <text x="166" y="182" class="body">操作和工具反馈一致</text>
+    <text x="524" y="98" class="main">第六步 A　创建空文件</text>
+    <text x="524" y="128" class="body">touch test.xlsx</text>
+    <text x="524" y="204" class="main">第六步 B　写入工作簿</text>
+    <text x="524" y="234" class="body">openpyxl 保存 test.xlsx</text>
+    <text x="898" y="98" class="main">命令成功，无输出</text>
+    <text x="898" y="128" class="body">整项任务通过</text>
+    <text x="898" y="204" class="main">命令成功，无输出</text>
+    <text x="898" y="234" class="body">整项任务未通过</text>
+  </g>
+  <path d="M32 280H1048" stroke="#D6DEE3" stroke-width="2"/>
+  <text x="32" y="320" class="head">分叉索引与样本交付方案</text>
+  <text x="1048" y="319" class="tag" text-anchor="end">虚线框为拟建功能</text>
+  <rect class="plan" x="32" y="344" width="211" height="130" rx="10"/>
+  <rect class="plan" x="292" y="344" width="220" height="130" rx="10"/>
+  <rect x="561" y="344" width="218" height="130" rx="10" fill="#F2EEE7" stroke="#A1835D" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="828" y="344" width="220" height="130" rx="10" fill="#EAF2EE" stroke="#397E76" stroke-width="2" stroke-dasharray="8 5"/>
+  <path class="link" d="M243 409H286"/>
+  <path class="link" d="M512 409H555"/>
+  <path class="link" d="M779 409H822"/>
+  <g text-anchor="middle">
+    <text x="138" y="382" class="main">定位分叉</text>
+    <text x="138" y="418" class="body">按操作历史分组</text>
+    <text x="138" y="446" class="body">保留 A、B 两个动作</text>
+    <text x="402" y="382" class="main">核验实际输入</text>
+    <text x="402" y="418" class="body">比对调用前的输入</text>
+    <text x="402" y="446" class="body">证据不足时仅供检索</text>
+    <text x="670" y="382" class="main">独立复核动作</text>
+    <text x="670" y="418" class="body">从相同环境分别执行</text>
+    <text x="670" y="446" class="body">检查工作簿能否读取</text>
+    <text x="938" y="382" class="main">交付偏好样本</text>
+    <text x="938" y="418" class="body">一份共同输入</text>
+    <text x="938" y="446" class="body">两个经复核的回答</text>
+  </g>
+</svg>
